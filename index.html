@@ -440,6 +440,7 @@ body.owner-mode #tabs{display:none!important}
 </section>
 <section id="people" class="card panel hidden">
   <h2>👥 Gestão de usuários</h2>
+  <p class="people-intro">Cadastre pessoas, organize os níveis de acesso e mantenha a equipe da empresa atualizada.</p>
   <div class="dept-report-card" style="margin:12px 0 18px">
     <h3>Cadastrar novo usuário</h3>
     <p class="muted">Somente administradores ativos podem criar contas. O usuário poderá entrar após o cadastro.</p>
@@ -458,7 +459,7 @@ body.owner-mode #tabs{display:none!important}
     </form>
     <div id="createUserMsg" class="msg hidden" role="status" aria-live="polite"></div>
   </div>
-  <h3>Usuários cadastrados</h3><div id="peopleTable" class="tablewrap"><p class="muted">Carregando usuários...</p></div>
+  <div class="people-section-title"><h3>Equipe cadastrada</h3><span class="muted">Gerencie cada acesso pelos cartões abaixo.</span></div><div id="peopleTable" class="tablewrap"><p class="muted">Carregando usuários...</p></div>
   <div id="editUserPanel" class="dept-report-card hidden" style="margin-top:18px">
     <h3>✏️ Alterar usuário</h3>
     <form id="editUserForm">
@@ -498,8 +499,8 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 function msg(id,text,error=false){const el=$(id);el.textContent=text;el.className='msg '+(error?'error':'success');el.classList.remove('hidden')}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function canOpenTab(name){if(!profile)return false;if(isOwner())return name==='owner'||(name==='people'&&!!activeCompanyId)||(['daily','monthly','performance','tooling','quality'].includes(name)&&!!activeCompanyId);if(isCompanyAdmin())return name!=='owner';if(profile.role==='engenharia')return name==='monthly';if(profile.role==='ferramentaria')return name==='tooling';if(profile.role==='qualidade')return name==='quality';if(profile.role==='producao'||profile.role==='employee')return ['home','register','history'].includes(name);return false}
-function showTab(name){if(!canOpenTab(name)){alert(isOwner()&&!activeCompanyId?'Selecione uma empresa no painel do proprietário antes de acessar os módulos.':'Seu perfil não tem acesso a esta área.');name=isOwner()?'owner':'home'}document.body.classList.toggle('owner-mode',isOwner());document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));$(name).classList.remove('hidden');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));const ownerBack=$('ownerHomeBack');if(ownerBack){ownerBack.classList.toggle('hidden',!isOwner()||name==='owner');const titles={people:'Usuários',daily:'Relatório diário',monthly:'Relatório mensal',performance:'Desempenho',tooling:'Ferramentaria',quality:'Qualidade'};const label=$('ownerCurrentSection');if(label)label.textContent=titles[name]||'Área de gestão'}if(name==='home')loadHomeDashboard();if(name==='history')loadHistory();if(name==='daily')loadDaily();if(name==='monthly')loadMonthly();if(name==='performance')initPerformance();if(name==='tooling')loadToolingReport();if(name==='quality')loadQualityReport();if(name==='people')loadPeople();if(name==='owner'){const dash=$('ownerDashboard');if(dash)dash.classList.remove('hidden');document.querySelectorAll('#owner .owner-subpage').forEach(x=>x.classList.add('hidden'));loadOwnerPanel();window.scrollTo({top:0,behavior:'smooth'})}}
-document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));document.getElementById('ownerBackHomeBtn')?.addEventListener('click',()=>showTab('owner'));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+function showTab(name){if(!canOpenTab(name)){alert(isOwner()&&!activeCompanyId?'Selecione uma empresa no painel do proprietário antes de acessar os módulos.':'Seu perfil não tem acesso a esta área.');name=isOwner()?'owner':'home'}document.body.classList.toggle('owner-mode',isOwner());document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));$(name).classList.remove('hidden');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));const ownerBack=$('ownerHomeBack');if(ownerBack){ownerBack.classList.toggle('hidden',(!isOwner()&&!(isCompanyAdmin()&&name==='people'))||(isOwner()&&name==='owner'));const titles={people:'Gestão de usuários',daily:'Relatório diário',monthly:'Relatório mensal',performance:'Desempenho',tooling:'Ferramentaria',quality:'Qualidade'};const label=$('ownerCurrentSection');if(label)label.textContent=titles[name]||'Área de gestão'}if(name==='home')loadHomeDashboard();if(name==='history')loadHistory();if(name==='daily')loadDaily();if(name==='monthly')loadMonthly();if(name==='performance')initPerformance();if(name==='tooling')loadToolingReport();if(name==='quality')loadQualityReport();if(name==='people')loadPeople();if(name==='owner'){const dash=$('ownerDashboard');if(dash)dash.classList.remove('hidden');document.querySelectorAll('#owner .owner-subpage').forEach(x=>x.classList.add('hidden'));loadOwnerPanel();window.scrollTo({top:0,behavior:'smooth'})}}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));document.getElementById('ownerBackHomeBtn')?.addEventListener('click',()=>showTab(isOwner()?'owner':'home'));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
 function donutMarkup(values,total){const colors=['#0878b9','#00a6d6','#8aa5bd'];let angle=0;const parts=values.map((v,i)=>{const start=angle;angle+=total?v/total*100:0;return `${colors[i]} ${start}% ${angle}%`});const labels=['Seleção','Revisão','Retrabalho'];return `<div class="donut-wrap"><div class="donut" style="background:${total?`conic-gradient(${parts.join(',')})`:'#e7edf3'}"><div class="donut-center"><strong>${total}</strong><span>PEÇAS</span></div></div><div class="legend">${values.map((v,i)=>`<div class="legend-item"><i class="legend-dot" style="background:${colors[i]}"></i>${labels[i]} <b>${v}</b></div>`).join('')}</div></div>`}
 async function loadHomeDashboard(){try{const rows=await fetchEntries({date:today()});const vals=['Seleção','Revisão','Retrabalho'].map(a=>rows.filter(r=>r.activity===a).reduce((n,r)=>n+Number(r.quantity||0),0));const total=vals.reduce((a,b)=>a+b,0);$('homeChart').innerHTML=donutMarkup(vals,total)}catch(e){$('homeChart').innerHTML='<p class="muted">Não foi possível carregar os indicadores.</p>'}}
 
@@ -650,7 +651,7 @@ async function loadPeople(){
     let pq=sb.from('profiles').select('id,full_name,role,active,company_id').order('full_name',{ascending:true});pq=pq.eq('company_id',isOwner()?activeCompanyId:profile.company_id);const {data,error}=await pq;
     if(error)throw error;
     if(!data||!data.length){host.innerHTML='<p class="muted">Nenhum usuário encontrado.</p>';return;}
-    host.innerHTML='<table><thead><tr><th>Nome</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead><tbody>'+data.map(u=>`<tr><td>${escapeHtml(u.full_name||'—')}</td><td>${escapeHtml(roleLabel(u.role))}</td><td>${u.active?'Ativo':'Inativo'}</td><td><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar</button> <button type="button" class="danger deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></td></tr>`).join('')+'</tbody></table>';
+    host.innerHTML='<div class="people-list">'+data.map(u=>{const displayName=u.full_name||'Usuário';const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();return `<article class="person-card"><div class="person-main"><div class="person-avatar" aria-hidden="true">${escapeHtml(initials||'U')}</div><div style="min-width:0"><div class="person-name">${escapeHtml(displayName)}</div><div class="person-role">${escapeHtml(roleLabel(u.role))}</div></div></div><div class="person-meta"><span class="muted">Acesso</span><span class="person-status ${u.active?'':'inactive'}">● ${u.active?'Ativo':'Inativo'}</span></div><div class="person-actions"><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar acesso</button><button type="button" class="deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></div></article>`}).join('')+'</div>';
     host.querySelectorAll('.editUserBtn').forEach(button=>button.addEventListener('click',()=>{
       $('editUserId').value=button.dataset.userId;
       $('editFullName').value=button.dataset.name;
@@ -883,4 +884,51 @@ boot();
   .incidence-table tbody td:before{font-size:6.5px!important}
   .incidence-table tbody td b{font-size:8px!important}
 }
+
+/* NEXUS: layout centralizado e responsivo */
+main.wrap{width:min(1180px,calc(100% - 32px));max-width:1180px;margin:28px auto 44px;padding:0!important;box-sizing:border-box}
+#appView{width:100%;margin:0 auto}
+#appView>.panel,#owner,#home{width:100%;box-sizing:border-box}
+body.owner-mode main.wrap{width:min(1180px,calc(100% - 32px));margin-left:auto!important;margin-right:auto!important}
+body.owner-mode #owner{margin-left:auto;margin-right:auto}
+body.owner-mode .owner-dashboard{width:100%;margin-left:auto;margin-right:auto}
+/* Gestão de usuários: visual em cartões, fácil de tocar no celular */
+#people{max-width:100%;margin-left:auto;margin-right:auto}
+#people>h2{font-size:clamp(22px,3vw,28px);color:#102f50;margin:0 0 7px}
+#people>.people-intro{color:#718198;font-size:14px;margin:0 0 20px}
+#people .dept-report-card{border:1px solid #e1eaf2;border-radius:18px;box-shadow:0 8px 24px #173c5a0b;padding:22px;background:#fff}
+#people .dept-report-card h3{font-size:18px;color:#12385b;margin:0 0 8px}
+#people #createUserBtn,#people #saveUserBtn{min-height:48px;padding:13px 20px;font-size:15px;border-radius:12px}
+#people .people-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#people .person-card{border:1px solid #e1eaf2;border-radius:16px;padding:17px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 5px 18px #173c5a0a;min-width:0}
+#people .person-main{display:flex;align-items:center;gap:12px;margin-bottom:13px;min-width:0}
+#people .person-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:#eaf3fb;color:#0b4f86;font-size:20px;font-weight:800}
+#people .person-name{font-weight:750;color:#153653;font-size:15px;overflow-wrap:anywhere}
+#people .person-role{font-size:12px;color:#718198;margin-top:3px}
+#people .person-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+#people .person-status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;background:#eaf7f0;color:#176342}
+#people .person-status.inactive{background:#fff2e8;color:#9a4b13}
+#people .person-actions{display:flex;gap:9px;flex-wrap:wrap}
+#people .person-actions button{flex:1;min-width:110px;min-height:44px;border-radius:11px;padding:11px 14px;font-size:14px}
+#people .person-actions .editUserBtn{background:#eaf3fb;color:#104b7b}
+#people .person-actions .deleteUserBtn{background:#fff0f0;color:#a52d35}
+#people .person-actions button:disabled{opacity:.45}
+#people .people-empty{padding:28px;text-align:center;border:1px dashed #cbd9e6;border-radius:16px;color:#718198;background:#fbfdff}
+#people .people-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+#people .people-section-title h3{margin:0;color:#12385b;font-size:18px}
+.owner-home-back{max-width:100%}
+@media(max-width:760px){
+ main.wrap{width:calc(100% - 24px);margin:16px auto 28px}
+ body.owner-mode main.wrap{width:calc(100% - 24px)}
+ .owner-function-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .owner-function{min-height:86px!important;padding:13px!important}
+ .owner-function-icon{width:40px;height:40px;flex-basis:40px}
+ #people .people-list{grid-template-columns:1fr}
+ #people .dept-report-card{padding:16px}
+ #people .row{display:block}
+ #people .row>*{width:100%;min-width:0}
+ #people .person-actions button{min-height:48px}
+ #people .people-section-title{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){.owner-function-grid{grid-template-columns:1fr!important}.owner-welcome{padding:20px!important}.owner-stats{grid-template-columns:1fr!important}}
 </style>
