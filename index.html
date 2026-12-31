@@ -18,18 +18,30 @@
   <div id="loginScreen" class="login-wrap">
     <section class="login-card">
       <div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 23V9l18 14V9" stroke="#06202b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 25h24" stroke="#06202b" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div><div><div class="brand-name">NEXUS</div><div class="brand-sub">CENTRAL PLATFORM</div></div></div>
-      <h1>Acesse sua plataforma</h1><p>Entre com sua conta de administrador.</p>
+      <h1>Acesse sua plataforma</h1><p>Entre com seu e-mail e senha cadastrados no NEXUS.</p>
       <form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required placeholder="seu@email.com"></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></div><button class="btn full" id="loginBtn" type="submit">Entrar no NEXUS</button><div id="loginMessage" class="message" role="status"></div></form>
     </section>
   </div>
 
   <div id="appScreen" class="shell hidden">
     <header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 23V9l18 14V9" stroke="#06202b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 25h24" stroke="#06202b" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div><div><div class="brand-name">NEXUS</div><div class="brand-sub">CENTRAL PLATFORM</div></div></div><div class="top-actions"><div class="userline"><div class="avatar" id="avatar">O</div><div class="usertext"><span id="userName">Owner</span><small>Proprietário da plataforma</small></div></div><button class="btn secondary" id="logoutBtn">Sair</button></div></header>
-    <div class="layout"><aside class="sidebar"><button class="nav active" data-view="overview">Visão geral</button><button class="nav" data-view="companies">Empresas</button><button class="nav" data-view="users">Usuários</button><button class="nav" data-view="account">Minha conta</button></aside>
+    <section id="rolePortal" class="hidden" style="margin-top:28px">
+      <div class="panel" style="padding:26px">
+        <div class="heading"><div><span class="pill" id="roleBadge">ACESSO</span><h1 id="roleTitle" style="margin-top:12px">Área da empresa</h1><p id="roleDescription">Bem-vindo ao NEXUS.</p></div></div>
+        <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="stat"><span>Empresa vinculada</span><strong id="roleCompanyName" style="font-size:20px">—</strong></div>
+          <div class="stat"><span>Status da licença</span><strong id="roleLicenseStatus" style="font-size:20px">—</strong></div>
+        </div>
+        <h2 style="margin:22px 0 12px">Seus módulos</h2>
+        <div id="roleModules" class="stats" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"></div>
+        <p class="footnote" id="roleNotice">Seu acesso é limitado ao perfil e à empresa vinculada à sua conta.</p>
+      </div>
+    </section>
+    <div id="ownerLayout" class="layout"><aside class="sidebar"><button class="nav active" data-view="overview">Visão geral</button><button class="nav" data-view="companies">Empresas</button><button class="nav" data-view="users">Usuários</button><button class="nav" data-view="connections">Bancos das empresas</button><button class="nav" data-view="account">Minha conta</button></aside>
       <main>
         <section id="overviewView"><div class="heading"><div><h1>Painel central</h1><p>Gerencie as empresas conectadas ao ecossistema NEXUS.</p></div></div><div class="stats"><div class="stat"><span>Empresas cadastradas</span><strong id="companyCount">—</strong></div><div class="stat"><span>Empresas ativas</span><strong id="activeCount">—</strong></div><div class="stat"><span>Seu acesso</span><strong style="font-size:19px;color:var(--cyan)">OWNER</strong></div></div><div class="panel"><h2>Empresas recentes</h2><div id="recentCompanies" class="empty">Carregando empresas...</div></div></section>
         <section id="companiesView" class="hidden"><div class="heading"><div><h1>Empresas</h1><p>Cadastre e acompanhe as empresas da plataforma.</p></div><button class="btn" id="showCompanyForm">+ Nova empresa</button></div><div id="companyFormPanel" class="panel hidden"><h2 id="companyFormTitle">Cadastrar empresa</h2><form id="companyForm"><div class="form-grid"><div class="field"><label for="companyCode">Identificador da empresa *</label><input id="companyCode" required maxlength="24" placeholder="Ex.: AETHRA" pattern="[A-Za-z0-9_-]+"><small class="muted">Código curto para identificar a empresa; o ID técnico UUID é gerado automaticamente.</small></div><div class="field"><label for="companyLogo">Logotipo</label><input id="companyLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div><div class="field"><label for="companyName">Nome da empresa *</label><input id="companyName" required maxlength="120" placeholder="Ex.: Empresa Industrial"></div><div class="field"><label for="systemName">Nome exibido no sistema</label><input id="systemName" maxlength="80" placeholder="Ex.: Portal Empresa"></div><div class="field"><label for="licenseDate">Licença válida até *</label><input id="licenseDate" type="date" required></div><div class="field"><label for="primaryColor">Cor principal</label><input id="primaryColor" type="color" value="#142b46" aria-label="Selecionar cor principal"></div><div class="field"><label for="secondaryColor">Cor secundária</label><input id="secondaryColor" type="color" value="#1e5a87" aria-label="Selecionar cor secundária"></div></div><div class="section-actions"><button class="btn" id="saveCompanyBtn" type="submit">Salvar empresa</button><button class="btn secondary" type="button" id="cancelCompanyForm">Cancelar</button></div><div id="companyMessage" class="message" role="status"></div></form><p class="footnote">O cadastro cria a empresa no banco central. A conexão com o banco operacional próprio de cada empresa será configurada em uma etapa segura no servidor.</p></div><div class="panel"><h2>Todas as empresas</h2><div id="companiesTable" class="empty">Carregando...</div></div></section>
-        <section id="usersView" class="hidden"><div class="heading"><div><h1>Usuários das empresas</h1><p>Cadastre acessos vinculados a cada empresa.</p></div></div><div class="panel"><h2>Novo usuário</h2><form id="userForm"><div class="form-grid"><div class="field"><label>Empresa *</label><select id="userCompany" required></select></div><div class="field"><label>Nome completo *</label><input id="newUserName" required maxlength="120"></div><div class="field"><label>E-mail *</label><input id="newUserEmail" type="email" required></div><div class="field"><label>Senha inicial *</label><input id="newUserPassword" type="password" required minlength="8"></div><div class="field wide"><label>Perfil *</label><select id="newUserRole" required><option value="company_admin">Administrador da empresa</option><option value="engenharia">Engenharia</option><option value="qualidade">Qualidade</option><option value="ferramentaria">Ferramentaria</option><option value="producao">Produção</option></select></div></div><button class="btn" id="createUserBtn">Criar usuário</button><div id="userMessage" class="message"></div></form><p class="footnote">A criação é feita por função segura no servidor. Configure a chave secreta somente nos secrets da Edge Function.</p></div><div class="panel"><h2>Usuários cadastrados</h2><div id="usersTable" class="empty">Selecione uma empresa para consultar os usuários.</div></div><div id="editUserPanel" class="panel hidden"><h2>Editar usuário</h2><form id="editUserForm"><input id="editUserId" type="hidden"><div class="form-grid"><div class="field"><label for="editUserName">Nome completo *</label><input id="editUserName" required maxlength="120"></div><div class="field"><label for="editUserEmail">E-mail *</label><input id="editUserEmail" type="email" required></div><div class="field"><label for="editUserCompany">Empresa *</label><select id="editUserCompany" required></select></div><div class="field"><label for="editUserRole">Perfil *</label><select id="editUserRole" required><option value="company_admin">Administrador da empresa</option><option value="engenharia">Engenharia</option><option value="qualidade">Qualidade</option><option value="ferramentaria">Ferramentaria</option><option value="producao">Produção</option></select></div></div><div class="section-actions"><button class="btn" id="saveEditUserBtn" type="submit">Salvar alterações</button><button class="btn secondary" id="cancelEditUserBtn" type="button">Cancelar</button></div><div id="editUserMessage" class="message"></div></form></div></section><section id="accountView" class="hidden"><div class="heading"><div><h1>Minha conta</h1><p>Informações do seu acesso de proprietário.</p></div></div><div class="panel"><h2>Perfil do proprietário</h2><div class="field"><label>Nome</label><input id="accountName" maxlength="120"></div><button class="btn" id="saveAccountBtn">Salvar meu nome</button><div id="accountMessage" class="message"></div><div class="field"><label>E-mail</label><input id="accountEmail" disabled></div><div class="field"><label>Nível de acesso</label><input value="Owner — acesso central" disabled></div><p class="footnote">Seu usuário é autenticado pelo Supabase Auth. A chave utilizada neste HTML é uma chave publicável; nenhuma chave secreta foi incluída.</p></div></section>
+        <section id="usersView" class="hidden"><div class="heading"><div><h1>Usuários das empresas</h1><p>Cadastre acessos vinculados a cada empresa.</p></div></div><div class="panel"><h2>Novo usuário</h2><form id="userForm"><div class="form-grid"><div class="field"><label>Empresa *</label><select id="userCompany" required></select></div><div class="field"><label>Nome completo *</label><input id="newUserName" required maxlength="120"></div><div class="field"><label>E-mail *</label><input id="newUserEmail" type="email" required></div><div class="field"><label>Senha inicial *</label><input id="newUserPassword" type="password" required minlength="8"></div><div class="field wide"><label>Perfil *</label><select id="newUserRole" required><option value="company_admin">Administrador da empresa</option><option value="engenharia">Engenharia</option><option value="qualidade">Qualidade</option><option value="ferramentaria">Ferramentaria</option><option value="producao">Produção</option></select></div></div><button class="btn" id="createUserBtn">Criar usuário</button><div id="userMessage" class="message"></div></form><p class="footnote">A criação é feita por função segura no servidor. Configure a chave secreta somente nos secrets da Edge Function.</p></div><div class="panel"><h2>Usuários cadastrados</h2><div id="usersTable" class="empty">Selecione uma empresa para consultar os usuários.</div></div><div id="editUserPanel" class="panel hidden"><h2>Editar usuário</h2><form id="editUserForm"><input id="editUserId" type="hidden"><div class="form-grid"><div class="field"><label for="editUserName">Nome completo *</label><input id="editUserName" required maxlength="120"></div><div class="field"><label for="editUserEmail">E-mail *</label><input id="editUserEmail" type="email" required></div><div class="field"><label for="editUserCompany">Empresa *</label><select id="editUserCompany" required></select></div><div class="field"><label for="editUserRole">Perfil *</label><select id="editUserRole" required><option value="company_admin">Administrador da empresa</option><option value="engenharia">Engenharia</option><option value="qualidade">Qualidade</option><option value="ferramentaria">Ferramentaria</option><option value="producao">Produção</option></select></div></div><div class="section-actions"><button class="btn" id="saveEditUserBtn" type="submit">Salvar alterações</button><button class="btn secondary" id="cancelEditUserBtn" type="button">Cancelar</button></div><div id="editUserMessage" class="message"></div></form></div></section><section id="connectionsView" class="hidden"><div class="heading"><div><h1>Bancos das empresas</h1><p>Conecte cada empresa ao seu próprio projeto Supabase.</p></div></div><div class="panel"><h2>Configurar conexão</h2><form id="connectionForm"><div class="form-grid"><div class="field wide"><label for="connectionCompany">Empresa *</label><select id="connectionCompany" required><option value="">Selecione uma empresa</option></select></div><div class="field wide"><label for="connectionUrl">URL do projeto Supabase *</label><input id="connectionUrl" type="url" required placeholder="https://projeto.supabase.co"></div><div class="field wide"><label for="connectionPublishable">Chave publicável (publishable/anon) *</label><input id="connectionPublishable" required autocomplete="off" placeholder="sb_publishable_... ou anon key"></div><div class="field wide"><label for="connectionSecret">Chave secreta (service_role) *</label><input id="connectionSecret" type="password" required autocomplete="new-password" placeholder="Cole a service_role / secret key"></div></div><div class="section-actions"><button class="btn" id="saveConnectionBtn" type="submit">Salvar conexão</button><button class="btn secondary" id="testConnectionBtn" type="button">Testar conexão</button><button class="btn secondary" id="clearConnectionBtn" type="button">Limpar formulário</button></div><div id="connectionMessage" class="message" role="status"></div></form><p class="footnote">A chave secreta será criptografada no servidor. Ela nunca será exibida novamente nem gravada no HTML. Não cole a chave secreta de uma empresa no projeto central como variável pública.</p></div><div class="panel"><h2>Conexões cadastradas</h2><div id="connectionsTable" class="empty">Carregando conexões...</div></div></section><section id="accountView" class="hidden"><div class="heading"><div><h1>Minha conta</h1><p>Informações do seu acesso de proprietário.</p></div></div><div class="panel"><h2>Perfil do proprietário</h2><div class="field"><label>Nome</label><input id="accountName" maxlength="120"></div><button class="btn" id="saveAccountBtn">Salvar meu nome</button><div id="accountMessage" class="message"></div><div class="field"><label>E-mail</label><input id="accountEmail" disabled></div><div class="field"><label>Nível de acesso</label><input value="Owner — acesso central" disabled></div><p class="footnote">Seu usuário é autenticado pelo Supabase Auth. A chave utilizada neste HTML é uma chave publicável; nenhuma chave secreta foi incluída.</p></div></section>
       </main>
     </div>
   </div>
@@ -49,8 +61,37 @@
   function message(id, text, type='') { const el=$(id); el.textContent=text; el.className='message'+(type?' '+type:''); }
   function escapeHtml(value='') { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function setBusy(button, busy, label) { button.disabled=busy; if(busy){button.dataset.old=button.textContent;button.textContent=label||'Aguarde...';}else{button.textContent=button.dataset.old||label||'Salvar';} }
-  function showLogin(){ $('loginScreen').classList.remove('hidden'); $('appScreen').classList.add('hidden'); }
+  function showLogin(){ $('loginScreen').classList.remove('hidden'); $('appScreen').classList.add('hidden'); $('ownerLayout').classList.add('hidden'); $('rolePortal').classList.add('hidden'); }
   function showApp(){ $('loginScreen').classList.add('hidden'); $('appScreen').classList.remove('hidden'); }
+
+  const roleConfig = {
+    owner:{label:'OWNER',title:'Painel central do NEXUS',description:'Acesso total à plataforma: empresas, usuários, licenças e conexões.',modules:[['Visão geral','Indicadores gerais da plataforma'],['Empresas','Cadastro e configuração de empresas'],['Usuários','Criação e gestão de acessos'],['Bancos das empresas','Conexões operacionais por empresa']]},
+    company_admin:{label:'ADMINISTRADOR DA EMPRESA',title:'Gestão da empresa',description:'Administre a operação e acompanhe os módulos liberados para sua empresa.',modules:[['Visão geral','Resumo da operação da empresa'],['Usuários da empresa','Área reservada à administração de acessos'],['Indicadores','Acompanhamento dos resultados'],['Configurações','Identidade e informações da empresa']]},
+    engenharia:{label:'ENGENHARIA',title:'Área de Engenharia',description:'Acesso direcionado às atividades e informações de Engenharia.',modules:[['Engenharia','Processos e informações de engenharia'],['Indicadores','Acompanhamento de dados da área']]},
+    qualidade:{label:'QUALIDADE',title:'Área de Qualidade',description:'Acesso direcionado aos controles, análises e indicadores de Qualidade.',modules:[['Qualidade','Controles e registros da qualidade'],['Não conformidades','Acompanhamento de ocorrências'],['Indicadores','Indicadores da qualidade']]},
+    ferramentaria:{label:'FERRAMENTARIA',title:'Área de Ferramentaria',description:'Acesso direcionado às atividades e informações da Ferramentaria.',modules:[['Ferramentaria','Controles e acompanhamento da ferramentaria'],['Indicadores','Indicadores da área']]},
+    producao:{label:'PRODUÇÃO',title:'Área de Produção',description:'Acesso direcionado aos registros e atividades de Produção.',modules:[['Lançamento de produção','Registro das atividades produtivas'],['Meu histórico','Consulta dos próprios registros']] }
+  };
+
+  function renderRolePortal(profile, company){
+    const cfg=roleConfig[profile.role];
+    if(!cfg) throw new Error('Perfil de acesso não reconhecido. Solicite ao administrador que revise seu cadastro.');
+    $('ownerLayout').classList.add('hidden');
+    $('rolePortal').classList.remove('hidden');
+    $('userName').textContent=profile.full_name||profile.email||'Usuário';
+    $('avatar').textContent=(profile.full_name||profile.email||'U').trim().charAt(0).toUpperCase();
+    document.querySelector('.usertext small').textContent=cfg.label;
+    $('roleBadge').textContent=cfg.label;
+    $('roleTitle').textContent=cfg.title;
+    $('roleDescription').textContent=cfg.description;
+    $('roleCompanyName').textContent=company.name;
+    const valid=company.is_active && (!company.license_expires_at || company.license_expires_at>=new Date().toISOString().slice(0,10));
+    $('roleLicenseStatus').textContent=valid?'Ativa':'Inativa / vencida';
+    $('roleLicenseStatus').style.color=valid?'var(--ok)':'var(--danger)';
+    $('roleModules').innerHTML=cfg.modules.map(([name,desc])=>`<div class="stat"><span>${escapeHtml(name)}</span><strong style="font-size:14px;font-weight:600">${escapeHtml(desc)}</strong></div>`).join('');
+    $('roleNotice').textContent='Seu acesso está vinculado exclusivamente à empresa '+company.name+'. Os módulos exibidos respeitam seu perfil. A integração das funções operacionais será habilitada conforme a conexão e os módulos de cada empresa.';
+    showApp();
+  }
 
   async function loadSession() {
     const {data:{session}} = await db.auth.getSession();
@@ -61,17 +102,35 @@
   async function loadProfile() {
     const {data,error} = await db.from('profiles').select('id,full_name,email,role,active,company_id').eq('id',currentUser.id).maybeSingle();
     if(error) throw error;
-    if(!data || !data.active || data.role !== 'owner') {
-      await db.auth.signOut();
-      showLogin();
-      message('loginMessage','Esta conta não possui acesso de Owner ao NEXUS.','error');
+    if(!data || data.active !== true) {
+      await db.auth.signOut(); currentUser=null; showLogin();
+      message('loginMessage','Esta conta está inativa ou não possui perfil válido no NEXUS.','error');
       return;
     }
     currentProfile=data;
-    $('userName').textContent=data.full_name || data.email || 'Owner';
-    $('avatar').textContent=(data.full_name || data.email || 'O').trim().charAt(0).toUpperCase();
-    $('accountName').value=data.full_name || '—'; $('accountEmail').value=data.email || currentUser.email || '—';
-    showApp(); await loadCompanies();
+    if(data.role==='owner'){
+      $('userName').textContent=data.full_name || data.email || 'Owner';
+      $('avatar').textContent=(data.full_name || data.email || 'O').trim().charAt(0).toUpperCase();
+      document.querySelector('.usertext small').textContent='Proprietário da plataforma';
+      $('accountName').value=data.full_name || '—'; $('accountEmail').value=data.email || currentUser.email || '—';
+      $('ownerLayout').classList.remove('hidden'); $('rolePortal').classList.add('hidden');
+      showApp(); await loadCompanies(); return;
+    }
+    if(!['company_admin','engenharia','qualidade','ferramentaria','producao'].includes(data.role)){
+      await db.auth.signOut(); currentUser=null; showLogin();
+      message('loginMessage','O perfil cadastrado não é reconhecido pelo NEXUS.','error'); return;
+    }
+    if(!data.company_id){
+      await db.auth.signOut(); currentUser=null; showLogin();
+      message('loginMessage','Este usuário ainda não está vinculado a uma empresa. Peça ao administrador para corrigir o cadastro.','error'); return;
+    }
+    const {data:company,error:companyError}=await db.from('companies').select('id,name,system_name,logo_url,primary_color,secondary_color,license_expires_at,is_active').eq('id',data.company_id).maybeSingle();
+    if(companyError) throw companyError;
+    if(!company || company.is_active!==true || (company.license_expires_at && company.license_expires_at<new Date().toISOString().slice(0,10))){
+      await db.auth.signOut(); currentUser=null; showLogin();
+      message('loginMessage','A empresa vinculada está inativa ou com a licença vencida. Entre em contato com o administrador.','error'); return;
+    }
+    renderRolePortal(data,company);
   }
   async function loadCompanies() {
     const {data,error}=await db.from('companies').select('id,company_code,name,system_name,logo_url,logo_path,primary_color,secondary_color,license_expires_at,is_active,created_at').order('created_at',{ascending:false});
@@ -89,7 +148,7 @@
       return `<tr><td><strong>${escapeHtml(c.name)}</strong><br><span class="muted">${escapeHtml(c.company_code||'')} · ${escapeHtml(c.system_name||'')}</span></td><td>${date}</td><td><span class="pill ${valid?'':'off'}">${valid?'Ativa':'Inativa / vencida'}</span></td><td><button class="btn secondary edit-company" data-id="${c.id}">Editar</button></td></tr>`;
     }).join('')+'</tbody></table></div>';
   }
-  function renderCompanies(){ $('companiesTable').innerHTML=companyRows(companiesCache); $('recentCompanies').innerHTML=companyRows(companiesCache.slice(0,5)); const opts='<option value="">Selecione uma empresa</option>'+companiesCache.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join(''); const previous=$('userCompany').value; $('userCompany').innerHTML=opts; if(companiesCache.some(c=>c.id===previous)) $('userCompany').value=previous; $('editUserCompany').innerHTML=opts; document.querySelectorAll('.edit-company').forEach(b=>b.addEventListener('click',()=>editCompany(b.dataset.id))); }
+  function renderCompanies(){ $('companiesTable').innerHTML=companyRows(companiesCache); $('recentCompanies').innerHTML=companyRows(companiesCache.slice(0,5)); const opts='<option value="">Selecione uma empresa</option>'+companiesCache.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join(''); const previous=$('userCompany').value; $('userCompany').innerHTML=opts; if(companiesCache.some(c=>c.id===previous)) $('userCompany').value=previous; $('editUserCompany').innerHTML=opts; if($('connectionCompany')){const oldConnection=$('connectionCompany').value;$('connectionCompany').innerHTML=opts;if(companiesCache.some(c=>c.id===oldConnection))$('connectionCompany').value=oldConnection;} document.querySelectorAll('.edit-company').forEach(b=>b.addEventListener('click',()=>editCompany(b.dataset.id))); }
 
   $('loginForm').addEventListener('submit', async (e)=>{
     e.preventDefault(); const btn=$('loginBtn'); setBusy(btn,true,'Entrando...'); message('loginMessage','');
@@ -97,11 +156,11 @@
     catch(err){ message('loginMessage',err.message||'Não foi possível entrar.','error'); }
     finally{setBusy(btn,false,'Entrar no NEXUS');}
   });
-  $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;showLogin();});
+  $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;document.querySelector('.usertext small').textContent='';showLogin();});
   document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>{
     document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n===btn));
-    ['overview','companies','users','account'].forEach(v=>$(v+'View').classList.toggle('hidden',v!==btn.dataset.view));
-    if(btn.dataset.view==='companies'||btn.dataset.view==='users') loadCompanies().catch(e=>message('companyMessage',e.message,'error')); if(btn.dataset.view==='users') loadUsers();
+    ['overview','companies','users','connections','account'].forEach(v=>$(v+'View').classList.toggle('hidden',v!==btn.dataset.view));
+    if(btn.dataset.view==='companies'||btn.dataset.view==='users'||btn.dataset.view==='connections') loadCompanies().catch(e=>message('companyMessage',e.message,'error')); if(btn.dataset.view==='users') loadUsers(); if(btn.dataset.view==='connections') loadConnections();
   }));
   $('showCompanyForm').addEventListener('click',()=>{editingCompanyId=null;$('companyForm').reset();$('companyFormTitle').textContent='Cadastrar empresa';$('companyCode').disabled=false;$('companyFormPanel').classList.remove('hidden');$('companyName').focus();});
   $('cancelCompanyForm').addEventListener('click',()=>{$('companyFormPanel').classList.add('hidden');$('companyForm').reset();message('companyMessage','');});
@@ -113,14 +172,40 @@
     finally{setBusy(btn,false,'Salvar empresa');}
   });
   async function editCompany(id){const c=companiesCache.find(x=>x.id===id);if(!c)return;editingCompanyId=id;$('companyFormTitle').textContent='Editar empresa';$('companyCode').value=c.company_code||'';$('companyCode').disabled=true;$('companyName').value=c.name||'';$('systemName').value=c.system_name||'';$('licenseDate').value=c.license_expires_at||'';$('primaryColor').value=c.primary_color||'#142b46';$('secondaryColor').value=c.secondary_color||'#1e5a87';$('companyLogo').value='';$('companyFormPanel').classList.remove('hidden');$('companyFormPanel').scrollIntoView({behavior:'smooth'});}
+  let connectionsCache = [];
+  async function callConnection(payload){ return invokeEdgeFunction('nexus-company-connections', payload); }
+  async function loadConnections(){
+    $('connectionsTable').textContent='Carregando conexões...';
+    try{
+      const data=await callConnection({action:'list'}); connectionsCache=data.connections||[];
+      const companyById=Object.fromEntries(companiesCache.map(c=>[c.id,c.name]));
+      $('connectionsTable').innerHTML=connectionsCache.length?'<div class="table-wrap"><table><thead><tr><th>Empresa</th><th>Projeto</th><th>Status</th><th>Último teste</th><th>Ações</th></tr></thead><tbody>'+connectionsCache.map(c=>{const dt=c.last_tested_at?new Date(c.last_tested_at).toLocaleString('pt-BR'):'Nunca';const status=c.status==='connected'?'Conectado':c.status==='error'?'Com erro':'Configurado';return `<tr><td><strong>${escapeHtml(companyById[c.company_id]||'Empresa')}</strong></td><td>${escapeHtml(c.project_url)}</td><td><span class="pill ${c.status==='connected'?'':'off'}">${status}</span></td><td>${dt}</td><td><div class="section-actions"><button class="btn secondary select-connection" data-id="${c.company_id}" type="button">Editar</button><button class="btn danger delete-connection" data-id="${c.company_id}" type="button">Remover</button></div></td></tr>`}).join('')+'</tbody></table></div>':'<div class="empty">Nenhuma conexão cadastrada.</div>';
+      document.querySelectorAll('.select-connection').forEach(b=>b.addEventListener('click',()=>{const c=connectionsCache.find(x=>x.company_id===b.dataset.id);if(!c)return;$('connectionCompany').value=c.company_id;$('connectionUrl').value=c.project_url;$('connectionPublishable').value=c.publishable_key;$('connectionSecret').value='';$('connectionSecret').required=true;message('connectionMessage','Informe novamente a chave service_role para salvar uma alteração nesta conexão.');}));
+      document.querySelectorAll('.delete-connection').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Remover a conexão desta empresa?'))return;try{await callConnection({action:'delete',company_id:b.dataset.id});message('connectionMessage','Conexão removida.','success');await loadConnections();}catch(e){message('connectionMessage',e.message,'error');}}));
+    }catch(e){$('connectionsTable').textContent=e.message;}
+  }
+  $('connectionForm').addEventListener('submit',async e=>{
+    e.preventDefault();const btn=$('saveConnectionBtn');setBusy(btn,true,'Salvando...');message('connectionMessage','');
+    try{await callConnection({action:'save',company_id:$('connectionCompany').value,project_url:$('connectionUrl').value.trim(),publishable_key:$('connectionPublishable').value.trim(),service_role_key:$('connectionSecret').value.trim()});$('connectionSecret').value='';$('connectionSecret').required=true;message('connectionMessage','Conexão salva com criptografia. Agora teste a conexão.','success');await loadConnections();}
+    catch(e){message('connectionMessage',e.message,'error');}finally{setBusy(btn,false,'Salvar conexão');}
+  });
+  $('testConnectionBtn').addEventListener('click',async()=>{const id=$('connectionCompany').value;if(!id){message('connectionMessage','Selecione uma empresa.','error');return;}const b=$('testConnectionBtn');setBusy(b,true,'Testando...');try{const result=await callConnection({action:'test',company_id:id});message('connectionMessage',result.message||'Conexão OK.','success');await loadConnections();}catch(e){message('connectionMessage',e.message,'error');await loadConnections();}finally{setBusy(b,false,'Testar conexão');}});
+  $('clearConnectionBtn').addEventListener('click',()=>{$('connectionForm').reset();$('connectionSecret').required=true;message('connectionMessage','');});
+
   $('saveAccountBtn').addEventListener('click',async()=>{const b=$('saveAccountBtn');setBusy(b,true,'Salvando...');try{const name=$('accountName').value.trim();if(!name)throw new Error('Informe seu nome.');const {error}=await db.from('profiles').update({full_name:name}).eq('id',currentUser.id);if(error)throw error;currentProfile.full_name=name;$('userName').textContent=name;$('avatar').textContent=name.charAt(0).toUpperCase();message('accountMessage','Nome atualizado.','success');}catch(e){message('accountMessage',e.message,'error');}finally{setBusy(b,false,'Salvar meu nome');}});
-  async function callUserAdmin(payload) {
-    const { data, error } = await db.functions.invoke('nexus-admin-users', { body: payload });
-    if (error) throw new Error(error.message || 'Falha ao comunicar com a função de usuários.');
-    if (data?.error) throw new Error(data.error);
+  async function invokeEdgeFunction(name, payload) {
+    const { data, error } = await db.functions.invoke(name, { body: payload });
+    if (error) {
+      let detail = error.message || 'Falha ao comunicar com a função.';
+      try { const ctx = error.context; if (ctx && typeof ctx.clone === 'function') { const body = await ctx.clone().json(); detail = body.error || body.message || detail; if (body.details) detail += ' Detalhes: ' + body.details; } } catch (_) {}
+      if (data?.error) detail = data.details ? data.error + ' Detalhes: ' + data.details : data.error;
+      throw new Error(detail);
+    }
+    if (data?.error) throw new Error(data.details ? data.error + ' Detalhes: ' + data.details : data.error);
     if (!data?.success) throw new Error('A operação não foi confirmada pelo servidor.');
     return data;
   }
+  async function callUserAdmin(payload) { return invokeEdgeFunction('nexus-admin-users', payload); }
 
   async function loadUsers(){
     const id=$('userCompany').value;
