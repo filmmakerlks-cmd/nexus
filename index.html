@@ -7,9 +7,9 @@
   <title>NEXUS | Central</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root{--bg:#081321;--panel:#101f32;--panel2:#14263c;--line:#243951;--text:#edf4fc;--muted:#91a5bc;--cyan:#26c8be;--blue:#4388c7;--danger:#ff7272;--ok:#5bd6a2}
+    :root{--bg:#081321;--panel:#101f32;--panel2:#14263c;--line:#243951;--text:#edf4fc;--muted:#91a5bc;--cyan:#26c8be;--blue:#4388c7;--company-primary:#26c8be;--company-secondary:#328bd0;--danger:#ff7272;--ok:#5bd6a2}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#173b58 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-    button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{max-width:1180px;margin:auto;padding:28px 22px 50px}.brand{display:flex;align-items:center;gap:13px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#26c8be,#2478a8);display:grid;place-items:center;box-shadow:0 8px 28px #26c8be33}.mark svg{width:29px;height:29px}.brand-name{font-size:22px;font-weight:800;letter-spacing:3px}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:2px}.login-wrap{min-height:90vh;display:grid;place-items:center}.login-card{width:min(100%,430px);padding:34px;background:#101f32ed;border:1px solid var(--line);border-radius:22px;box-shadow:0 25px 80px #0005}.login-card .brand{justify-content:center;margin-bottom:30px}.login-card h1{text-align:center;font-size:23px;margin:0 0 8px}.muted{color:var(--muted)}.login-card p{text-align:center;margin:0 0 27px;color:var(--muted);font-size:13px}.field{display:grid;gap:8px;margin:15px 0}.field label{font-size:12px;color:#b7c7d9;font-weight:650}.field input{width:100%;background:#091626;border:1px solid var(--line);color:var(--text);padding:13px 14px;border-radius:10px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #26c8be1c}.field input[type="file"]{padding:10px}.field input[type="color"]{height:48px;padding:5px;background:#091626;border:1px solid var(--line);cursor:pointer;min-width:100%;}.field input[type="color"]::-webkit-color-swatch-wrapper{padding:2px}.field input[type="color"]::-webkit-color-swatch{border:0;border-radius:6px}.field input[type="color"]::-moz-color-swatch{border:0;border-radius:6px}.btn{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(100deg,#20bdb4,#328bd0);color:#061622;font-weight:800}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#1c3048;color:#dce9f6;border:1px solid var(--line)}.btn.danger{background:#512a36;color:#ffd9df;border:1px solid #75404c}.full{width:100%;margin-top:8px}.message{font-size:13px;margin-top:14px;min-height:18px;color:var(--muted)}.message.error{color:#ff9292}.message.success{color:var(--ok)}
+    button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{max-width:1180px;margin:auto;padding:28px 22px 50px}.brand{display:flex;align-items:center;gap:13px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--company-primary),var(--company-secondary));display:grid;place-items:center;box-shadow:0 8px 28px #26c8be33}.mark svg{width:29px;height:29px}.brand-name{font-size:22px;font-weight:800;letter-spacing:3px}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:2px}.login-wrap{min-height:90vh;display:grid;place-items:center}.login-card{width:min(100%,430px);padding:34px;background:#101f32ed;border:1px solid var(--line);border-radius:22px;box-shadow:0 25px 80px #0005}.login-card .brand{justify-content:center;margin-bottom:30px}.login-card h1{text-align:center;font-size:23px;margin:0 0 8px}.muted{color:var(--muted)}.login-card p{text-align:center;margin:0 0 27px;color:var(--muted);font-size:13px}.field{display:grid;gap:8px;margin:15px 0}.field label{font-size:12px;color:#b7c7d9;font-weight:650}.field input{width:100%;background:#091626;border:1px solid var(--line);color:var(--text);padding:13px 14px;border-radius:10px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #26c8be1c}.field input[type="file"]{padding:10px}.field input[type="color"]{height:48px;padding:5px;background:#091626;border:1px solid var(--line);cursor:pointer;min-width:100%;}.field input[type="color"]::-webkit-color-swatch-wrapper{padding:2px}.field input[type="color"]::-webkit-color-swatch{border:0;border-radius:6px}.field input[type="color"]::-moz-color-swatch{border:0;border-radius:6px}.btn{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(100deg,var(--company-primary),var(--company-secondary));color:#061622;font-weight:800}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#1c3048;color:#dce9f6;border:1px solid var(--line)}.btn.danger{background:#512a36;color:#ffd9df;border:1px solid #75404c}.full{width:100%;margin-top:8px}.message{font-size:13px;margin-top:14px;min-height:18px;color:var(--muted)}.message.error{color:#ff9292}.message.success{color:var(--ok)}
     header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:25px;border-bottom:1px solid var(--line)}.userline{display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;background:#1d5265;color:#a9fff5;display:grid;place-items:center;font-weight:800}.usertext{font-size:13px}.usertext small{display:block;color:var(--muted);margin-top:3px}.top-actions{display:flex;align-items:center;gap:10px}.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:24px;margin-top:25px}.sidebar{background:#0e1c2d;border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content}.nav{width:100%;text-align:left;border:0;background:transparent;color:#aebfd1;padding:12px;border-radius:9px;margin:3px 0}.nav.active,.nav:hover{background:#19334a;color:#eaffff}.nav.active{box-shadow:inset 3px 0 var(--cyan)}main{min-width:0}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.heading h1{font-size:25px;margin:0 0 6px}.heading p{color:var(--muted);margin:0;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:linear-gradient(145deg,#12243a,#0e1d2f);border:1px solid var(--line);border-radius:15px;padding:18px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:9px}.panel h2{font-size:16px;margin:0 0 15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #24364b;font-size:13px}th{color:#91a5bc;font-size:11px;text-transform:uppercase;letter-spacing:.7px}td{color:#e1ebf5}.pill{display:inline-flex;padding:5px 9px;border-radius:30px;background:#183b43;color:#82e7d5;font-size:11px;font-weight:700}.pill.off{background:#482a35;color:#ffb2b2}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .wide{grid-column:1/-1}.panel + .panel{margin-top:18px}.section-actions{display:flex;gap:10px;align-items:center}.footnote{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
     @media(max-width:760px){.shell{padding:18px 13px 35px}.layout{grid-template-columns:1fr;gap:15px}.sidebar{display:flex;overflow:auto;gap:5px;padding:7px}.nav{white-space:nowrap;width:auto;margin:0;padding:10px 12px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.heading{align-items:center}.heading h1{font-size:22px}.top-actions .btn{padding:9px 11px;font-size:12px}.brand-name{font-size:19px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
   </style>
@@ -27,6 +27,11 @@
     <header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 23V9l18 14V9" stroke="#06202b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 25h24" stroke="#06202b" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div><div><div class="brand-name">NEXUS</div><div class="brand-sub">CENTRAL PLATFORM</div></div></div><div class="top-actions"><div class="userline"><div class="avatar" id="avatar">O</div><div class="usertext"><span id="userName">Owner</span><small>Proprietário da plataforma</small></div></div><button class="btn secondary" id="logoutBtn">Sair</button></div></header>
     <section id="rolePortal" class="hidden" style="margin-top:28px">
       <div class="panel" style="padding:26px">
+        <div class="company-brand" id="companyBrand" style="display:flex;align-items:center;gap:18px;margin-bottom:22px;min-height:76px">
+          <img id="roleCompanyLogo" alt="Logo da empresa" style="display:none;max-width:180px;max-height:76px;object-fit:contain;background:#fff;border-radius:10px;padding:8px">
+          <div id="roleCompanyLogoFallback" class="mark" style="width:64px;height:64px;font-size:22px;font-weight:800">N</div>
+          <div><div id="roleCompanyBrandName" style="font-size:20px;font-weight:800">NEXUS</div><div style="font-size:11px;color:var(--muted);letter-spacing:1px">PLATAFORMA DA EMPRESA</div></div>
+        </div>
         <div class="heading"><div><span class="pill" id="roleBadge">ACESSO</span><h1 id="roleTitle" style="margin-top:12px">Área da empresa</h1><p id="roleDescription">Bem-vindo ao NEXUS.</p></div></div>
         <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
           <div class="stat"><span>Empresa vinculada</span><strong id="roleCompanyName" style="font-size:20px">—</strong></div>
@@ -61,7 +66,15 @@
   function message(id, text, type='') { const el=$(id); el.textContent=text; el.className='message'+(type?' '+type:''); }
   function escapeHtml(value='') { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function setBusy(button, busy, label) { button.disabled=busy; if(busy){button.dataset.old=button.textContent;button.textContent=label||'Aguarde...';}else{button.textContent=button.dataset.old||label||'Salvar';} }
-  function showLogin(){ $('loginScreen').classList.remove('hidden'); $('appScreen').classList.add('hidden'); $('ownerLayout').classList.add('hidden'); $('rolePortal').classList.add('hidden'); }
+  function setCompanyTheme(primary, secondary){
+    const root=document.documentElement;
+    root.style.setProperty('--company-primary', /^#[0-9a-fA-F]{6}$/.test(primary||'') ? primary : '#26c8be');
+    root.style.setProperty('--company-secondary', /^#[0-9a-fA-F]{6}$/.test(secondary||'') ? secondary : '#328bd0');
+    root.style.setProperty('--cyan', /^#[0-9a-fA-F]{6}$/.test(primary||'') ? primary : '#26c8be');
+    root.style.setProperty('--blue', /^#[0-9a-fA-F]{6}$/.test(secondary||'') ? secondary : '#4388c7');
+  }
+  function resetCompanyTheme(){ setCompanyTheme('#26c8be','#328bd0'); }
+  function showLogin(){ resetCompanyTheme(); $('loginScreen').classList.remove('hidden'); $('appScreen').classList.add('hidden'); $('ownerLayout').classList.add('hidden'); $('rolePortal').classList.add('hidden'); }
   function showApp(){ $('loginScreen').classList.add('hidden'); $('appScreen').classList.remove('hidden'); }
 
   const roleConfig = {
@@ -78,6 +91,7 @@
     if(!cfg) throw new Error('Perfil de acesso não reconhecido. Solicite ao administrador que revise seu cadastro.');
     $('ownerLayout').classList.add('hidden');
     $('rolePortal').classList.remove('hidden');
+    setCompanyTheme(company.primary_color, company.secondary_color);
     $('userName').textContent=profile.full_name||profile.email||'Usuário';
     $('avatar').textContent=(profile.full_name||profile.email||'U').trim().charAt(0).toUpperCase();
     document.querySelector('.usertext small').textContent=cfg.label;
@@ -85,6 +99,16 @@
     $('roleTitle').textContent=cfg.title;
     $('roleDescription').textContent=cfg.description;
     $('roleCompanyName').textContent=company.name;
+    $('roleCompanyBrandName').textContent=company.system_name || company.name || 'NEXUS';
+    const logoEl=$('roleCompanyLogo');
+    const logoFallback=$('roleCompanyLogoFallback');
+    const logoUrl=company.logo_url || (company.logo_path ? db.storage.from('company-logos').getPublicUrl(company.logo_path).data.publicUrl : '');
+    logoEl.style.display='none';
+    logoFallback.style.display='grid';
+    logoFallback.textContent=(company.name || 'N').trim().charAt(0).toUpperCase();
+    logoEl.onerror=()=>{logoEl.style.display='none';logoFallback.style.display='grid';};
+    logoEl.onload=()=>{logoEl.style.display='block';logoFallback.style.display='none';};
+    if(logoUrl){logoEl.src=logoUrl; if(logoEl.complete && logoEl.naturalWidth>0){logoEl.style.display='block';logoFallback.style.display='none';}} else {logoEl.removeAttribute('src');}
     const valid=company.is_active && (!company.license_expires_at || company.license_expires_at>=new Date().toISOString().slice(0,10));
     $('roleLicenseStatus').textContent=valid?'Ativa':'Inativa / vencida';
     $('roleLicenseStatus').style.color=valid?'var(--ok)':'var(--danger)';
@@ -113,7 +137,7 @@
       $('avatar').textContent=(data.full_name || data.email || 'O').trim().charAt(0).toUpperCase();
       document.querySelector('.usertext small').textContent='Proprietário da plataforma';
       $('accountName').value=data.full_name || '—'; $('accountEmail').value=data.email || currentUser.email || '—';
-      $('ownerLayout').classList.remove('hidden'); $('rolePortal').classList.add('hidden');
+      resetCompanyTheme(); $('ownerLayout').classList.remove('hidden'); $('rolePortal').classList.add('hidden');
       showApp(); await loadCompanies(); return;
     }
     if(!['company_admin','engenharia','qualidade','ferramentaria','producao'].includes(data.role)){
@@ -124,7 +148,7 @@
       await db.auth.signOut(); currentUser=null; showLogin();
       message('loginMessage','Este usuário ainda não está vinculado a uma empresa. Peça ao administrador para corrigir o cadastro.','error'); return;
     }
-    const {data:company,error:companyError}=await db.from('companies').select('id,name,system_name,logo_url,primary_color,secondary_color,license_expires_at,is_active').eq('id',data.company_id).maybeSingle();
+    const {data:company,error:companyError}=await db.from('companies').select('id,name,system_name,logo_url,logo_path,primary_color,secondary_color,license_expires_at,is_active').eq('id',data.company_id).maybeSingle();
     if(companyError) throw companyError;
     if(!company || company.is_active!==true || (company.license_expires_at && company.license_expires_at<new Date().toISOString().slice(0,10))){
       await db.auth.signOut(); currentUser=null; showLogin();
