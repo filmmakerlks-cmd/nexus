@@ -238,7 +238,7 @@ body{background:#f3f6fa;color:#172b43}
 .login-brand{display:flex;align-items:center;flex-direction:column;gap:6px;margin:2px 0 22px;color:#08294f}.login-brand .nexus-mark{width:72px;height:72px;background:linear-gradient(145deg,#04172f,#0b4f86);border:0;border-radius:20px}.login-brand .nexus-mark svg{width:54px;height:54px}.login-brand b{font-size:25px;letter-spacing:.16em}.login-brand span{font-size:10px;letter-spacing:.22em;color:#718198}.login h2{text-align:center;color:#09294c}.login>p{text-align:center}.login button[type=submit]{background:linear-gradient(110deg,#061b38,#0b4f86);padding:14px}
 .tabs{gap:5px;margin:0 0 16px;padding:7px;background:#e9eef4;border:1px solid #dfe6ee;border-radius:12px;position:static;box-shadow:none}
 .tabs button{background:transparent;color:#50647b;padding:8px 11px;font-size:12px;border-radius:8px}.tabs button.active{background:#fff;color:#09294c;box-shadow:0 1px 4px #102b4915}
-.owner-dashboard{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}.owner-welcome{background:linear-gradient(115deg,#061b38,#0b4f86);color:#fff;border-radius:16px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}.owner-kicker{font-size:10px;letter-spacing:.18em;opacity:.72;font-weight:700}.owner-welcome h3{font-size:22px;margin:7px 0}.owner-welcome p{font-size:13px;color:#d6e3f1;margin:0;max-width:520px}.owner-welcome-mark{font-size:64px;font-weight:800;color:#ffffff20;line-height:1}.owner-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.owner-stat{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}.owner-stat span{display:block;color:#718198;font-size:12px}.owner-stat strong{display:block;color:#08294f;font-size:25px;margin-top:4px}.owner-shortcuts{display:flex;flex-wrap:wrap;gap:8px}.owner-shortcuts button{background:#edf3f8;color:#173d63;border:1px solid #dce6ef;font-size:12px;padding:9px 12px}.connection-panel{scroll-margin-top:16px}#ownerCompanyBar{display:flex}#ownerCompanyBar.hidden{display:none!important}#tabs button.hidden{display:none!important}.connection-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.connection-actions button{font-size:13px}.connection-status{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f1f5f9;color:#53677e;font-size:13px}.connection-status.ok{background:#eaf7f0;color:#176342}.connection-status.bad{background:#fff0f0;color:#9c2424}
+.owner-dashboard{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}.owner-welcome{background:linear-gradient(115deg,#061b38,#0b4f86);color:#fff;border-radius:16px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}.owner-kicker{font-size:10px;letter-spacing:.18em;opacity:.72;font-weight:700}.owner-welcome h3{font-size:22px;margin:7px 0}.owner-welcome p{font-size:13px;color:#d6e3f1;margin:0;max-width:520px}.owner-welcome-mark{font-size:64px;font-weight:800;color:#ffffff20;line-height:1}.owner-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.owner-stat{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}.owner-stat span{display:block;color:#718198;font-size:12px}.owner-stat strong{display:block;color:#08294f;font-size:25px;margin-top:4px}.owner-shortcuts{display:flex;flex-wrap:wrap;gap:8px}.owner-shortcuts button{background:#edf3f8;color:#173d63;border:1px solid #dce6ef;font-size:12px;padding:9px 12px}.owner-shortcuts button[data-owner-tab]{background:#fff;color:#0b4f86;border-color:#b9ccde}.owner-shortcuts button[data-owner-tab]:hover{background:#edf5fb}.connection-panel{scroll-margin-top:16px}#ownerCompanyBar{display:flex}#ownerCompanyBar.hidden{display:none!important}#tabs button.hidden{display:none!important}.connection-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.connection-actions button{font-size:13px}.connection-status{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f1f5f9;color:#53677e;font-size:13px}.connection-status.ok{background:#eaf7f0;color:#176342}.connection-status.bad{background:#fff0f0;color:#9c2424}
 @media(max-width:640px){.brand-header{padding:12px 14px}.brand-title b{font-size:15px}.tabs{position:static}.owner-stats{grid-template-columns:1fr}.owner-welcome{padding:18px}.owner-welcome-mark{font-size:44px}.login-state .wrap{margin:4vh auto}.login{padding:22px}}
 </style>
 </head>
@@ -247,15 +247,15 @@ body{background:#f3f6fa;color:#172b43}
 <main class="wrap">
 <section id="loginView" class="card login"><div class="login-brand"><div class="nexus-mark large"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 43c-5-1-7-5-7-10 0-6 5-11 11-11 2-9 10-15 20-15 9 0 17 6 19 15 6 1 9 5 9 11 0 6-5 11-11 11H10Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M20 42V23l24 20V24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>NEXUS</b><span>GESTÃO INDUSTRIAL</span></div><h2>Acessar sistema</h2><p class="muted">Entre com seu e-mail e senha cadastrados no NEXUS.</p><form id="loginForm"><label>E-mail</label><input id="email" type="email" autocomplete="username" required><label>Senha</label><input id="password" type="password" autocomplete="current-password" required><button style="width:100%;margin-top:18px">Entrar</button></form><div id="loginMsg" class="msg hidden"></div></section>
 <section id="appView" class="hidden">
-<nav class="tabs" id="tabs" aria-label="Menu principal"><button data-tab="home" class="active">🏠 Início</button><button data-tab="register">📝 Lançar</button><button data-tab="history">📋 Lançamentos</button><button data-tab="daily" class="adminTab hidden">📅 Diário</button><button data-tab="monthly" class="monthlyAccess hidden">📊 Mensal</button><button data-tab="performance" class="adminTab hidden">👷 Desempenho</button><button data-tab="tooling" class="toolingTab hidden">🛠️ Ferramentaria</button><button data-tab="quality" class="qualityTab hidden">🧪 Qualidade</button><button data-tab="people" class="adminTab hidden">👥 Usuários</button><button data-tab="owner" class="ownerOnly hidden">⚙️ Administração</button></nav>
-<div id="ownerCompanyBar" class="dept-report-card hidden" style="margin:0 0 14px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:190px"><strong>Empresa para consulta</strong><div class="muted" style="font-size:12px">Selecione a empresa cujos relatórios deseja visualizar.</div></div><select id="ownerReportCompanySelect" style="max-width:360px;min-width:220px"><option value="">Selecione uma empresa</option></select></div>
+<nav class="tabs" id="tabs" aria-label="Menu principal"><button data-tab="home" class="active">🏠 Início</button><button data-tab="register">📝 Lançar</button><button data-tab="history">📋 Lançamentos</button><button data-tab="daily" class="adminTab hidden">📅 Diário</button><button data-tab="monthly" class="monthlyAccess hidden">📊 Mensal</button><button data-tab="performance" class="adminTab hidden">👷 Desempenho</button><button data-tab="tooling" class="toolingTab hidden">🛠️ Ferramentaria</button><button data-tab="quality" class="qualityTab hidden">🧪 Qualidade</button><button data-tab="people" class="adminTab hidden">👥 Usuários</button><button data-tab="owner" class="ownerOnly hidden">⚙️ Gestão NEXUS</button></nav>
+<div id="ownerCompanyBar" class="dept-report-card hidden" style="margin:0 0 14px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:190px"><strong>Empresa selecionada</strong><div class="muted" style="font-size:12px">Escolha a empresa para consultar relatórios e administrar seus usuários. O Owner continua com a identidade visual do NEXUS.</div></div><select id="ownerReportCompanySelect" style="max-width:360px;min-width:220px"><option value="">Selecione uma empresa</option></select></div>
 <section id="owner" class="card panel hidden">
   <h2>🏢 Administração da plataforma</h2>
   <p class="muted">Área exclusiva do proprietário. Gerencie empresas, conexões, identidade visual e licenças.</p>
   <div class="owner-dashboard" id="ownerDashboard">
-    <div class="owner-welcome"><div><span class="owner-kicker">CENTRAL DE CONTROLE</span><h3>Painel de administração</h3><p>Acompanhe sua plataforma e acesse as configurações sem perder espaço de trabalho.</p></div><div class="owner-welcome-mark">N</div></div>
+    <div class="owner-welcome"><div><span class="owner-kicker">NEXUS · CENTRAL DO PROPRIETÁRIO</span><h3>Gestão da plataforma</h3><p>Administre empresas, conexões, licenças e usuários. Selecione uma empresa acima para consultar seus relatórios. Esta área não possui lançamentos operacionais.</p></div><div class="owner-welcome-mark">N</div></div>
     <div class="owner-stats"><div class="owner-stat"><span>Empresas cadastradas</span><strong id="ownerCompanyCount">—</strong></div><div class="owner-stat"><span>Empresas ativas</span><strong id="ownerActiveCount">—</strong></div><div class="owner-stat"><span>Conexões configuradas</span><strong id="ownerConnectionCount">—</strong></div></div>
-    <div class="owner-shortcuts"><button type="button" data-owner-scroll="companyForm">＋ Cadastrar empresa</button><button type="button" data-owner-scroll="connectionPanel">▣ Conectar banco de dados</button><button type="button" data-owner-scroll="companiesTable">▤ Empresas e licenças</button></div>
+    <div class="owner-shortcuts"><button type="button" data-owner-scroll="companyForm">＋ Cadastrar empresa</button><button type="button" data-owner-scroll="connectionPanel">▣ Conectar banco de dados</button><button type="button" data-owner-scroll="companiesTable">▤ Empresas e licenças</button><button type="button" data-owner-tab="daily">📅 Relatório diário</button><button type="button" data-owner-tab="monthly">📊 Relatório mensal</button><button type="button" data-owner-tab="performance">👷 Desempenho</button><button type="button" data-owner-tab="tooling">🛠️ Ferramentaria</button><button type="button" data-owner-tab="quality">🧪 Qualidade</button></div>
   </div>
   <div class="dept-report-card" style="margin:12px 0 18px">
     <h3>➕ Cadastrar empresa</h3>
@@ -285,10 +285,7 @@ body{background:#f3f6fa;color:#172b43}
     <div id="connectionStatus" class="connection-status" aria-live="polite">Selecione uma empresa para consultar a conexão.</div>
     <div id="connectionMsg" class="msg hidden" role="status"></div>
   </div>
-  <div class="dept-report-card">
-    <h3>🧪 Empresa ativa para testes</h3><p class="muted">Selecione uma empresa para visualizar e testar os módulos usando o contexto dela.</p>
-    <label for="activeCompanySelect">Empresa selecionada</label><select id="activeCompanySelect"><option value="">Selecione uma empresa</option></select><div id="activeCompanyMsg" class="msg hidden"></div>
-  </div>
+  <div class="hidden" aria-hidden="true"><select id="activeCompanySelect"><option value="">Selecione uma empresa</option></select><div id="activeCompanyMsg" class="msg hidden"></div></div>
 </section>
 
 <div id="home" class="card panel">
@@ -404,7 +401,7 @@ const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function msg(id,text,error=false){const el=$(id);el.textContent=text;el.className='msg '+(error?'error':'success');el.classList.remove('hidden')}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function canOpenTab(name){if(!profile)return false;if(isOwner())return ['owner','people'].includes(name)||(['daily','monthly','performance','tooling','quality'].includes(name)&&!!activeCompanyId);if(isCompanyAdmin())return name!=='owner';if(profile.role==='engenharia')return name==='monthly';if(profile.role==='ferramentaria')return name==='tooling';if(profile.role==='qualidade')return name==='quality';if(profile.role==='producao'||profile.role==='employee')return ['home','register','history'].includes(name);return false}
+function canOpenTab(name){if(!profile)return false;if(isOwner())return name==='owner'||(name==='people'&&!!activeCompanyId)||(['daily','monthly','performance','tooling','quality'].includes(name)&&!!activeCompanyId);if(isCompanyAdmin())return name!=='owner';if(profile.role==='engenharia')return name==='monthly';if(profile.role==='ferramentaria')return name==='tooling';if(profile.role==='qualidade')return name==='quality';if(profile.role==='producao'||profile.role==='employee')return ['home','register','history'].includes(name);return false}
 function showTab(name){if(!canOpenTab(name)){alert(isOwner()&&!activeCompanyId?'Selecione uma empresa no painel do proprietário antes de acessar os módulos.':'Seu perfil não tem acesso a esta área.');name=isOwner()?'owner':'home'}document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));$(name).classList.remove('hidden');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='home')loadHomeDashboard();if(name==='history')loadHistory();if(name==='daily')loadDaily();if(name==='monthly')loadMonthly();if(name==='performance')initPerformance();if(name==='tooling')loadToolingReport();if(name==='quality')loadQualityReport();if(name==='people')loadPeople();if(name==='owner')loadOwnerPanel()}
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
 function donutMarkup(values,total){const colors=['#0878b9','#00a6d6','#8aa5bd'];let angle=0;const parts=values.map((v,i)=>{const start=angle;angle+=total?v/total*100:0;return `${colors[i]} ${start}% ${angle}%`});const labels=['Seleção','Revisão','Retrabalho'];return `<div class="donut-wrap"><div class="donut" style="background:${total?`conic-gradient(${parts.join(',')})`:'#e7edf3'}"><div class="donut-center"><strong>${total}</strong><span>PEÇAS</span></div></div><div class="legend">${values.map((v,i)=>`<div class="legend-item"><i class="legend-dot" style="background:${colors[i]}"></i>${labels[i]} <b>${v}</b></div>`).join('')}</div></div>`}
@@ -632,6 +629,8 @@ boot();
   const originalShowLogin=window.showLogin;
   // Reset the header and tenant palette whenever the user returns to login.
   const resetNexusBrand=()=>{
+    if(typeof setBrowserIcon==='function')setBrowserIcon(NEXUS_FAVICON);
+    document.title='NEXUS | Gestão Industrial';
     document.documentElement.style.setProperty('--navy','#061b38');
     document.documentElement.style.setProperty('--blue','#0b4f86');
     document.documentElement.style.setProperty('--company-primary','#061b38');
@@ -647,10 +646,18 @@ boot();
   const originalApplyBranding=window.applyCompanyBranding;
   if(typeof originalApplyBranding==='function'){
     window.applyCompanyBranding=async function(company){
+      // Owner represents the NEXUS platform, not the tenant currently selected for reporting.
+      if(profile?.role==='owner'){
+        await originalApplyBranding(null);
+        resetNexusBrand();
+        document.body.classList.remove('login-state');
+        return;
+      }
       if(!company){resetNexusBrand();return}
       await originalApplyBranding(company);
       const mark=document.getElementById('nexusMark'); if(mark) mark.classList.add('hidden');
       document.body.classList.remove('login-state');
+      document.title=(company.system_name||company.name||'Gestão Industrial')+' | NEXUS';
     };
   }
   // Login form success moves from fixed NEXUS identity to the tenant identity only after auth.
@@ -659,6 +666,7 @@ boot();
   const owner=document.getElementById('owner');
   if(owner){
     owner.querySelectorAll('[data-owner-scroll]').forEach(btn=>btn.addEventListener('click',()=>{const target=document.getElementById(btn.dataset.ownerScroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}));
+    owner.querySelectorAll('[data-owner-tab]').forEach(btn=>btn.addEventListener('click',()=>{if(!activeCompanyId){alert('Selecione uma empresa no campo acima para abrir os relatórios.');document.getElementById('ownerCompanyBar')?.scrollIntoView({behavior:'smooth',block:'center'});return}showTab(btn.dataset.ownerTab)}));
   }
   const connectionCache=new Map();
   const connSelect=document.getElementById('connectionCompanySelect');
