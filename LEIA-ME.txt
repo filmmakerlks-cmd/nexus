@@ -1,0 +1,24 @@
+NEXUS CENTRAL - PACOTE DE TESTE
+
+ARQUIVOS
+- index.html: aplicação web atual, configurada para o projeto Supabase NEXUS Central.
+- schema.sql: estrutura inicial do banco (companies, profiles, production_entries e license_history).
+
+PUBLICAÇÃO PELO GITHUB
+1. Abra o repositório nexus-central.
+2. Envie index.html para a raiz do repositório (nome exato: index.html).
+3. Em Settings > Pages, configure Deploy from a branch, branch main, pasta / (root).
+4. Aguarde o endereço do GitHub Pages.
+
+CONFIGURAÇÃO SUPABASE
+O index.html usa a URL e a chave publishable do projeto NEXUS Central.
+Nunca coloque service_role ou sb_secret no HTML.
+
+IMPORTANTE SOBRE ESTA VERSÃO
+Esta é uma versão de teste integrada a um único projeto Supabase (NEXUS Central). O HTML usa esse mesmo projeto para autenticação, empresas, perfis e lançamentos operacionais. Portanto, ainda NÃO implementa o isolamento de um banco operacional Supabase independente para cada empresa.
+Não execute schema.sql novamente se o esquema já foi instalado e o perfil owner já foi promovido. O arquivo é uma cópia de referência; alterações futuras devem ser aplicadas por migrações cuidadosamente revisadas.
+
+SEGURANÇA
+- A chave publishable pode ficar no navegador; service_role/sb_secret nunca.
+- Antes de usar com dados reais ou empresas clientes, revisar RLS, fluxos de criação/edição de usuários e estratégia de isolamento por empresa.
+- O cadastro de usuários via Auth Admin exige backend/Edge Function segura; não usar service_role no frontend.
