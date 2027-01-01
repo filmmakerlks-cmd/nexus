@@ -587,6 +587,13 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="primary" id="ownerStatSave">Salvar cartões</button><button type="button" class="secondary" id="ownerStatReset">Restaurar padrão</button></div>
 <p id="ownerStatMsg" class="msg hidden" role="status" aria-live="polite"></p>
 </div>
+<div style="border:1px solid #cbd3db;border-radius:14px;padding:16px;margin:18px 0;background:#f4f6f8">
+<h4 style="margin:0 0 8px">5. Texto dos atalhos (.owner-function b)</h4>
+<p class="muted">Personalize separadamente o tamanho e a cor do texto em negrito dos cartões de funções do painel Owner.</p>
+<div class="row"><div><label for="ownerFunctionTextSize">Tamanho da fonte</label><input id="ownerFunctionTextSize" type="range" min="10" max="22" step="1" value="13" style="width:100%"><small id="ownerFunctionTextSizeValue">13 px</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="primary" id="ownerFunctionTextSizeSave">Salvar tamanho</button><button type="button" class="secondary" id="ownerFunctionTextSizeReset">Restaurar</button></div><p id="ownerFunctionTextSizeMsg" class="msg hidden" role="status" aria-live="polite"></p></div>
+<div><label for="ownerFunctionTextColor">Cor do texto</label><input id="ownerFunctionTextColor" type="color" value="#ffffff" style="width:72px;height:46px;padding:4px"><strong id="ownerFunctionTextColorValue">#FFFFFF</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="primary" id="ownerFunctionTextColorSave">Salvar cor</button><button type="button" class="secondary" id="ownerFunctionTextColorReset">Restaurar</button></div><p id="ownerFunctionTextColorMsg" class="msg hidden" role="status" aria-live="polite"></p></div></div>
+<div id="ownerFunctionTextPreview" style="margin-top:12px;padding:14px;border:1px solid #cbd3db;border-radius:10px;background:#fff"><b style="font-size:13px;color:#ffffff">Prévia do texto dos atalhos</b></div>
+</div>
 </div></div>
 <div class="owner-subpage hidden" id="ownerCompanyFormPage">
 <div class="dept-report-card" style="margin:12px 0 18px">
@@ -1280,6 +1287,28 @@ boot();
   document.getElementById('ownerStatSave')?.addEventListener('click',()=>{try{Object.keys(statKeys).forEach(k=>localStorage.setItem(statKeys[k],String(statState[k])));if(statMsg){statMsg.textContent='Aparência dos cartões de indicadores salva neste navegador.';statMsg.className='msg success';}}catch(_e){if(statMsg){statMsg.textContent='Não foi possível salvar as configurações.';statMsg.className='msg error';}}});
   document.getElementById('ownerStatReset')?.addEventListener('click',()=>{Object.assign(statState,statDefaults);Object.keys(statKeys).forEach(k=>{try{localStorage.removeItem(statKeys[k]);}catch(_e){}});applyOwnerStatTheme();if(statMsg){statMsg.textContent='Padrão dos cartões restaurado.';statMsg.className='msg success';}});
 
+  // Personalização independente do texto em negrito dos atalhos do Owner (.owner-function b).
+  const ownerFunctionTextSize=document.getElementById('ownerFunctionTextSize');
+  const ownerFunctionTextColor=document.getElementById('ownerFunctionTextColor');
+  const ownerFunctionTextSizeDefault=13, ownerFunctionTextColorDefault='#ffffff';
+  const ownerFunctionTextSizeKey='nexus_owner_function_text_size_v1';
+  const ownerFunctionTextColorKey='nexus_owner_function_text_color_v1';
+  const ownerFunctionTextSizeValue=document.getElementById('ownerFunctionTextSizeValue');
+  const ownerFunctionTextColorValue=document.getElementById('ownerFunctionTextColorValue');
+  const ownerFunctionTextPreview=document.getElementById('ownerFunctionTextPreview');
+  let savedFunctionTextSize=ownerFunctionTextSizeDefault, savedFunctionTextColor=ownerFunctionTextColorDefault;
+  try{const v=Number(localStorage.getItem(ownerFunctionTextSizeKey));if(Number.isFinite(v)&&v>=10&&v<=22)savedFunctionTextSize=v;}catch(_e){}
+  try{const v=localStorage.getItem(ownerFunctionTextColorKey);if(validOwnerColor(v))savedFunctionTextColor=v;}catch(_e){}
+  const applyOwnerFunctionTextSize=value=>{const n=Math.max(10,Math.min(22,Number(value)||ownerFunctionTextSizeDefault));document.body.style.setProperty('--nexus-owner-function-text-size',n+'px');if(ownerFunctionTextSize)ownerFunctionTextSize.value=String(n);if(ownerFunctionTextSizeValue)ownerFunctionTextSizeValue.textContent=n+' px';if(ownerFunctionTextPreview){const b=ownerFunctionTextPreview.querySelector('b');if(b)b.style.fontSize=n+'px';}};
+  const applyOwnerFunctionTextColor=value=>{if(!validOwnerColor(value))return;document.body.style.setProperty('--nexus-owner-function-text-color',value);if(ownerFunctionTextColor)ownerFunctionTextColor.value=value;if(ownerFunctionTextColorValue)ownerFunctionTextColorValue.textContent=value.toUpperCase();if(ownerFunctionTextPreview){const b=ownerFunctionTextPreview.querySelector('b');if(b)b.style.color=value;}};
+  applyOwnerFunctionTextSize(savedFunctionTextSize);applyOwnerFunctionTextColor(savedFunctionTextColor);
+  ownerFunctionTextSize?.addEventListener('input',()=>applyOwnerFunctionTextSize(ownerFunctionTextSize.value));
+  ownerFunctionTextColor?.addEventListener('input',()=>applyOwnerFunctionTextColor(ownerFunctionTextColor.value));
+  document.getElementById('ownerFunctionTextSizeSave')?.addEventListener('click',()=>{try{savedFunctionTextSize=Number(ownerFunctionTextSize?.value)||ownerFunctionTextSizeDefault;localStorage.setItem(ownerFunctionTextSizeKey,String(savedFunctionTextSize));const m=document.getElementById('ownerFunctionTextSizeMsg');if(m){m.textContent='Tamanho da fonte salvo neste navegador.';m.className='msg success';}}catch(_e){}});
+  document.getElementById('ownerFunctionTextSizeReset')?.addEventListener('click',()=>{savedFunctionTextSize=ownerFunctionTextSizeDefault;applyOwnerFunctionTextSize(savedFunctionTextSize);try{localStorage.removeItem(ownerFunctionTextSizeKey);}catch(_e){}const m=document.getElementById('ownerFunctionTextSizeMsg');if(m){m.textContent='Tamanho padrão de 13 px restaurado.';m.className='msg success';}});
+  document.getElementById('ownerFunctionTextColorSave')?.addEventListener('click',()=>{try{savedFunctionTextColor=ownerFunctionTextColor?.value||ownerFunctionTextColorDefault;localStorage.setItem(ownerFunctionTextColorKey,savedFunctionTextColor);const m=document.getElementById('ownerFunctionTextColorMsg');if(m){m.textContent='Cor do texto salva neste navegador.';m.className='msg success';}}catch(_e){}});
+  document.getElementById('ownerFunctionTextColorReset')?.addEventListener('click',()=>{savedFunctionTextColor=ownerFunctionTextColorDefault;applyOwnerFunctionTextColor(savedFunctionTextColor);try{localStorage.removeItem(ownerFunctionTextColorKey);}catch(_e){}const m=document.getElementById('ownerFunctionTextColorMsg');if(m){m.textContent='Cor branca restaurada.';m.className='msg success';}});
+
   const connectionCache=new Map();
   const connSelect=document.getElementById('connectionCompanySelect');
   const connForm=document.getElementById('companyConnectionForm');
@@ -1648,3 +1677,7 @@ html body.owner-mode { background:var(--nexus-owner-page-bg,#d9dde2) !important;
 function exportCsv(filename,data,fields){const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[fields.map(f=>esc(LABELS[f]||f)).join(';'),...data.map(r=>fields.map(f=>esc(r[f])).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
 })();
 </script>
+
+<style id="nexus-owner-function-bold-customization">
+body.owner-mode #owner .owner-function b { font-size:var(--nexus-owner-function-text-size,13px) !important; color:var(--nexus-owner-function-text-color,#ffffff) !important; }
+</style>
