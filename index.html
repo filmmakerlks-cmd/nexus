@@ -392,14 +392,82 @@ body.company-mode #home .menu-tile b,body.company-mode #home .menu-tile small{ov
 body.owner-preview-mode #nexusNewRecord,body.owner-preview-mode .nexus-row-actions,body.owner-preview-mode .nexus-stock-actions button,body.owner-preview-mode .nexus-inventory-card button,body.owner-preview-mode #register button[type="submit"],body.owner-preview-mode #editEntryForm button[type="submit"],body.owner-preview-mode #historyTable .history-action,body.owner-preview-mode #people button[type="submit"]{display:none!important}
 </style>
 
+<style id="nexus-owner-dark-theme-final">
+/* TEMA EXCLUSIVO DO OWNER — aplicado somente quando body recebe .owner-mode */
+html body.owner-mode, body.owner-mode { background:#06152b !important; color:#e8f0fb !important; }
+body.owner-mode .brand-header { background:linear-gradient(115deg,#020b19 0%,#071b36 52%,#0b2e55 100%) !important; color:#f5f9ff !important; border-bottom:1px solid #173b62 !important; box-shadow:0 8px 30px rgba(0,0,0,.38) !important; }
+body.owner-mode .brand-header:before, body.owner-mode .brand-header:after { opacity:.12 !important; }
+body.owner-mode .brand-header *, body.owner-mode .brand-header .brand-title span { color:#edf5ff !important; }
+body.owner-mode .wrap { background:transparent !important; }
+body.owner-mode #owner { background:transparent !important; color:#e8f0fb !important; }
+body.owner-mode #owner h2, body.owner-mode #owner h3, body.owner-mode #owner h4, body.owner-mode #owner label, body.owner-mode #owner p, body.owner-mode #owner span:not(.badge):not(.status-badge) { color:#e5eefb; }
+body.owner-mode #owner .owner-welcome { background:linear-gradient(120deg,#07172e 0%,#0a2a50 58%,#104477 100%) !important; border:1px solid #244b73 !important; box-shadow:0 18px 38px rgba(0,0,0,.3) !important; color:#fff !important; }
+body.owner-mode #owner .owner-welcome h3, body.owner-mode #owner .owner-welcome p, body.owner-mode #owner .owner-welcome span { color:#fff !important; }
+body.owner-mode #owner .card, body.owner-mode #owner .owner-card, body.owner-mode #owner .owner-stat, body.owner-mode #owner .stat-card, body.owner-mode #owner .owner-function, body.owner-mode #owner .menu-tile, body.owner-mode #owner .owner-menu-item, body.owner-mode #owner .owner-section, body.owner-mode #owner .owner-content, body.owner-mode #owner .owner-subpage, body.owner-mode #owner .owner-panel, body.owner-mode #owner .owner-company-bar, body.owner-mode #owner .connection-card { background:#0b2340 !important; color:#e8f0fb !important; border:1px solid #1d4166 !important; box-shadow:0 8px 24px rgba(0,0,0,.2) !important; }
+body.owner-mode #owner input, body.owner-mode #owner select, body.owner-mode #owner textarea { background:#071a31 !important; color:#f1f6ff !important; border:1px solid #315578 !important; }
+body.owner-mode #owner input::placeholder, body.owner-mode #owner textarea::placeholder { color:#9db2ca !important; }
+body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:#0b2340 !important; color:#e8f0fb !important; border-color:#244767 !important; }
+body.owner-mode #owner .muted, body.owner-mode #owner small, body.owner-mode #owner .owner-kicker { color:#a9bfd8 !important; }
+body.owner-mode #owner button:not(.primary):not(.btn-primary) { background:#12375d !important; color:#f3f8ff !important; border-color:#315779 !important; }
+body.owner-mode #owner button.primary, body.owner-mode #owner button.btn-primary, body.owner-mode #owner .primary { background:linear-gradient(120deg,#0878c9,#07549a) !important; color:#fff !important; border-color:#1688d4 !important; }
+body.owner-mode #owner a { color:#70c5ff !important; }
+/* A interface da empresa permanece sob o tema cadastrado em suas configurações. */
 
-
-
-<style id="nexus-owner-light-gray-background-20270101">
-/* Fundo cinza-claro exclusivo do painel Owner; tema das empresas permanece intacto. */
-html body.owner-mode { background: #edf0f3 !important; }
-html body.owner-mode #owner,
-html body.owner-mode .owner-dashboard { background: transparent !important; }
+<style id="nexus-owner-button-contrast-fix">
+/* Correção de contraste: textos e ícones dos botões do Owner */
+html body.owner-mode #owner button,
+html body.owner-mode #owner button span,
+html body.owner-mode #owner button strong,
+html body.owner-mode #owner button i,
+html body.owner-mode #owner button svg {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+html body.owner-mode #owner button {
+  background:#173f68 !important;
+  border:1px solid #47739c !important;
+  border-radius:10px !important;
+  font-weight:650 !important;
+  line-height:1.35 !important;
+  min-height:40px;
+  padding:9px 14px;
+  box-shadow:0 3px 10px rgba(0,0,0,.18) !important;
+}
+html body.owner-mode #owner button.primary,
+html body.owner-mode #owner button.btn-primary,
+html body.owner-mode #owner button[type="submit"],
+html body.owner-mode #owner .primary {
+  background:linear-gradient(135deg,#087dcc,#07549b) !important;
+  border-color:#3298e0 !important;
+  color:#fff !important;
+}
+html body.owner-mode #owner button.secondary,
+html body.owner-mode #owner button.btn-secondary {
+  background:#29445f !important;
+  border-color:#607d99 !important;
+  color:#fff !important;
+}
+html body.owner-mode #owner button.danger,
+html body.owner-mode #owner button.btn-danger {
+  background:#8e2d3b !important;
+  border-color:#c45b68 !important;
+  color:#fff !important;
+}
+html body.owner-mode #owner button:hover {
+  filter:brightness(1.16) !important;
+  transform:translateY(-1px);
+}
+html body.owner-mode #owner button:disabled {
+  background:#33485e !important;
+  border-color:#536a80 !important;
+  color:#d2dbe5 !important;
+  opacity:.72 !important;
+}
+html body.owner-mode #owner .badge,
+html body.owner-mode #owner .status-badge { color:#fff !important; }
+</style>
 </style>
 </head>
 <body>
@@ -497,7 +565,6 @@ html body.owner-mode .owner-dashboard { background: transparent !important; }
 </div></section>
 <div class="card panel" id="home">
 <div class="dashboard-hero"><div class="welcome-kicker">NEXUS · AMBIENTE DA EMPRESA</div><strong id="welcomeText">Bem-vindo</strong><div class="home-hero-copy">Sua central de produção, indicadores e acompanhamento operacional.</div><div class="home-hero-foot"><span class="home-live-dot"></span> Ambiente da empresa conectado</div></div>
-<div class="home-insights-heading"><span>VISÃO GERAL</span><h2>Acompanhamento da produção</h2></div><div class="dash-grid"><div class="dash-box"><h3>Produção de hoje</h3><p class="muted">Distribuição por atividade</p><div id="homeChart"><p class="muted">Carregando indicadores...</p></div></div><div class="dash-box"><h3>Acesso rápido</h3><p class="muted">Use os atalhos acima para registrar e consultar informações sem navegar por várias telas.</p><div class="quick-stat"><div class="stat"><strong>1</strong><span>Registrar</span></div><div class="stat"><strong>2</strong><span>Consultar</span></div><div class="stat"><strong>3</strong><span>Analisar</span></div></div></div></div>
 <section class="nexus-report-center" aria-labelledby="nexusReportCenterTitle">
 <div class="nexus-report-center-head"><div><span class="nexus-section-kicker">INTELIGÊNCIA E ACOMPANHAMENTO</span><h2 id="nexusReportCenterTitle">Central de Relatórios</h2><p>Consulte indicadores e relatórios operacionais em um só lugar.</p></div><span class="nexus-report-center-mark" aria-hidden="true">▥</span></div>
 <div class="nexus-report-center-grid">
@@ -518,6 +585,7 @@ html body.owner-mode .owner-dashboard { background: transparent !important; }
 <button class="menu-tile deptMenu hidden" data-go="quality"><span class="menu-icon">🧪</span><b>Qualidade</b><small>Seleção, problemas e reclamações</small></button>
 <button class="menu-tile adminMenu hidden" data-go="people"><span class="menu-icon">👥</span><b>Gestão de usuários</b><small>Cadastrar e administrar acessos</small></button>
 <div id="nexusModuleTiles" class="nexus-module-tiles"></div></div>
+<div class="home-insights-heading"><span>VISÃO GERAL</span><h2>Acompanhamento da produção</h2></div><div class="dash-grid"><div class="dash-box"><h3>Produção de hoje</h3><p class="muted">Distribuição por atividade</p><div id="homeChart"><p class="muted">Carregando indicadores...</p></div></div><div class="dash-box"><h3>Acesso rápido</h3><p class="muted">Use os atalhos acima para registrar e consultar informações sem navegar por várias telas.</p><div class="quick-stat"><div class="stat"><strong>1</strong><span>Registrar</span></div><div class="stat"><strong>2</strong><span>Consultar</span></div><div class="stat"><strong>3</strong><span>Analisar</span></div></div></div></div>
 </div>
 
 <section class="card panel hidden" id="nexusModules"><div class="nexus-module-head"><div><span class="welcome-kicker">NEXUS · MÓDULOS DA EMPRESA</span><h2 id="nexusModuleTitle">Módulo</h2><p class="muted" id="nexusModuleDescription">Gestão operacional</p></div><div class="nexus-module-head-actions"><button type="button" class="secondary" id="nexusModulePrint">📄 Relatório PDF</button><button type="button" class="secondary" id="nexusModuleRefresh">↻ Atualizar</button></div></div><div id="nexusModuleSummary" class="nexus-module-summary"></div><div id="nexusModuleNav" class="nexus-resource-nav"></div><div class="nexus-module-toolbar"><label for="nexusResourceSelect">Área</label><select id="nexusResourceSelect"></select><button type="button" id="nexusNewRecord">＋ Novo registro</button></div><div id="nexusModuleMessage" class="msg hidden" aria-live="polite"></div><div id="nexusModuleFormHost"></div><div id="nexusModuleRows" class="nexus-module-table-wrap"><p class="muted">Selecione uma área para consultar os registros.</p></div></section>
@@ -774,10 +842,10 @@ async function loadPeople(){
   if(!nexusIsUuid(companyId)){host.innerHTML='<p class="msg error">Selecione uma empresa válida antes de carregar os usuários. Nenhuma consulta foi enviada ao banco.</p>';return;}
   host.innerHTML='<p class="muted">Carregando usuários...</p>';
   try{
-    const {data,error}=await sb.from('profiles').select('id,full_name,role,active,company_id').eq('company_id',companyId).order('full_name',{ascending:true});
+    const {data,error}=await sb.from('profiles').select('id,full_name,email,role,active,company_id').eq('company_id',companyId).order('full_name',{ascending:true});
     if(error)throw error;
     if(!data||!data.length){host.innerHTML='<p class="muted">Nenhum usuário encontrado.</p>';return;}
-    host.innerHTML='<div class="people-list">'+data.map(u=>{const displayName=u.full_name||'Usuário';const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();return `<article class="person-card"><div class="person-main"><div class="person-avatar" aria-hidden="true">${escapeHtml(initials||'U')}</div><div style="min-width:0"><div class="person-name">${escapeHtml(displayName)}</div><div class="person-role">${escapeHtml(roleLabel(u.role))}</div></div></div><div class="person-meta"><span class="muted">Acesso</span><span class="person-status ${u.active?'':'inactive'}">● ${u.active?'Ativo':'Inativo'}</span></div><div class="person-actions"><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar acesso</button><button type="button" class="deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></div></article>`}).join('')+'</div>';
+    host.innerHTML='<div class="people-list">'+data.map(u=>{const displayName=u.full_name||'Usuário';const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();return `<article class="person-card"><div class="person-main"><div class="person-avatar" aria-hidden="true">${escapeHtml(initials||'U')}</div><div style="min-width:0"><div class="person-name">${escapeHtml(displayName)}</div><div class="person-role">${escapeHtml(roleLabel(u.role))}</div><div class="person-email">✉️ ${escapeHtml(u.email||'E-mail não informado')}</div><div class="person-password-note">🔒 Senha protegida · redefina em Editar acesso</div></div></div><div class="person-meta"><span class="muted">Acesso</span><span class="person-status ${u.active?'':'inactive'}">● ${u.active?'Ativo':'Inativo'}</span></div><div class="person-actions"><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar acesso</button><button type="button" class="deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></div></article>`}).join('')+'</div>';
     host.querySelectorAll('.editUserBtn').forEach(button=>button.addEventListener('click',()=>{
       $('editUserId').value=button.dataset.userId;
       $('editFullName').value=button.dataset.name;
@@ -1054,7 +1122,8 @@ body.owner-mode .owner-dashboard{width:100%;margin-left:auto;margin-right:auto}
 #people .person-main{display:flex;align-items:center;gap:12px;margin-bottom:13px;min-width:0}
 #people .person-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:#eaf3fb;color:#0b4f86;font-size:20px;font-weight:800}
 #people .person-name{font-weight:750;color:#153653;font-size:15px;overflow-wrap:anywhere}
-#people .person-role{font-size:12px;color:#718198;margin-top:3px}
+#people .person-email{margin-top:5px;font-size:.88rem;color:var(--text);overflow-wrap:anywhere}.person-password-note{margin-top:4px;font-size:.78rem;color:var(--muted)}
+.person-role{font-size:12px;color:#718198;margin-top:3px}
 #people .person-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
 #people .person-status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;background:#eaf7f0;color:#176342}
 #people .person-status.inactive{background:#fff2e8;color:#9a4b13}
