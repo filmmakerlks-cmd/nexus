@@ -1007,7 +1007,7 @@ html body.nexus-sidebar-on #nexusSidebarToggle{display:inline-flex!important;}
 <style id="nexus-quick-apply-css">
 #home .menu-grid .menu-tile[data-nexus-off="1"],#nexusModuleTiles .nexus-module-tile[data-nexus-off="1"]{display:none!important}
 </style>
-</head>
+<style id="nexus-menu-css">#nexusMenu{display:none}#nexusMenu.aberto{display:flex!important}#nexusMenuOverlay.aberto{display:block!important}#nexusSidebarToggle{display:inline-flex!important}body.login-state #nexusMenu,body.login-state #nexusMenuOverlay{display:none!important}</style></head>
 <body>
 <div id="nexusSplash" role="status" aria-live="polite" aria-label="Carregando o NEXUS">
   <div class="ns-logo"><svg aria-hidden="true" viewbox="0 0 64 64"><path d="M10 43c-5-1-7-5-7-10 0-6 5-11 11-11 2-9 10-15 20-15 9 0 17 6 19 15 6 1 9 5 9 11 0 6-5 11-11 11H10Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4"></path><path d="M20 42V23l24 20V24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></div>
@@ -2009,86 +2009,7 @@ $('savePowerbiBtn')?.addEventListener('click',async()=>{
 </div>
 </div>
 </div>
-<script id="nexus-sidebar-quick-script">
-(function(){
-  var KEY='nexus-quick-tiles-v1';
-  function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){return{}}}
-  function tiles(){return Array.prototype.slice.call(document.querySelectorAll('#home .menu-grid .menu-tile'));}
-  function label(t){var b=t.querySelector('b');return b?b.textContent.trim():t.dataset.go;}
-  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(_){}}
-  function apply(){
-    var cfg=store().visible||null;
-    tiles().forEach(function(t){
-      var go=t.dataset.nexusModule?('mod:'+t.dataset.nexusModule):(t.dataset.go||'');
-      var permitido=(typeof window.nexusPodeAtalho==='function')?window.nexusPodeAtalho(go):true;
-      if(!permitido){t.setAttribute('data-nexus-off','1');return;}
-      var show=cfg?cfg.indexOf(go)>=0:true;
-      if(show){t.removeAttribute('data-nexus-off');}else{t.setAttribute('data-nexus-off','1');}
-      try{t.style.display='';}catch(_){}
-    });
-    try{if(typeof window.nexusApplyQuickTilesExtras==='function')window.nexusApplyQuickTilesExtras();}catch(_){}
- }
-  window.nexusApplyQuickTiles=apply;
-  function moduleTiles(){return Array.prototype.slice.call(document.querySelectorAll('#nexusModuleTiles .nexus-module-tile'));}
-  function applyExtras(){
-    var cfg=store().visible||null;
-    moduleTiles().forEach(function(t){
-      var go='mod:'+t.dataset.nexusModule;
-      var show=cfg?cfg.indexOf(go)>=0:true;
-      if(show){t.removeAttribute('data-nexus-off');}else{t.setAttribute('data-nexus-off','1');}
-      try{t.style.display='';}catch(_){}
-    });
-  }
-  window.nexusApplyQuickTilesExtras=applyExtras;
-  var btn=document.getElementById('nexusSidebarToggle');
-  if(btn){
-    function state(on){document.body.classList.toggle('nexus-sidebar-on',on);document.body.classList.toggle('nexus-sidebar-off',!on);btn.setAttribute('aria-expanded',on?'true':'false');document.getElementById('nexusSidebarIcon').textContent=on?'✕':'☰';try{localStorage.setItem('nexus-sidebar',on?'on':'off')}catch(_){}}
-    var saved='on';
-    try{saved=localStorage.getItem('nexus-sidebar')||'on'}catch(_){}
-    state(saved!=='off');
-    btn.addEventListener('click',function(){state(!document.body.classList.contains('nexus-sidebar-on'));});
-  }
-  var pb=document.getElementById('nexusQuickConfigBtn');
-  var panel=document.getElementById('nexusQuickPanel');
-  if(pb&&panel){
-    pb.addEventListener('click',function(){
-      var host=document.getElementById('nexusQuickList');
-      var cfg=store().visible||null;
-      host.innerHTML='';
-      function iconOf(t){var ic=t.querySelector('.menu-icon,.ico');return ic?ic.textContent.trim():(t.dataset.nexusModule?'📦':'📌')}
-      function descOf(t){var d=t.querySelector('small');return d?d.textContent.trim():(MODULES&&t.dataset.nexusModule&&MODULES[t.dataset.nexusModule]?MODULES[t.dataset.nexusModule].desc:'')}
-      tiles().concat(moduleTiles()).forEach(function(t){
-        var go=t.dataset.nexusModule?('mod:'+t.dataset.nexusModule):(t.dataset.go||'');
-        if(!t.dataset.nexusModule && typeof window.nexusPodeAtalho==='function' && !window.nexusPodeAtalho(go))return;
-        var row=document.createElement('label');
-        row.className='nexus-quick-item';
-        var left=document.createElement('span');left.className='nexus-quick-left';
-        var ico=document.createElement('span');ico.className='nexus-quick-ico';ico.textContent=iconOf(t);
-        var txt=document.createElement('span');txt.className='nexus-quick-txt';
-        var b=document.createElement('b');b.textContent=label(t);
-        var sm=document.createElement('small');sm.textContent=descOf(t);
-        txt.appendChild(b);txt.appendChild(sm);
-        left.appendChild(ico);left.appendChild(txt);
-        var cb=document.createElement('input');cb.type='checkbox';cb.value=go;
-        cb.checked=cfg?cfg.indexOf(go)>=0:true;
-        row.appendChild(left);row.appendChild(cb);host.appendChild(row);
-      });
-      panel.classList.remove('hidden');
-    });
-    document.getElementById('nexusQuickClose').addEventListener('click',function(){panel.classList.add('hidden')});
-    document.getElementById('nexusQuickReset').addEventListener('click',function(){save({});apply();panel.classList.add('hidden')});
-    document.getElementById('nexusQuickSave').addEventListener('click',function(){
-      var vis=Array.prototype.map.call(document.querySelectorAll('#nexusQuickList input:checked'),function(c){return c.value});
-      save({visible:vis});apply();panel.classList.add('hidden');
-    });
-  }
-  document.addEventListener('click',function(e){
-    if(e.target&&e.target.closest&&e.target.closest('#nexusQuickPanel')&&!e.target.closest('.nexus-quick-box')){document.getElementById('nexusQuickPanel').classList.add('hidden')}
-  });
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-  setTimeout(apply,600);
-})();
-</script>
+
 
 
 <script id="nexus-audit-script">
@@ -2356,53 +2277,103 @@ $('savePowerbiBtn')?.addEventListener('click',async()=>{
 .nexus-sugg-item:hover{background:#eaf3fc}
 </style>
 
-<nav id="nexusDrawer" class="nexus-drawer" aria-label="Menu principal" aria-hidden="true"></nav>
-<style id="nexus-drawer-css">
-#nexusDrawer{position:fixed;left:0;top:0;bottom:0;width:232px;z-index:9998;display:none;flex-direction:column;gap:4px;padding:64px 10px 16px;overflow-y:auto;background:#f6f9fc;border-right:1px solid #dbe5ef;box-shadow:4px 0 18px rgba(9,41,76,.12);box-sizing:border-box}
-body.nexus-drawer-open #nexusDrawer{display:flex}
-#nexusDrawer button{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#3a526b;font:600 12px Arial,sans-serif;cursor:pointer;white-space:normal;flex:0 0 auto}
-#nexusDrawer button:hover{background:#e7f0f9}
-#nexusDrawer button.active{background:#0b3b68;color:#fff}
-#nexusDrawer .nexus-drawer-title{font-size:10px;letter-spacing:.14em;color:#8aa0b6;padding:0 12px 8px;text-transform:uppercase}
-@media(max-width:700px){#nexusDrawer{width:min(78vw,232px)}}
-</style>
-<script id="nexus-drawer-script">
+
+<div id="nexusMenuOverlay" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(6,22,44,.45)"></div>
+<nav id="nexusMenu" style="display:none;position:fixed;left:0;top:0;bottom:0;width:240px;z-index:9999;flex-direction:column;gap:4px;padding:56px 10px 16px;overflow-y:auto;background:#fff;border-right:1px solid #dbe5ef;box-shadow:4px 0 18px rgba(9,41,76,.18);box-sizing:border-box">
+<button type="button" id="nexusMenuClose" style="align-self:flex-end;width:36px;height:36px;border:0;border-radius:9px;background:#eef4fa;color:#123a5e;font-size:18px;cursor:pointer">✕</button>
+<div id="nexusMenuList" style="display:flex;flex-direction:column;gap:4px"></div>
+</nav>
+<script id="nexus-menu-script">
 (function(){
-var drawer=document.getElementById('nexusDrawer');
-var toggle=document.getElementById('nexusSidebarToggle');
-if(!drawer||!toggle)return;
-function visibleTabs(){
-  var out=[];
-  document.querySelectorAll('#tabs button[data-tab]').forEach(function(b){
-    if(b.classList.contains('hidden'))return;
-    var cs=getComputedStyle(b);
-    if(cs.display==='none'||cs.visibility==='hidden')return;
-    var t=(b.textContent||'').trim(); if(!t)return;
-    out.push({tab:b.dataset.tab,label:t,active:b.classList.contains('active')});
-  });
-  return out;
-}
-function build(){
-  drawer.innerHTML='<div class="nexus-drawer-title">MENU</div>';
-  visibleTabs().forEach(function(it){
-    var b=document.createElement('button');
-    b.type='button'; b.textContent=it.label; b.dataset.tab=it.tab;
-    if(it.active)b.className='active';
-    b.addEventListener('click',function(){try{showTab(it.tab)}catch(_){};close();});
-    drawer.appendChild(b);
-  });
-  if(!drawer.children.length){drawer.innerHTML='<div class="nexus-drawer-title">MENU</div><p style="font-size:12px;color:#8aa0b6;padding:0 12px">Nenhuma área liberada.</p>';}
-}
-function icon(v){var el=document.getElementById('nexusSidebarIcon');if(el)el.textContent=v;}
-function open(){build();drawer.style.display='flex';drawer.setAttribute('aria-hidden','false');document.body.classList.add('nexus-drawer-open');toggle.setAttribute('aria-expanded','true');icon('✕');}
-function close(){drawer.style.display='none';drawer.setAttribute('aria-hidden','true');document.body.classList.remove('nexus-drawer-open');toggle.setAttribute('aria-expanded','false');icon('☰');}
-function isOpen(){return drawer.style.display==='flex';}
-var fresh=toggle.cloneNode(true);
-toggle.parentNode.replaceChild(fresh,toggle);
-fresh.style.display='inline-flex';
-fresh.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(isOpen())close();else open();});
-document.addEventListener('click',function(e){if(isOpen()&&!e.target.closest('#nexusDrawer')&&!e.target.closest('#nexusSidebarToggle'))close();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  function run(){
+    var menu=document.getElementById('nexusMenu');
+    var list=document.getElementById('nexusMenuList');
+    var overlay=document.getElementById('nexusMenuOverlay');
+    var btn=document.getElementById('nexusSidebarToggle');
+    var closeBtn=document.getElementById('nexusMenuClose');
+    if(!menu||!list||!btn)return;
+
+    var TABS=[
+      {tab:'home',label:'Inicio'},
+      {tab:'register',label:'Lancar'},
+      {tab:'history',label:'Lancamentos'},
+      {tab:'daily',label:'Diario'},
+      {tab:'monthly',label:'Mensal'},
+      {tab:'performance',label:'Desempenho'},
+      {tab:'people',label:'Usuarios'},
+      {tab:'owner',label:'Gestao NEXUS'}
+    ];
+
+    function liberado(t){
+      try{
+        if(typeof canOpenTab==='function')return !!canOpenTab(t);
+      }catch(_){}
+      return ['home','register','history'].indexOf(t)>=0;
+    }
+
+    function montar(){
+      list.innerHTML='';
+      var achou=false;
+      var originais={};
+      document.querySelectorAll('#tabs button[data-tab]').forEach(function(o){ originais[o.dataset.tab]=o; });
+      TABS.forEach(function(item){
+        if(!liberado(item.tab) && !originais[item.tab])return;
+        achou=true;
+        var b=document.createElement('button');
+        b.type='button';
+        var orig=originais[item.tab];
+        b.textContent=(orig && orig.textContent.trim()) ? orig.textContent.trim() : item.label;
+        b.setAttribute('data-menu-tab',item.tab);
+        b.style.cssText='width:100%;text-align:left;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#3a526b;font:600 13px Arial,sans-serif;cursor:pointer';
+        b.onmouseover=function(){b.style.background='#e7f0f9'};
+        b.onmouseout=function(){b.style.background='transparent'};
+        b.onclick=function(e){
+          e.preventDefault(); e.stopPropagation();
+          try{ if(typeof showTab==='function') showTab(item.tab); else location.hash=item.tab; }catch(err){ console.warn('menu',err); }
+          fechar();
+        };
+        list.appendChild(b);
+      });
+      if(!achou){
+        list.innerHTML='<p style="font-size:12px;color:#8aa0b6;padding:0 12px">Nenhuma area liberada.</p>';
+      }
+    }
+
+    function abrir(){
+      montar();
+      menu.classList.add('aberto');
+      if(overlay)overlay.classList.add('aberto');
+      btn.setAttribute('aria-expanded','true');
+      var ic=document.getElementById('nexusSidebarIcon');
+      if(ic)ic.textContent='✕';
+    }
+    function fechar(){
+      menu.classList.remove('aberto');
+      if(overlay)overlay.classList.remove('aberto');
+      btn.setAttribute('aria-expanded','false');
+      var ic=document.getElementById('nexusSidebarIcon');
+      if(ic)ic.textContent='☰';
+    }
+    function aberto(){ return menu.classList.contains('aberto'); }
+
+    // remove handlers antigos clonando o botao
+    var novo=btn.cloneNode(true);
+    btn.parentNode.replaceChild(novo,btn);
+    btn=novo;
+    btn.style.display='inline-flex';
+    btn.onclick=null;
+    btn.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(aberto())fechar();else abrir();
+    });
+    if(closeBtn)closeBtn.onclick=function(e){e.preventDefault();e.stopPropagation();fechar();};
+    if(overlay)overlay.onclick=fechar;
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && aberto()) fechar(); });
+  }
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
+  else run();
+  setTimeout(run,600);
 })();
 </script>
 </body></html><style>
@@ -2711,6 +2682,7 @@ body.login-state .login .msg{border-radius:10px}
 </style>
 
 </head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script>
+
 
 
 </body></html>`);popup.document.close();}
