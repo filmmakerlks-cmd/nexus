@@ -936,6 +936,19 @@ body.nexus-sidebar-up #nexusSidebarToggle{top:12px}
 .nexus-quick-box h3{font-size:18px}
 .nexus-quick-box p{font-size:12.5px}
 </style>
+<style id="nexus-scan-css">
+.nexus-scan-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nexus-scan-msg{font-size:12px}
+#nexusScanModal{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;background:rgba(8,25,45,.55);padding:16px}
+#nexusScanModal.hidden{display:none}
+.nexus-scan-box{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(6,28,52,.32);text-align:center}
+.nexus-scan-box h3{margin:0 0 6px;font-size:16px;color:#123a5e}
+.nexus-scan-box p{margin:0 0 12px;font-size:12px;color:#5c7186}
+#nexusScanVideoWrap{position:relative;width:100%;aspect-ratio:4/3;background:#0b1c2c;border-radius:12px;overflow:hidden;margin-bottom:12px}
+#nexusScanVideo{width:100%;height:100%;object-fit:cover;display:block}
+.nexus-scan-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){#nexusScanVideoWrap{aspect-ratio:3/4}}
+</style>
 </head>
 <body>
 <div id="nexusSplash" role="status" aria-live="polite" aria-label="Carregando o NEXUS">
@@ -1191,7 +1204,7 @@ body.nexus-sidebar-up #nexusSidebarToggle{top:12px}
 </div>
 
 <section class="card panel hidden" id="nexusModules"><div class="nexus-module-head"><div><span class="welcome-kicker">NEXUS · MÓDULOS DA EMPRESA</span><h2 id="nexusModuleTitle">Módulo</h2><p class="muted" id="nexusModuleDescription">Gestão operacional</p></div><div class="nexus-module-head-actions"><button type="button" class="secondary" id="nexusModulePrint">📄 Relatório PDF</button><button type="button" class="secondary" id="nexusModuleRefresh">↻ Atualizar</button></div></div><div id="nexusModuleSummary" class="nexus-module-summary"></div><div id="nexusModuleNav" class="nexus-resource-nav"></div><div id="nexusProdTools"></div><div class="nexus-module-toolbar"><label for="nexusResourceSelect">Área</label><select id="nexusResourceSelect"></select><button type="button" id="nexusNewRecord">＋ Novo registro</button></div><div id="nexusModuleMessage" class="msg hidden" aria-live="polite"></div><div id="nexusModuleFormHost"></div><div id="nexusModuleRows" class="nexus-module-table-wrap"><p class="muted">Selecione uma área para consultar os registros.</p></div></section>
-<section class="card panel" id="register"><h2>Novo lançamento</h2><form id="entryForm"><div class="row"><div><label>Atividade</label><select id="activity" required=""><option>Seleção</option><option>Revisão</option><option>Retrabalho</option></select></div><div><label>Turno</label><select id="shift" required=""><option>Turno 1</option><option>Turno 2</option><option>Turno 3</option></select></div></div><label for="piece">Código completo da peça</label><div class="operator-autocomplete"><input autocomplete="off" id="piece" maxlength="160" placeholder="Digite para buscar um código" required="" type="text"/><div class="operator-suggestions hidden" id="pieceSuggestionsBox"></div></div><label>Quantidade</label><input id="quantity" min="1" placeholder="Quantidade" required="" step="1" type="number"/><label for="operatorRegistration">Matrícula do operador</label><div class="operator-autocomplete"><input autocomplete="off" id="operatorRegistration" maxlength="40" placeholder="Digite para buscar uma matrícula" type="text"/><div class="operator-suggestions hidden" id="operatorSuggestionsBox"></div></div><div style="margin-top:14px;padding:12px;border:1px solid #d9e3ed;border-radius:11px;background:#f7fafc"><label for="hasComplaint" style="display:flex;align-items:center;gap:9px;margin:0;font-size:14px;cursor:pointer"><input id="hasComplaint" style="width:18px;height:18px;margin:0;flex:none" type="checkbox"/> Houve reclamação na peça?</label><div class="hidden" id="complaintWrap" style="margin-top:10px"><label for="complaintDescription">Descreva a reclamação</label><textarea id="complaintDescription" maxlength="2000" placeholder="Descreva a reclamação recebida" rows="3" style="width:100%;padding:12px;border:1px solid #cbd9e5;border-radius:11px;background:#fbfdff;font:inherit;resize:vertical"></textarea></div></div><label for="nonconformities">Não conformidades encontradas na peça</label><textarea id="nonconformities" maxlength="3000" placeholder="Descreva as não conformidades identificadas" rows="3" style="width:100%;padding:12px;border:1px solid #cbd9e5;border-radius:11px;background:#fbfdff;font:inherit;resize:vertical"></textarea><div style="margin-top:14px;padding:12px;border:1px solid #d9e3ed;border-radius:11px;background:#f7fafc"><label for="retroactive" style="display:flex;align-items:center;gap:9px;margin:0;font-size:14px;cursor:pointer"><input id="retroactive" style="width:18px;height:18px;margin:0;flex:none" type="checkbox"/> Lançamento retroativo</label><div class="hidden" id="retroDateWrap" style="margin-top:10px"><label for="retroDate">Data em que a produção aconteceu</label><input id="retroDate" type="date"/></div><p class="muted" style="margin:8px 0 0">Marque esta opção somente quando estiver registrando uma produção de outro dia.</p></div><button style="width:100%;margin-top:16px">💾 Salvar lançamento</button></form><div class="msg hidden" id="entryMsg"></div><div class="nexus-entry-follow" id="entryFollow"></div></section>
+<section class="card panel" id="register"><h2>Novo lançamento</h2><form id="entryForm"><div class="row"><div><label>Atividade</label><select id="activity" required=""><option>Seleção</option><option>Revisão</option><option>Retrabalho</option></select></div><div><label>Turno</label><select id="shift" required=""><option>Turno 1</option><option>Turno 2</option><option>Turno 3</option></select></div></div><label for="piece">Código completo da peça</label><div class="operator-autocomplete"><input autocomplete="off" id="piece" maxlength="160" placeholder="Digite para buscar um código" required="" type="text"/><div class="operator-suggestions hidden" id="pieceSuggestionsBox"></div></div><div class="nexus-scan-row"><button type="button" class="secondary" id="nexusScanBtn" style="margin:6px 0 0">📷 Ler código (QR / barras)</button><span class="nexus-scan-msg muted" id="nexusScanMsg" role="status" aria-live="polite"></span></div><label>Quantidade</label><input id="quantity" min="1" placeholder="Quantidade" required="" step="1" type="number"/><label for="operatorRegistration">Matrícula do operador</label><div class="operator-autocomplete"><input autocomplete="off" id="operatorRegistration" maxlength="40" placeholder="Digite para buscar uma matrícula" type="text"/><div class="operator-suggestions hidden" id="operatorSuggestionsBox"></div></div><div style="margin-top:14px;padding:12px;border:1px solid #d9e3ed;border-radius:11px;background:#f7fafc"><label for="hasComplaint" style="display:flex;align-items:center;gap:9px;margin:0;font-size:14px;cursor:pointer"><input id="hasComplaint" style="width:18px;height:18px;margin:0;flex:none" type="checkbox"/> Houve reclamação na peça?</label><div class="hidden" id="complaintWrap" style="margin-top:10px"><label for="complaintDescription">Descreva a reclamação</label><textarea id="complaintDescription" maxlength="2000" placeholder="Descreva a reclamação recebida" rows="3" style="width:100%;padding:12px;border:1px solid #cbd9e5;border-radius:11px;background:#fbfdff;font:inherit;resize:vertical"></textarea></div></div><label for="nonconformities">Não conformidades encontradas na peça</label><textarea id="nonconformities" maxlength="3000" placeholder="Descreva as não conformidades identificadas" rows="3" style="width:100%;padding:12px;border:1px solid #cbd9e5;border-radius:11px;background:#fbfdff;font:inherit;resize:vertical"></textarea><div style="margin-top:14px;padding:12px;border:1px solid #d9e3ed;border-radius:11px;background:#f7fafc"><label for="retroactive" style="display:flex;align-items:center;gap:9px;margin:0;font-size:14px;cursor:pointer"><input id="retroactive" style="width:18px;height:18px;margin:0;flex:none" type="checkbox"/> Lançamento retroativo</label><div class="hidden" id="retroDateWrap" style="margin-top:10px"><label for="retroDate">Data em que a produção aconteceu</label><input id="retroDate" type="date"/></div><p class="muted" style="margin:8px 0 0">Marque esta opção somente quando estiver registrando uma produção de outro dia.</p></div><button style="width:100%;margin-top:16px">💾 Salvar lançamento</button></form><div class="msg hidden" id="entryMsg"></div><div class="nexus-entry-follow" id="entryFollow"></div></section>
 <section class="card panel hidden" id="history"><h2 id="historyTitle">Meus lançamentos</h2><div style="margin:8px 0"><button type="button" id="nexusAuditBtn" class="secondary">🕘 Histórico de alterações</button></div><div id="nexusAuditBox" class="hidden"><div id="nexusAuditList"></div></div><div class="row"><div><label>Data</label><input id="histDate" type="date"/></div><div><label>Atividade</label><select id="histActivity"><option value="">Todas</option><option>Seleção</option><option>Revisão</option><option>Retrabalho</option></select></div></div><div class="tablewrap" id="historyTable" style="margin-top:14px"></div>
 <div class="card hidden" id="editEntryBox" style="margin-top:16px;padding:16px;border:1px solid #cbd9e5;background:#f8fbfe">
 <h3 style="margin-top:0">✏️ Editar lançamento</h3><form id="editEntryForm"><input id="editEntryId" type="hidden"/>
@@ -2029,6 +2042,247 @@ $('savePowerbiBtn')?.addEventListener('click',async()=>{
   });}
 })();
 </script>
+<div id="nexusScanModal" class="hidden" role="dialog" aria-modal="true" aria-label="Ler código">
+<div class="nexus-scan-box">
+<h3>📷 Ler código da peça</h3>
+<p>Aponte a câmera para o QR code ou código de barras. O código será preenchido no campo da peça.</p>
+<div id="nexusScanVideoWrap"><video id="nexusScanVideo" playsinline muted></video></div>
+<div class="nexus-scan-actions">
+<button type="button" id="nexusScanStop" class="secondary">Fechar</button>
+<button type="button" id="nexusScanPick" class="secondary">Usar foto</button>
+</div>
+</div>
+</div>
+<script id="nexus-scan-script">
+(function(){
+  var video=document.getElementById('nexusScanVideo');
+  var modal=document.getElementById('nexusScanModal');
+  var msg=document.getElementById('nexusScanMsg');
+  var btn=document.getElementById('nexusScanBtn');
+  var stream=null, timer=null, detector=null, target='piece';
+  function say(t){if(msg)msg.textContent=t||''}
+  function stop(){
+    if(timer){clearInterval(timer);timer=null}
+    if(stream){stream.getTracks().forEach(function(t){try{t.stop()}catch(_){}});stream=null}
+    if(video){try{video.pause();video.srcObject=null}catch(_){}}
+    if(modal)modal.classList.add('hidden');
+  }
+  function fill(value){
+    var v=(value||'').trim(); if(!v)return false;
+    if(v.length>160)v=v.slice(0,160);
+    var input=document.getElementById(target);
+    if(!input)return false;
+    input.value=v;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+    try{input.focus()}catch(_){}
+    say('Código lido: '+v);
+    stop();
+    return true;
+  }
+  window.nexusScanTarget=function(id){target=id||'piece'};
+  async function start(){
+    stop();
+    say('');
+    if(!('mediaDevices'in navigator)||!navigator.mediaDevices.getUserMedia){
+      say('Este navegador não permite usar a câmera para leitura.');return;
+    }
+    if(modal)modal.classList.remove('hidden');
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+      video.srcObject=stream;
+      await video.play();
+    }catch(err){
+      stop();
+      say('Não foi possível abrir a câmera: '+(err.message||'verifique a permissão do navegador')+'.');
+      return;
+    }
+    if('BarcodeDetector' in window){
+      try{detector=new window.BarcodeDetector({formats:['qr_code','ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf','data_matrix']})}catch(_){detector=new window.BarcodeDetector()}
+      timer=setInterval(async function(){
+        if(!detector||!video||video.readyState<2)return;
+        try{const codes=await detector.detect(video);if(codes&&codes.length&&codes[0].rawValue){fill(codes[0].rawValue)}}catch(_){}
+      },250);
+    }else{
+      say('Câmera aberta. Neste navegador a leitura automática não é suportada; use "Usar foto" ou digite o código.');
+    }
+  }
+  if(btn)btn.addEventListener('click',start);
+  var stopBtn=document.getElementById('nexusScanStop');
+  if(stopBtn)stopBtn.addEventListener('click',stop);
+  var pick=document.getElementById('nexusScanPick');
+  if(pick)pick.addEventListener('click',function(){
+    var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.capture='environment';
+    inp.style.display='none';document.body.appendChild(inp);
+    inp.addEventListener('change',function(){
+      var f=inp.files&&inp.files[0];inp.remove();
+      if(!f)return;
+      var img=new Image();
+      img.onload=async function(){
+        if('BarcodeDetector' in window){
+          try{var d=new window.BarcodeDetector();var codes=await d.detect(img);if(codes&&codes.length&&codes[0].rawValue){fill(codes[0].rawValue);return}}catch(_){}
+        }
+        say('Não foi possível ler o código da foto. Digite o código ou tente aproximar a câmera.');
+      };
+      img.onerror=function(){say('Não foi possível abrir a imagem escolhida.')};
+      img.src=URL.createObjectURL(f);
+    });
+    inp.click();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')stop()});
+})();
+</script>
+
+
+<script id="nexus-code-suggest-script">
+(function(){
+  var FIELDS=['product_code','piece_code','asset_code','item_code','tool_code','machine_code','equipment_code','asset_id','tool_id','item_id','product_name','name'];
+  function isTarget(name){
+    if(!name)return false;
+    return FIELDS.indexOf(name)>=0||/code$|_code$|^name$|asset|tool|machine|equip|peca|peça|ferramenta|maquina/.test(name);
+  }
+  function levenshtein(a,b){
+    a=String(a||'').toLowerCase();b=String(b||'').toLowerCase();
+    if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;
+    var prev=[],cur=[];
+    for(var j=0;j<=b.length;j++)prev[j]=j;
+    for(var i=1;i<=a.length;i++){
+      cur[0]=i;
+      for(var j=1;j<=b.length;j++){
+        var cost=a.charAt(i-1)===b.charAt(j-1)?0:1;
+        cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+cost);
+      }
+      var t=prev;prev=cur;cur=t;
+    }
+    return prev[b.length];
+  }
+  function normCode(v){return String(v==null?'':v).trim()}
+  // Monta a lista de códigos de uma tabela do módulo, usando a ação que já existe no servidor.
+  var CODE_FIELDS={
+    production:['order_code','product_code','product_name'],
+    production_records:['product_code'],
+    quality:['ncr_code','product_code','lot_code','title'],
+    quality_inspections:['inspection_code','reference_code','product_code','lot_code'],
+    engineering:['project_code','title'],
+    engineering_changes:['change_code','title'],
+    engineering_documents:['document_code','title'],
+    tooling:['asset_code','name'],
+    tooling_notes:['note_code','title'],
+    tooling_plans:['plan_code','title'],
+    logistics:['item_code','description'],
+    maintenance:['asset_code','name'],
+    maintenance_orders:['order_number','title'],
+    maintenance_plans:['title'],
+    training:['course_code','title'],
+    training_records:['employee_code','employee_name']
+  };
+  var _codePoolCache={};
+  function modulePool(){
+    var key=(typeof activeModule!=='undefined'?activeModule:'')+'/'+(typeof activeResource!=='undefined'?activeResource:'');
+    if(_codePoolCache[key])return _codePoolCache[key];
+    var out=[];
+    try{
+      var rows=(window.__nexusRows||[]);
+      if(Array.isArray(rows))rows.forEach(function(r){
+        if(!r)return;
+        ['product_code','piece_code','asset_code','item_code','order_code','ncr_code','project_code','note_code','plan_code','course_code','inspection_code','change_code','document_code'].forEach(function(f){
+          var v=normCode(r[f]);if(v)out.push(v);
+        });
+        if(r.name)out.push(normCode(r.name));
+        if(r.title)out.push(normCode(r.title));
+      });
+    }catch(_){}
+    try{
+      if(window.entryCache&&typeof window.entryCache.forEach==='function'){
+        window.entryCache.forEach(function(v){if(v&&v.piece_code)out.push(normCode(v.piece_code))});
+      }
+    }catch(_){}
+    try{
+      document.querySelectorAll('#nexusRecordForm select option, #nexusRecordForm input[list]').forEach(function(o){
+        var v=normCode(o.value||o.textContent||'');if(v&&v!=='-1')out.push(v);
+      });
+    }catch(_){}
+    var arr=Array.from(new Set(out.filter(function(v){return v&&v.length<80})));
+    _codePoolCache[key]=arr;
+    return arr;
+  }
+  // Busca no servidor os códigos das áreas do módulo aberto (uma vez por área).
+  async function loadPoolFromServer(){
+    if(typeof nexusTenantData!=='function')return;
+    var mod=(typeof activeModule!=='undefined')?activeModule:'';
+    if(!mod||mod==='integrations')return;
+    var res=mod+':'+(typeof activeResource!=='undefined'?activeResource:'');
+    if(_codePoolCache['srv:'+res])return;
+    _codePoolCache['srv:'+res]=true;
+    try{
+      var r=await nexusTenantData('module_list',{module:mod,resource:(typeof activeResource!=='undefined'?activeResource:'')});
+      var rows=(r&&r.rows)||[];
+      if(Array.isArray(rows)&&rows.length){
+        try{window.__nexusRows=rows}catch(_){}
+        _codePoolCache={};
+      }
+    }catch(e){}
+  }
+  window.nexusLoadCodePool=loadPoolFromServer;
+  function poolFor(input){
+    return modulePool();
+  }
+  function attach(input){
+    if(input.dataset.sugg==='1')return;
+    input.dataset.sugg='1';
+    var box=document.createElement('div');
+    box.className='nexus-sugg-box hidden';
+    box.setAttribute('role','listbox');
+    input.parentNode.style.position='relative';
+    input.parentNode.appendChild(box);
+    function show(){
+      var q=(input.value||'').trim();
+      var pool=poolFor(input);
+      if(!pool.length){box.classList.add('hidden');return}
+      var ranked=pool.map(function(v){
+        var lv=q?levenshtein(q,v):0;
+        var pref=q&&String(v).toLowerCase().indexOf(q.toLowerCase())===0?0:1;
+        return {v:v,score:(pref*100)+lv};
+      }).filter(function(x){return !q||x.score<100+ (q.length>2?3:0)||x.v.toLowerCase().indexOf(q.toLowerCase())>=0})
+       .sort(function(a,b){return a.score-b.score}).slice(0,8);
+      if(!ranked.length){box.classList.add('hidden');return}
+      box.innerHTML=ranked.map(function(x){return '<button type="button" class="nexus-sugg-item" data-v="'+String(x.v).replace(/"/g,'&quot;')+'">'+String(x.v)+'</button>'}).join('');
+      box.classList.remove('hidden');
+      box.querySelectorAll('.nexus-sugg-item').forEach(function(b){
+        b.addEventListener('click',function(){
+          input.value=b.dataset.v;
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+          input.dispatchEvent(new Event('change',{bubbles:true}));
+          box.classList.add('hidden');
+          input.focus();
+        });
+      });
+    }
+    function refresh(){
+      try{if(typeof window.nexusLoadCodePool==='function')window.nexusLoadCodePool()}catch(_){}
+      setTimeout(show,60);
+    }
+    input.addEventListener('input',show);
+    input.addEventListener('focus',function(){refresh()});
+    input.addEventListener('blur',function(){setTimeout(function(){box.classList.add('hidden')},150)});
+  }
+  function scan(){
+    var form=document.getElementById('nexusRecordForm');if(!form)return;
+    form.querySelectorAll('input[type=text],input:not([type])').forEach(function(inp){
+      if(isTarget(inp.name))attach(inp);
+    });
+  }
+  var mo=new MutationObserver(function(){scan()});
+  document.addEventListener('DOMContentLoaded',function(){mo.observe(document.body,{childList:true,subtree:true});scan()});
+  if(document.readyState!=='loading'){mo.observe(document.body,{childList:true,subtree:true});scan()}
+})();
+</script>
+<style id="nexus-sugg-css">
+.nexus-sugg-box{position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border:1px solid #cfe0f0;border-radius:10px;box-shadow:0 10px 26px rgba(10,40,70,.16);max-height:220px;overflow:auto;margin-top:4px}
+.nexus-sugg-box.hidden{display:none}
+.nexus-sugg-item{display:block;width:100%;text-align:left;padding:8px 12px;border:0;background:#fff;font-size:13px;color:#173b60;cursor:pointer}
+.nexus-sugg-item:hover{background:#eaf3fc}
+</style>
 </body></html><style>
 /* Compactação reforçada dos detalhes das incidências em telas de celular */
 @media (max-width:700px){
@@ -2178,7 +2432,18 @@ window.nexusEnabledModules=()=>enabled;
 window.nexusOpenRecord=function(id,resource,prefill){if(!enabled.includes(id)){alert('Este módulo não está habilitado para seu acesso.');return}activeModule=id;activeResource=resource;editingId=null;setMessage('');$('nexusModuleFormHost').innerHTML='';showTab('nexusModules');window.scrollTo({top:0,behavior:'auto'});if(prefill)renderForm(prefill);window.scrollTo({top:0,behavior:'smooth'})};
 window.nexusIntegrationsLiberado=function(){try{return (enabled||[]).includes('integrations')}catch(_){return false}};
 window.nexusOpenIntegrations=function(){if(!isOwner()&&!window.nexusIntegrationsLiberado()){alert('O painel de integrações não está liberado para esta empresa. Fale com o proprietário.');return}showTab('nexusIntegrations');window.nexusLoadCompanyIntegrations&&window.nexusLoadCompanyIntegrations();};window.nexusOpenModule=function(id){document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));$('nexusModuleFormHost').innerHTML='';if(!enabled.includes(id)){alert('Este módulo não está habilitado para sua empresa.');return}activeModule=id;activeResource=Object.keys(MODULES[id].resources)[0];editingId=null;setMessage('');showTab('nexusModules')};
-window.nexusRenderModuleWorkspace=async function(){const m=MODULES[activeModule];if(!m)return;$('nexusModuleTitle').textContent=m.icon+' '+m.name;$('nexusModuleDescription').textContent=m.desc;const sel=$('nexusResourceSelect');sel.innerHTML=Object.entries(m.resources).map(([k,v])=>`<option value="${k}">${safe(v[0])}</option>`).join('');if(!m.resources[activeResource])activeResource=Object.keys(m.resources)[0];sel.value=activeResource;sel.onchange=()=>{activeResource=sel.value;editingId=null;renderResourceNav();$('nexusModuleFormHost').innerHTML='';loadRows()};$('nexusModuleRefresh').onclick=()=>activeModule==='logistics'?loadLogistics():loadRows();$('nexusModulePrint').onclick=()=>{if(activeModule==='logistics'){const data=logisticsView==='movements'?movementRows:stockRows;const fields=logisticsView==='movements'?['movement_at','item_id','movement_type','quantity','origin','destination','document_number','notes']:['item_code','description','category','unit','current_stock','min_stock','location','active'];printNexusReport('Relatório de Logística — '+(logisticsView==='movements'?'Movimentações':'Estoque completo'),fields,data)}else printNexusReport('Relatório de '+m.name,fieldsFor(),rows)};$('nexusNewRecord').onclick=async()=>{if(activeModule==='production'&&activeResource==='production_records'){await carregarOrdensProd()}if(activeModule==='integrations'){alert('As integrações são configuradas pelo administrador da empresa ou pelo Owner. Esta tela permite acompanhar o status.');return;}if(activeModule==='logistics'&&activeResource==='logistics_movements')renderMovementForm();else renderForm({})};renderProductionTools();if(activeModule==='production'&&activeResource==='production'){var _sum=document.getElementById('nexusModuleSummary');if(_sum){var _rows=(typeof rows!=='undefined'&&Array.isArray(rows))?rows:[];var _p=_rows.reduce(function(n,r){return n+Number(r.planned_quantity||0)},0),_q=_rows.reduce(function(n,r){return n+Number(r.produced_quantity||0)},0),_l=_rows.filter(function(r){return r.planned_end&&String(r.planned_end).slice(0,10)<today()&&!/conclu|fechad|cancel/i.test(String(r.status||''))}).length;_sum.innerHTML='<div class="nexus-kpi"><div class="kpi-icon">🏭</div><strong>'+fmt(_rows.length)+'</strong><span>Ordens</span></div><div class="nexus-kpi"><div class="kpi-icon">📋</div><strong>'+fmt(_p)+'</strong><span>Planejado</span></div><div class="nexus-kpi"><div class="kpi-icon">✅</div><strong>'+fmt(_q)+'</strong><span>Produzido</span></div><div class="nexus-kpi' + (_l? ' warn':'') + '"><div class="kpi-icon">⏰</div><strong>'+fmt(_l)+'</strong><span>Ordens atrasadas</span></div>'}}renderResourceNav();if(activeModule==='logistics'){logisticsView=activeResource==='logistics_movements'?'movements':'stock';await loadLogistics();}else await loadRows()};
+window.nexusRenderModuleWorkspace=async function(){const m=MODULES[activeModule];if(!m)return;$('nexusModuleTitle').textContent=m.icon+' '+m.name;$('nexusModuleDescription').textContent=m.desc;const sel=$('nexusResourceSelect');sel.innerHTML=Object.entries(m.resources).map(([k,v])=>`<option value="${k}">${safe(v[0])}</option>`).join('');if(!m.resources[activeResource])activeResource=Object.keys(m.resources)[0];sel.value=activeResource;sel.onchange=()=>{activeResource=sel.value;editingId=null;renderResourceNav();$('nexusModuleFormHost').innerHTML='';loadRows()};$('nexusModuleRefresh').onclick=()=>activeModule==='logistics'?loadLogistics():loadRows();$('nexusModulePrint').onclick=()=>{if(activeModule==='logistics'){const data=logisticsView==='movements'?movementRows:stockRows;const fields=logisticsView==='movements'?['movement_at','item_id','movement_type','quantity','origin','destination','document_number','notes']:['item_code','description','category','unit','current_stock','min_stock','location','active'];printNexusReport('Relatório de Logística — '+(logisticsView==='movements'?'Movimentações':'Estoque completo'),fields,data)}else printNexusReport('Relatório de '+m.name,fieldsFor(),rows)};function nexusAutoCode(){
+  try{
+    const map={production:'order_code',quality:'ncr_code',quality_inspections:'inspection_code',engineering:'project_code',engineering_changes:'change_code',engineering_documents:'document_code',tooling:'asset_code',tooling_notes:'note_code',tooling_plans:'plan_code',logistics:'item_code',training:'course_code'};
+    const field=map[activeResource];if(!field)return '';
+    const prefix={production:'OP',quality:'NC',quality_inspections:'INS',engineering:'PRJ',engineering_changes:'ALT',engineering_documents:'DOC',tooling:'FER',tooling_notes:'NS',tooling_plans:'PP',logistics:'ITEM',training:'CUR'}[activeResource]||'REG';
+    const d=new Date(),p=n=>String(n).padStart(2,'0');
+    const stamp=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+    return prefix+'-'+stamp;
+  }catch(_){return ''}
+}
+window.nexusAutoCode=nexusAutoCode;
+$('nexusNewRecord').onclick=async()=>{if(activeModule==='production'&&activeResource==='production_records'){await carregarOrdensProd()}if(activeModule==='integrations'){alert('As integrações são configuradas pelo administrador da empresa ou pelo Owner. Esta tela permite acompanhar o status.');return;}if(activeModule==='logistics'&&activeResource==='logistics_movements')renderMovementForm();else renderForm({})};renderProductionTools();if(activeModule==='production'&&activeResource==='production'){var _sum=document.getElementById('nexusModuleSummary');if(_sum){var _rows=(typeof rows!=='undefined'&&Array.isArray(rows))?rows:[];var _p=_rows.reduce(function(n,r){return n+Number(r.planned_quantity||0)},0),_q=_rows.reduce(function(n,r){return n+Number(r.produced_quantity||0)},0),_l=_rows.filter(function(r){return r.planned_end&&String(r.planned_end).slice(0,10)<today()&&!/conclu|fechad|cancel/i.test(String(r.status||''))}).length;_sum.innerHTML='<div class="nexus-kpi"><div class="kpi-icon">🏭</div><strong>'+fmt(_rows.length)+'</strong><span>Ordens</span></div><div class="nexus-kpi"><div class="kpi-icon">📋</div><strong>'+fmt(_p)+'</strong><span>Planejado</span></div><div class="nexus-kpi"><div class="kpi-icon">✅</div><strong>'+fmt(_q)+'</strong><span>Produzido</span></div><div class="nexus-kpi' + (_l? ' warn':'') + '"><div class="kpi-icon">⏰</div><strong>'+fmt(_l)+'</strong><span>Ordens atrasadas</span></div>'}}renderResourceNav();if(activeModule==='logistics'){logisticsView=activeResource==='logistics_movements'?'movements':'stock';await loadLogistics();}else await loadRows()};
 async function loadRows(){const host=$('nexusModuleRows');host.innerHTML='<div class="nexus-empty">Carregando informações...</div>';try{const r=activeModule==='integrations'?await nexusTenantData('integrations_list'):await nexusTenantData('module_list',{module:activeModule,resource:activeResource});rows=r.rows||r.integrations||[];renderSummary(rows);if(activeModule==='integrations'){const print=$('nexusModulePrint');if(print)print.onclick=()=>printNexusReport('Integrações',fieldsFor(),rows);renderRows();$('nexusNewRecord').classList.add('hidden')}else{$('nexusNewRecord').classList.remove('hidden');renderRows()}}catch(e){host.innerHTML=`<div class="nexus-empty">Não foi possível carregar os registros.<br>${safe(e.message)}</div>`;setMessage(e.message,true)}}
 function statusPill(row){const v=String(row.status||'').toLowerCase();if(!v)return '';const cls=['concluido','concluída','aprovado','ativa','ativo','fechado'].includes(v)?'':'low';return `<span class="nexus-stock-pill ${cls}">${safe(row.status)}</span>`}
 
@@ -2204,7 +2469,7 @@ const REQUIRED_BY_RESOURCE={production:['order_code','product_code','product_nam
 function requiredFor(){return REQUIRED_BY_RESOURCE[activeResource]||[]}
 var _prodOrdens=null;
 async function carregarOrdensProd(){if(_prodOrdens)return _prodOrdens;try{var r=await nexusTenantData('module_list',{module:'production',resource:'production'});_prodOrdens=(r&&r.rows)||[]}catch(e){_prodOrdens=[]}return _prodOrdens}
-function renderForm(record){editingId=record.id||null;const isApont=activeModule==='production'&&activeResource==='production_records';const isQ=activeModule==='quality'&&activeResource==='quality';const fields=fieldsFor().filter(f=>!(activeModule==='logistics'&&activeResource==='logistics'&&editingId&&f==='current_stock'));$('nexusModuleFormHost').innerHTML='<form class="nexus-record-form" id="nexusRecordForm"><h3>'+(editingId?'✏️ Editar registro':'＋ Novo registro')+'</h3><div class="nexus-record-fields">'+(()=>{const req=requiredFor();return fields.map(f=>{const isReq=!editingId&&req.includes(f);const rq=isReq?'required aria-required="true"':'';let val=record[f]??'';let type='text';if(/date|_at$/.test(f))val=String(val).slice(0,10);if(/date|_at$/.test(f))type='date';if(/quantity|hours|months|frequency_value|minutes|stock|cost/.test(f))type='number';if(['active','attendance','mandatory'].includes(f))return `<div><label><input name="${f}" type="checkbox" ${val===true||(!editingId&&f==='active')?'checked':''}> ${safe(LABELS[f]||f)}</label></div>`;if(isApont&&f==='order_id')return `<div><label>Ordem de produção</label><select name="order_id" ${rq}><option value="">— sem ordem —</option>${((_prodOrdens||[]).map(o=>`<option value="${safe(o.id)}" ${String(record.order_id||'')===String(o.id)?'selected':''}>${safe(o.order_code||o.product_code||o.id)}</option>`)).join('')}</select></div>`;if(f.endsWith('_unit'))return `<div><label>${safe(LABELS[f]||f)}${isReq?' *':''}</label><select name="${f}" ${rq}><option value="month" ${val==='month'?'selected':''}>Meses</option><option value="day" ${val==='day'?'selected':''}>Dias</option><option value="week" ${val==='week'?'selected':''}>Semanas</option><option value="year" ${val==='year'?'selected':''}>Anos</option></select></div>`;if(['description','notes','reason','impact_analysis','risk_analysis','root_cause','containment_action','corrective_action','preventive_action','problem_description','service_description','checklist','attachments'].includes(f))return `<div><label>${safe(LABELS[f]||f)}${isReq?' *':''}</label><textarea name="${f}" rows="3" ${rq}>${safe(val)}</textarea></div>`;return `<div><label>${safe(LABELS[f]||f)}${isReq?' *':''}</label><input name="${f}" type="${type}" value="${safe(val)}" ${type==='number'?'step="any"':''} ${rq}><small class="nexus-req">${type==='checkbox'?'':(isReq?'* obrigatório':'')}</small></div>`}).join('')})()+'</div>'+(isQ?`<div class="nexus-customer-complaint"><h4>Reclamação do cliente</h4><label>Origem</label><select id="ncSource"><option value="process">Processo</option><option value="customer"${record.source==='customer'?' selected':''}>Cliente</option><option value="supplier">Fornecedor</option><option value="audit">Auditoria</option><option value="inspection">Inspeção</option></select><label>Descrição da reclamação do cliente</label><textarea id="ncComplaintDesc" rows="3">${safe(record.description||'')}</textarea><label>Disposição dada ao cliente</label><textarea id="ncDisposition" rows="2" placeholder="Ex.: substituição da peça, nota de crédito, retrabalho no cliente"></textarea></div>`:'')+'<div class="nexus-form-actions"><button type="button" class="secondary" id="nexusCancelForm">Cancelar</button><button type="submit">💾 Salvar registro</button></div></form>';$('nexusCancelForm').onclick=()=>$('nexusModuleFormHost').innerHTML='';$('nexusRecordForm').onsubmit=async e=>{e.preventDefault();const miss=requiredFor().filter(f=>{const el=e.currentTarget.elements[f];if(!el)return false;return String(el.value||'').trim()==='' && !el.checked});if(miss.length){alert('Preencha os campos obrigatórios: '+miss.map(f=>LABELS[f]||f).join(', ')+'.');return}const data={};for(const [k,v] of new FormData(e.currentTarget).entries())data[k]=v;fields.filter(f=>['active','attendance','mandatory'].includes(f)).forEach(f=>data[f]=!!e.currentTarget.elements[f]?.checked);['checklist','attachments'].filter(f=>Object.prototype.hasOwnProperty.call(data,f)).forEach(f=>{const raw=String(data[f]||'').trim();if(!raw)data[f]=[];else{try{data[f]=JSON.parse(raw)}catch(_){data[f]=[raw]}}});fields.filter(f=>/quantity|hours|months|frequency_value|interval_value|minutes|stock|cost|score/.test(f)).forEach(f=>data[f]=data[f]===''?null:Number(data[f]));try{let disp='';if(isQ&&$('ncSource')){data.source=$('ncSource').value;const d=$('ncComplaintDesc'),x=$('ncDisposition');if(d&&d.value.trim())data.description=d.value.trim();if(x&&x.value.trim()){disp=x.value.trim();data.description=(data.description||'')+' | Disposição dada ao cliente: '+disp}}const saved=await nexusTenantData('module_save',{module:activeModule,resource:activeResource,id:editingId,record:data});if(isQ&&data.source==='customer'&&editingId===null){alert(saved&&saved.warning?saved.warning:'Plano de ação aberto automaticamente para esta reclamação.')}$('nexusModuleFormHost').innerHTML='';if(activeModule==='logistics')await loadLogistics();else await loadRows()}catch(err){alert('Não foi possível salvar: '+err.message)}}}
+function renderForm(record){editingId=record.id||null;var _auto=(!editingId&&typeof nexusAutoCode==='function')?nexusAutoCode():'';if(_auto&&!record.__auto){const _codeField={production:'order_code',quality:'ncr_code',quality_inspections:'inspection_code',engineering:'project_code',engineering_changes:'change_code',engineering_documents:'document_code',tooling:'asset_code',tooling_notes:'note_code',tooling_plans:'plan_code',logistics:'item_code',training:'course_code'}[activeResource];if(_codeField)record=_codeField?Object.assign({},record,{[_codeField]:_auto}):record}const isApont=activeModule==='production'&&activeResource==='production_records';const isQ=activeModule==='quality'&&activeResource==='quality';const fields=fieldsFor().filter(f=>!(activeModule==='logistics'&&activeResource==='logistics'&&editingId&&f==='current_stock'));$('nexusModuleFormHost').innerHTML='<form class="nexus-record-form" id="nexusRecordForm"><h3>'+(editingId?'✏️ Editar registro':'＋ Novo registro')+'</h3><div class="nexus-record-fields">'+(()=>{const req=requiredFor();return fields.map(f=>{const isReq=!editingId&&req.includes(f);const rq=isReq?'required aria-required="true"':'';let val=record[f]??'';let type='text';if(/date|_at$/.test(f))val=String(val).slice(0,10);if(/date|_at$/.test(f))type='date';if(/quantity|hours|months|frequency_value|minutes|stock|cost/.test(f))type='number';if(['active','attendance','mandatory'].includes(f))return `<div><label><input name="${f}" type="checkbox" ${val===true||(!editingId&&f==='active')?'checked':''}> ${safe(LABELS[f]||f)}</label></div>`;if(isApont&&f==='order_id')return `<div><label>Ordem de produção</label><select name="order_id" ${rq}><option value="">— sem ordem —</option>${((_prodOrdens||[]).map(o=>`<option value="${safe(o.id)}" ${String(record.order_id||'')===String(o.id)?'selected':''}>${safe(o.order_code||o.product_code||o.id)}</option>`)).join('')}</select></div>`;if(f.endsWith('_unit'))return `<div><label>${safe(LABELS[f]||f)}${isReq?' *':''}</label><select name="${f}" ${rq}><option value="month" ${val==='month'?'selected':''}>Meses</option><option value="day" ${val==='day'?'selected':''}>Dias</option><option value="week" ${val==='week'?'selected':''}>Semanas</option><option value="year" ${val==='year'?'selected':''}>Anos</option></select></div>`;if(['description','notes','reason','impact_analysis','risk_analysis','root_cause','containment_action','corrective_action','preventive_action','problem_description','service_description','checklist','attachments'].includes(f))return `<div><label>${safe(LABELS[f]||f)}${isReq?' *':''}</label><textarea name="${f}" rows="3" ${rq}>${safe(val)}</textarea></div>`;return `<div><label>${safe(LABELS[f]||f)}${isReq?' *':''}</label><input name="${f}" type="${type}" value="${safe(val)}" ${type==='number'?'step="any"':''} ${rq}><small class="nexus-req">${type==='checkbox'?'':(isReq?'* obrigatório':'')}</small></div>`}).join('')})()+'</div>'+(isQ?`<div class="nexus-customer-complaint"><h4>Reclamação do cliente</h4><label>Origem</label><select id="ncSource"><option value="process">Processo</option><option value="customer"${record.source==='customer'?' selected':''}>Cliente</option><option value="supplier">Fornecedor</option><option value="audit">Auditoria</option><option value="inspection">Inspeção</option></select><label>Descrição da reclamação do cliente</label><textarea id="ncComplaintDesc" rows="3">${safe(record.description||'')}</textarea><label>Disposição dada ao cliente</label><textarea id="ncDisposition" rows="2" placeholder="Ex.: substituição da peça, nota de crédito, retrabalho no cliente"></textarea></div>`:'')+'<div class="nexus-form-actions"><button type="button" class="secondary" id="nexusCancelForm">Cancelar</button><button type="submit">💾 Salvar registro</button></div></form>';$('nexusCancelForm').onclick=()=>$('nexusModuleFormHost').innerHTML='';$('nexusRecordForm').onsubmit=async e=>{e.preventDefault();const miss=requiredFor().filter(f=>{const el=e.currentTarget.elements[f];if(!el)return false;return String(el.value||'').trim()==='' && !el.checked});if(miss.length){alert('Preencha os campos obrigatórios: '+miss.map(f=>LABELS[f]||f).join(', ')+'.');return}const data={};for(const [k,v] of new FormData(e.currentTarget).entries())data[k]=v;fields.filter(f=>['active','attendance','mandatory'].includes(f)).forEach(f=>data[f]=!!e.currentTarget.elements[f]?.checked);['checklist','attachments'].filter(f=>Object.prototype.hasOwnProperty.call(data,f)).forEach(f=>{const raw=String(data[f]||'').trim();if(!raw)data[f]=[];else{try{data[f]=JSON.parse(raw)}catch(_){data[f]=[raw]}}});fields.filter(f=>/quantity|hours|months|frequency_value|interval_value|minutes|stock|cost|score/.test(f)).forEach(f=>data[f]=data[f]===''?null:Number(data[f]));try{let disp='';if(isQ&&$('ncSource')){data.source=$('ncSource').value;const d=$('ncComplaintDesc'),x=$('ncDisposition');if(d&&d.value.trim())data.description=d.value.trim();if(x&&x.value.trim()){disp=x.value.trim();data.description=(data.description||'')+' | Disposição dada ao cliente: '+disp}}const saved=await nexusTenantData('module_save',{module:activeModule,resource:activeResource,id:editingId,record:data});if(isQ&&data.source==='customer'&&editingId===null){alert(saved&&saved.warning?saved.warning:'Plano de ação aberto automaticamente para esta reclamação.')}$('nexusModuleFormHost').innerHTML='';if(activeModule==='logistics')await loadLogistics();else await loadRows()}catch(err){alert('Não foi possível salvar: '+err.message)}}}
 // ---------------- LOGÍSTICA ----------------
 async function fetchLogistics(resource){const r=await nexusTenantData('module_list',{module:'logistics',resource});return r.rows||[]}
 async function loadLogistics(){const host=$('nexusModuleRows');host.innerHTML='<div class="nexus-empty">Carregando estoque e movimentações...</div>';try{[stockRows,movementRows]=await Promise.all([fetchLogistics('logistics'),fetchLogistics('logistics_movements')]);renderLogistics()}catch(e){host.innerHTML=`<div class="nexus-empty">Erro ao carregar logística: ${safe(e.message)}</div>`;setMessage(e.message,true)}}
