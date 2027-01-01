@@ -1417,28 +1417,70 @@ async function startOwnerPreview(){if(profile?.role!=='owner')return;if(!activeC
 function showTab(name){window.scrollTo({top:0,behavior:'auto'});if(!canOpenTab(name)){alert(isOwner()&&!activeCompanyId?'Selecione uma empresa no painel do proprietário antes de acessar os módulos.':'Seu perfil não tem acesso a esta área.');name=isOwner()?'owner':'home'}const companyMode=!isOwner();if(companyMode&&typeof window.nexusLoadCompanyModules==='function')window.nexusLoadCompanyModules().catch(e=>console.warn(e));document.body.classList.toggle('owner-mode',isOwner());document.body.classList.toggle('company-mode',companyMode);document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));$(name).classList.remove('hidden');if(!companyMode||name==='owner'){var _home=$('home');if(_home)_home.classList.add('hidden');document.querySelectorAll('#nexusAlerts,#nexusOccurrences,#nexusIndicators,.nexus-report-center,.home-section-heading,.home-insights-heading,.menu-grid,.dash-grid,#nexusModuleTiles').forEach(x=>{x.classList.add('hidden');x.setAttribute('hidden','')});}if(name!=='home')document.querySelectorAll('#nexusAlerts,#nexusOccurrences,#nexusIndicators').forEach(x=>x.classList.add('hidden'));if(name!=='home')document.querySelectorAll('#nexusReportCenter,.nexus-report-center,.home-section-heading,.menu-grid,.dash-grid,.home-insights-heading').forEach(x=>{x.classList.add('hidden');x.setAttribute('hidden','')});if(name==='home'){document.querySelectorAll('#nexusAlerts,#nexusOccurrences,#nexusIndicators,.nexus-report-center,.home-section-heading,.menu-grid,.dash-grid,.home-insights-heading').forEach(x=>{x.removeAttribute('hidden');x.classList.remove('hidden')})}document.querySelectorAll('#monthly,#daily,#performance,#tooling,#quality,#history,#register').forEach(x=>{if(x.id!==name)x.classList.add('hidden')});document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));const ownerBack=$('ownerHomeBack');if(ownerBack){ownerBack.classList.toggle('hidden',!isOwner()||name==='owner');const titles={people:'Gestão de usuários',daily:'Relatório diário',monthly:'Relatório mensal',performance:'Desempenho',tooling:'Ferramentaria',quality:'Qualidade'};const label=$('ownerCurrentSection');if(label)label.textContent=titles[name]||'Área de gestão'}const companyBack=$('companyHomeBack');if(companyBack){companyBack.classList.toggle('hidden',isOwner()||name==='home');const titles={register:'Novo lançamento',history:'Meus lançamentos',daily:'Relatório diário',monthly:'Análise mensal',performance:'Desempenho',tooling:'Ferramentaria',quality:'Qualidade',nexusModules:'Módulos da empresa',people:'Gestão de usuários'};const label=$('companyCurrentSection');if(label)label.textContent=titles[name]||'Área selecionada'}window.scrollTo({top:0,behavior:'auto'});if(name==='home'){loadHomeDashboard();try{window.nexusApplyQuickTiles&&window.nexusApplyQuickTiles()}catch(_){};setTimeout(()=>window.nexusRefreshInsights?.().catch(e=>console.warn(e)),400)}if(name==='nexusModules')nexusRenderModuleWorkspace();if(name==='nexusIntegrations'){if(!isOwner()&&typeof window.nexusIntegrationsLiberado==='function'&&!window.nexusIntegrationsLiberado()){alert('O painel de integrações não está liberado para esta empresa.');name='home';document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));$('home').classList.remove('hidden')}else if(window.nexusLoadCompanyIntegrations)nexusLoadCompanyIntegrations()}if(name==='history')loadHistory();if(name==='daily')loadDaily();if(name==='monthly')loadMonthly();if(name==='performance')initPerformance();if(name==='tooling')loadToolingReport();if(name==='quality')loadQualityReport();if(name==='people')loadPeople();if(name==='owner'){const dash=$('ownerDashboard');if(dash)dash.classList.remove('hidden');document.querySelectorAll('#owner .owner-subpage').forEach(x=>x.classList.add('hidden'));loadOwnerPanel();window.scrollTo({top:0,behavior:'smooth'})}}
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));document.getElementById('ownerBackHomeBtn')?.addEventListener('click',()=>showTab(isOwner()?'owner':'home'));document.getElementById('companyBackHomeBtn')?.addEventListener('click',()=>showTab('home'));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.go);window.scrollTo({top:0,behavior:'auto'})}));
 (function initNexusQuickShortcutConfig(){
-  const btn=$('nexusQuickConfigBtn'),panel=$('nexusQuickConfigPanel'),host=$('nexusQuickConfigOptions');
-  if(!btn||!panel||!host)return;
-  const storageKey=()=>`nexus_quick_shortcuts_${activeCompanyId||profile?.company_id||'company'}_${profile?.id||'user'}`;
-  const readHidden=()=>{try{return JSON.parse(localStorage.getItem(storageKey())||'[]').filter(x=>typeof x==='string')}catch(_){return[]}};
-  const available=()=>[...document.querySelectorAll('#home .menu-grid .menu-tile[data-go]')].filter(el=>!el.hasAttribute('data-nexus-perm')&&!el.classList.contains('hidden')||el.dataset.go==='nexusIntegrations'&&!el.classList.contains('hidden'));
-  const apply=()=>{const hidden=readHidden();document.querySelectorAll('#home .menu-grid .menu-tile[data-go]').forEach(el=>el.classList.toggle('nexus-shortcut-user-hidden',hidden.includes(el.dataset.go)))};
-  const close=()=>panel.classList.add('hidden');
-  btn.addEventListener('click',()=>{
-    const hidden=readHidden();const items=available();
-    if(!items.length){alert('Não há atalhos disponíveis para personalizar neste perfil.');return;}
-    host.innerHTML=items.map(el=>{const key=safe(el.dataset.go);const title=el.querySelector('b')?.textContent?.trim()||el.dataset.go;return `<label class="nexus-quick-config-option"><input type="checkbox" value="${key}" ${hidden.includes(el.dataset.go)?'':'checked'}><span>${safe(title)}</span></label>`}).join('');
-    $('nexusQuickConfigMsg').textContent='';panel.classList.remove('hidden');
+  var btn=document.getElementById('nexusQuickConfigBtn');
+  var panel=document.getElementById('nexusQuickConfigPanel');
+  var host=document.getElementById('nexusQuickConfigOptions');
+  var message=document.getElementById('nexusQuickConfigMsg');
+  if(!btn||!panel||!host||btn.dataset.quickConfigBound==='1')return;
+  btn.dataset.quickConfigBound='1';
+  function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function storageKey(){
+    var company=(window.activeCompanyId||document.body.getAttribute('data-company-id')||'company');
+    var user=(window.currentUser&&window.currentUser.id)||(window.nexusCurrentUserId)||'user';
+    return 'nexus_quick_shortcuts_'+company+'_'+user;
+  }
+  function readHidden(){try{var v=JSON.parse(localStorage.getItem(storageKey())||'[]');return Array.isArray(v)?v.filter(function(x){return typeof x==='string'}):[]}catch(_){return[]}}
+  function getTiles(){
+    return Array.prototype.slice.call(document.querySelectorAll('#home .menu-grid .menu-tile[data-go]')).filter(function(el){
+      return !el.classList.contains('hidden') && !el.hasAttribute('hidden') && el.getAttribute('aria-hidden')!=='true';
+    });
+  }
+  function apply(){
+    var hidden=readHidden();
+    document.querySelectorAll('#home .menu-grid .menu-tile[data-go]').forEach(function(el){
+      el.classList.toggle('nexus-shortcut-user-hidden',hidden.indexOf(el.dataset.go)!==-1);
+    });
+  }
+  function close(){panel.classList.add('hidden');btn.setAttribute('aria-expanded','false')}
+  function open(){
+    var hidden=readHidden();
+    var items=getTiles();
+    if(!items.length){
+      host.innerHTML='<p class="muted">Nenhum atalho está disponível para este perfil no momento. Confira se os módulos e permissões já terminaram de carregar e tente novamente.</p>';
+    }else{
+      host.innerHTML=items.map(function(el){
+        var key=String(el.dataset.go||'');
+        var title=el.querySelector('b');
+        var label=title?title.textContent.trim():key;
+        var checked=hidden.indexOf(key)===-1?' checked':'';
+        return '<label class="nexus-quick-config-option"><input type="checkbox" value="'+esc(key)+'"'+checked+'><span>'+esc(label)+'</span></label>';
+      }).join('');
+    }
+    if(message)message.textContent='';
+    panel.classList.remove('hidden');
+    btn.setAttribute('aria-expanded','true');
+    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  btn.setAttribute('aria-expanded','false');
+  btn.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();if(panel.classList.contains('hidden'))open();else close()});
+  var closeBtn=document.getElementById('nexusQuickConfigClose');
+  if(closeBtn)closeBtn.addEventListener('click',function(event){event.preventDefault();close()});
+  var saveBtn=document.getElementById('nexusQuickConfigSave');
+  if(saveBtn)saveBtn.addEventListener('click',function(event){
+    event.preventDefault();
+    var boxes=Array.prototype.slice.call(host.querySelectorAll('input[type="checkbox"]'));
+    var hidden=boxes.filter(function(x){return !x.checked}).map(function(x){return x.value});
+    try{localStorage.setItem(storageKey(),JSON.stringify(hidden));apply();if(message)message.textContent='Atalhos salvos neste navegador.';window.setTimeout(close,900)}
+    catch(_){if(message)message.textContent='Não foi possível salvar as preferências neste navegador.'}
   });
-  $('nexusQuickConfigClose')?.addEventListener('click',close);
-  $('nexusQuickConfigSave')?.addEventListener('click',()=>{
-    const visible=[...host.querySelectorAll('input[type="checkbox"]')].filter(x=>x.checked).map(x=>x.value);
-    const all=[...host.querySelectorAll('input[type="checkbox"]')].map(x=>x.value);const hidden=all.filter(x=>!visible.includes(x));
-    try{localStorage.setItem(storageKey(),JSON.stringify(hidden));apply();$('nexusQuickConfigMsg').textContent='Atalhos salvos neste navegador.';setTimeout(close,700)}catch(_){$('nexusQuickConfigMsg').textContent='Não foi possível salvar as preferências neste navegador.'}
+  var resetBtn=document.getElementById('nexusQuickConfigReset');
+  if(resetBtn)resetBtn.addEventListener('click',function(event){
+    event.preventDefault();
+    try{localStorage.removeItem(storageKey());apply();host.querySelectorAll('input[type="checkbox"]').forEach(function(x){x.checked=true});if(message)message.textContent='Padrão restaurado.'}
+    catch(_){if(message)message.textContent='Não foi possível restaurar o padrão neste navegador.'}
   });
-  $('nexusQuickConfigReset')?.addEventListener('click',()=>{try{localStorage.removeItem(storageKey());apply();host.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=true);$('nexusQuickConfigMsg').textContent='Padrão restaurado.'}catch(_){$('nexusQuickConfigMsg').textContent='Não foi possível restaurar o padrão.'}});
-  apply();
   window.nexusApplyQuickShortcutPreferences=apply;
+  apply();
 })();
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-go="nexusIntegrations"]');if(t&&window.nexusLoadCompanyIntegrations)setTimeout(function(){window.nexusLoadCompanyIntegrations()},60)});
 function donutMarkup(values,total){const colors=['#0878b9','#00a6d6','#8aa5bd'];let angle=0;const parts=values.map((v,i)=>{const start=angle;angle+=total?v/total*100:0;return `${colors[i]} ${start}% ${angle}%`});const labels=['Seleção','Revisão','Retrabalho'];return `<div class="donut-wrap"><div class="donut" style="background:${total?`conic-gradient(${parts.join(',')})`:'#e7edf3'}"><div class="donut-center"><strong>${total}</strong><span>PEÇAS</span></div></div><div class="legend">${values.map((v,i)=>`<div class="legend-item"><i class="legend-dot" style="background:${colors[i]}"></i>${labels[i]} <b>${v}</b></div>`).join('')}</div></div>`}
