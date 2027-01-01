@@ -394,13 +394,13 @@ body.owner-preview-mode #nexusNewRecord,body.owner-preview-mode .nexus-row-actio
 
 <style id="nexus-owner-dark-theme-final">
 /* TEMA EXCLUSIVO DO OWNER — aplicado somente quando body recebe .owner-mode */
-html body.owner-mode, body.owner-mode { background:#06152b !important; color:#e8f0fb !important; }
+html body.owner-mode, body.owner-mode { background:var(--nexus-owner-page-bg,#d9dde2) !important; color:var(--nexus-owner-page-text,#263442) !important; min-height:100vh; }
 body.owner-mode .brand-header { background:linear-gradient(115deg,#020b19 0%,#071b36 52%,#0b2e55 100%) !important; color:#f5f9ff !important; border-bottom:1px solid #173b62 !important; box-shadow:0 8px 30px rgba(0,0,0,.38) !important; }
 body.owner-mode .brand-header:before, body.owner-mode .brand-header:after { opacity:.12 !important; }
 body.owner-mode .brand-header *, body.owner-mode .brand-header .brand-title span { color:#edf5ff !important; }
 body.owner-mode .wrap { background:transparent !important; }
-body.owner-mode #owner { background:transparent !important; color:#e8f0fb !important; }
-body.owner-mode #owner h2, body.owner-mode #owner h3, body.owner-mode #owner h4, body.owner-mode #owner label, body.owner-mode #owner p, body.owner-mode #owner span:not(.badge):not(.status-badge) { color:#e5eefb; }
+body.owner-mode #owner { background:transparent !important; color:var(--nexus-owner-page-text,#263442) !important; }
+body.owner-mode #owner h2, body.owner-mode #owner h3, body.owner-mode #owner h4, body.owner-mode #owner label, body.owner-mode #owner p, body.owner-mode #owner span:not(.badge):not(.status-badge) { color:var(--nexus-owner-page-text,#263442); }
 body.owner-mode #owner .owner-welcome { background:linear-gradient(120deg,#07172e 0%,#0a2a50 58%,#104477 100%) !important; border:1px solid #244b73 !important; box-shadow:0 18px 38px rgba(0,0,0,.3) !important; color:#fff !important; }
 body.owner-mode #owner .owner-welcome h3, body.owner-mode #owner .owner-welcome p, body.owner-mode #owner .owner-welcome span { color:#fff !important; }
 body.owner-mode #owner .card, body.owner-mode #owner .owner-card, body.owner-mode #owner .owner-stat, body.owner-mode #owner .stat-card, body.owner-mode #owner .owner-function, body.owner-mode #owner .menu-tile, body.owner-mode #owner .owner-menu-item, body.owner-mode #owner .owner-section, body.owner-mode #owner .owner-content, body.owner-mode #owner .owner-subpage, body.owner-mode #owner .owner-panel, body.owner-mode #owner .owner-company-bar, body.owner-mode #owner .connection-card { background:#0b2340 !important; color:#e8f0fb !important; border:1px solid #1d4166 !important; box-shadow:0 8px 24px rgba(0,0,0,.2) !important; }
@@ -518,6 +518,11 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <input id="ownerPageBgPicker" type="color" value="#d9dde2" aria-label="Escolher cor do fundo geral do Owner" style="width:72px;height:46px;padding:4px;cursor:pointer">
 <strong id="ownerPageBgValue" style="font-variant-numeric:tabular-nums">#D9DDE2</strong>
 </div>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0">
+<label for="ownerPageTextPicker" style="font-weight:700">Escolher cor dos textos gerais</label>
+<input id="ownerPageTextPicker" type="color" value="#263442" aria-label="Escolher cor dos textos gerais do Owner" style="width:72px;height:46px;padding:4px;cursor:pointer">
+<strong id="ownerPageTextValue" style="font-variant-numeric:tabular-nums">#263442</strong>
+</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
 <button type="button" class="secondary" data-owner-page-preset="#d9dde2">Cinza cromio</button>
 <button type="button" class="secondary" data-owner-page-preset="#f1f3f5">Cinza claro</button>
@@ -525,6 +530,13 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <button type="button" class="secondary" data-owner-page-preset="#1f2937">Grafite</button>
 <button type="button" class="secondary" data-owner-page-preset="#0b1f33">Azul escuro</button>
 <button type="button" class="secondary" data-owner-page-preset="#e8edf2">Azul acinzentado</button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
+<span style="align-self:center;font-weight:700">Textos:</span>
+<button type="button" class="secondary" data-owner-text-preset="#263442">Grafite</button>
+<button type="button" class="secondary" data-owner-text-preset="#e8f0fb">Azul-claro</button>
+<button type="button" class="secondary" data-owner-text-preset="#ffffff">Branco</button>
+<button type="button" class="secondary" data-owner-text-preset="#111827">Preto</button>
 </div>
 <div id="ownerPageBgPreview" style="min-height:78px;border:1px solid #aeb8c2;border-radius:12px;padding:14px;background:#d9dde2;color:#263442;display:flex;align-items:center;justify-content:center;font-weight:700">Pré-visualização do fundo geral do Owner</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
@@ -1154,38 +1166,57 @@ boot();
     try{localStorage.removeItem(ownerHeaderKey);savedOwnerHeaderColor=ownerHeaderDefault;}catch(_e){}
     if(ownerHeaderMsg){ownerHeaderMsg.textContent='Cor azul NEXUS restaurada.';ownerHeaderMsg.className='msg success';}
   });
-  // Personalização do fundo geral de toda a área Owner (independente do cabeçalho).
+  // Personalização do fundo geral e da cor dos textos da área Owner.
   const ownerPageBgPicker=document.getElementById('ownerPageBgPicker');
   const ownerPageBgPreview=document.getElementById('ownerPageBgPreview');
   const ownerPageBgValue=document.getElementById('ownerPageBgValue');
   const ownerPageBgMsg=document.getElementById('ownerPageBgMsg');
+  const ownerPageTextPicker=document.getElementById('ownerPageTextPicker');
+  const ownerPageTextValue=document.getElementById('ownerPageTextValue');
   const ownerPageBgDefault='#d9dde2';
+  const ownerPageTextDefault='#263442';
   const ownerPageBgKey='nexus_owner_page_background_v1';
+  const ownerPageTextKey='nexus_owner_page_text_v1';
   const applyOwnerPageBackground=value=>{
     if(!validOwnerColor(value))return;
     document.body.style.setProperty('--nexus-owner-page-bg',value);
-    const wrap=document.querySelector('body.owner-mode .wrap');
-    if(wrap)wrap.style.setProperty('background','transparent','important');
     if(ownerPageBgPicker)ownerPageBgPicker.value=value;
-    if(ownerPageBgPreview){ownerPageBgPreview.style.background=value;ownerPageBgPreview.style.color=['#1f2937','#0b1f33'].includes(value.toLowerCase())?'#ffffff':'#263442';}
+    if(ownerPageBgPreview){ownerPageBgPreview.style.background=value;ownerPageBgPreview.style.color=(savedOwnerPageText||ownerPageTextDefault);}
     if(ownerPageBgValue)ownerPageBgValue.textContent=value.toUpperCase();
   };
   let savedOwnerPageBg=ownerPageBgDefault;
+  let savedOwnerPageText=ownerPageTextDefault;
   try{const stored=localStorage.getItem(ownerPageBgKey);if(validOwnerColor(stored))savedOwnerPageBg=stored;}catch(_e){}
-  applyOwnerPageBackground(savedOwnerPageBg);
-  ownerPageBgPicker?.addEventListener('input',()=>applyOwnerPageBackground(ownerPageBgPicker.value));
-  document.querySelectorAll('[data-owner-page-preset]').forEach(button=>button.addEventListener('click',()=>applyOwnerPageBackground(button.dataset.ownerPagePreset)));
-  document.getElementById('ownerPageBgSave')?.addEventListener('click',()=>{
-    const value=ownerPageBgPicker?.value||ownerPageBgDefault;
+  try{const stored=localStorage.getItem(ownerPageTextKey);if(validOwnerColor(stored))savedOwnerPageText=stored;}catch(_e){}
+  const applyOwnerPageText=value=>{
     if(!validOwnerColor(value))return;
-    try{localStorage.setItem(ownerPageBgKey,value);savedOwnerPageBg=value;if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo geral salvo neste navegador.';ownerPageBgMsg.className='msg success';}}
-    catch(_e){if(ownerPageBgMsg){ownerPageBgMsg.textContent='Não foi possível salvar neste navegador.';ownerPageBgMsg.className='msg error';}}
-    applyOwnerPageBackground(value);
+    document.body.style.setProperty('--nexus-owner-page-text',value);
+    if(ownerPageTextPicker)ownerPageTextPicker.value=value;
+    if(ownerPageTextValue)ownerPageTextValue.textContent=value.toUpperCase();
+    if(ownerPageBgPreview)ownerPageBgPreview.style.color=value;
+  };
+  applyOwnerPageBackground(savedOwnerPageBg);
+  applyOwnerPageText(savedOwnerPageText);
+  ownerPageBgPicker?.addEventListener('input',()=>applyOwnerPageBackground(ownerPageBgPicker.value));
+  ownerPageTextPicker?.addEventListener('input',()=>applyOwnerPageText(ownerPageTextPicker.value));
+  document.querySelectorAll('[data-owner-page-preset]').forEach(button=>button.addEventListener('click',()=>applyOwnerPageBackground(button.dataset.ownerPagePreset)));
+  document.querySelectorAll('[data-owner-text-preset]').forEach(button=>button.addEventListener('click',()=>applyOwnerPageText(button.dataset.ownerTextPreset)));
+  document.getElementById('ownerPageBgSave')?.addEventListener('click',()=>{
+    const bg=ownerPageBgPicker?.value||ownerPageBgDefault;
+    const fg=ownerPageTextPicker?.value||ownerPageTextDefault;
+    if(!validOwnerColor(bg)||!validOwnerColor(fg))return;
+    try{
+      localStorage.setItem(ownerPageBgKey,bg);
+      localStorage.setItem(ownerPageTextKey,fg);
+      savedOwnerPageBg=bg;savedOwnerPageText=fg;
+      if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo geral e cor dos textos salvos neste navegador.';ownerPageBgMsg.className='msg success';}
+    }catch(_e){if(ownerPageBgMsg){ownerPageBgMsg.textContent='Não foi possível salvar neste navegador.';ownerPageBgMsg.className='msg error';}}
+    applyOwnerPageBackground(bg);applyOwnerPageText(fg);
   });
   document.getElementById('ownerPageBgReset')?.addEventListener('click',()=>{
-    applyOwnerPageBackground(ownerPageBgDefault);
-    try{localStorage.removeItem(ownerPageBgKey);savedOwnerPageBg=ownerPageBgDefault;}catch(_e){}
-    if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo cinza cromio restaurado.';ownerPageBgMsg.className='msg success';}
+    applyOwnerPageBackground(ownerPageBgDefault);applyOwnerPageText(ownerPageTextDefault);
+    try{localStorage.removeItem(ownerPageBgKey);localStorage.removeItem(ownerPageTextKey);savedOwnerPageBg=ownerPageBgDefault;savedOwnerPageText=ownerPageTextDefault;}catch(_e){}
+    if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo cinza cromio e textos grafite restaurados.';ownerPageBgMsg.className='msg success';}
   });
 
   const connectionCache=new Map();
