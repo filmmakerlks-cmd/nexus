@@ -412,6 +412,62 @@ body.owner-mode #owner button:not(.primary):not(.btn-primary) { background:#1237
 body.owner-mode #owner button.primary, body.owner-mode #owner button.btn-primary, body.owner-mode #owner .primary { background:linear-gradient(120deg,#0878c9,#07549a) !important; color:#fff !important; border-color:#1688d4 !important; }
 body.owner-mode #owner a { color:#70c5ff !important; }
 /* A interface da empresa permanece sob o tema cadastrado em suas configurações. */
+
+<style id="nexus-owner-button-contrast-fix">
+/* Correção de contraste: textos e ícones dos botões do Owner */
+html body.owner-mode #owner button,
+html body.owner-mode #owner button span,
+html body.owner-mode #owner button strong,
+html body.owner-mode #owner button i,
+html body.owner-mode #owner button svg {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+html body.owner-mode #owner button {
+  background:#173f68 !important;
+  border:1px solid #47739c !important;
+  border-radius:10px !important;
+  font-weight:650 !important;
+  line-height:1.35 !important;
+  min-height:40px;
+  padding:9px 14px;
+  box-shadow:0 3px 10px rgba(0,0,0,.18) !important;
+}
+html body.owner-mode #owner button.primary,
+html body.owner-mode #owner button.btn-primary,
+html body.owner-mode #owner button[type="submit"],
+html body.owner-mode #owner .primary {
+  background:linear-gradient(135deg,#087dcc,#07549b) !important;
+  border-color:#3298e0 !important;
+  color:#fff !important;
+}
+html body.owner-mode #owner button.secondary,
+html body.owner-mode #owner button.btn-secondary {
+  background:#29445f !important;
+  border-color:#607d99 !important;
+  color:#fff !important;
+}
+html body.owner-mode #owner button.danger,
+html body.owner-mode #owner button.btn-danger {
+  background:#8e2d3b !important;
+  border-color:#c45b68 !important;
+  color:#fff !important;
+}
+html body.owner-mode #owner button:hover {
+  filter:brightness(1.16) !important;
+  transform:translateY(-1px);
+}
+html body.owner-mode #owner button:disabled {
+  background:#33485e !important;
+  border-color:#536a80 !important;
+  color:#d2dbe5 !important;
+  opacity:.72 !important;
+}
+html body.owner-mode #owner .badge,
+html body.owner-mode #owner .status-badge { color:#fff !important; }
+</style>
 </style>
 </head>
 <body>
@@ -509,6 +565,15 @@ body.owner-mode #owner a { color:#70c5ff !important; }
 </div></section>
 <div class="card panel" id="home">
 <div class="dashboard-hero"><div class="welcome-kicker">NEXUS · AMBIENTE DA EMPRESA</div><strong id="welcomeText">Bem-vindo</strong><div class="home-hero-copy">Sua central de produção, indicadores e acompanhamento operacional.</div><div class="home-hero-foot"><span class="home-live-dot"></span> Ambiente da empresa conectado</div></div>
+<section class="nexus-report-center" aria-labelledby="nexusReportCenterTitle">
+<div class="nexus-report-center-head"><div><span class="nexus-section-kicker">INTELIGÊNCIA E ACOMPANHAMENTO</span><h2 id="nexusReportCenterTitle">Central de Relatórios</h2><p>Consulte indicadores e relatórios operacionais em um só lugar.</p></div><span class="nexus-report-center-mark" aria-hidden="true">▥</span></div>
+<div class="nexus-report-center-grid">
+<button type="button" class="nexus-report-link dailyAccess hidden" data-go="daily"><span class="nexus-report-icon">▤</span><span><b>Relatório diário</b><small>Produção por dia e turno</small></span><i aria-hidden="true">›</i></button>
+<button type="button" class="nexus-report-link monthlyAccess hidden" data-go="monthly"><span class="nexus-report-icon">▦</span><span><b>Análise mensal</b><small>Evolução e indicadores do mês</small></span><i aria-hidden="true">›</i></button>
+<button type="button" class="nexus-report-link adminMenu hidden" data-go="performance"><span class="nexus-report-icon">▥</span><span><b>Desempenho</b><small>Produtividade e resultados</small></span><i aria-hidden="true">›</i></button>
+<button type="button" class="nexus-report-link deptMenu hidden" data-go="tooling"><span class="nexus-report-icon">⚙</span><span><b>Relatório de Ferramentaria</b><small>Ferramentas e retrabalhos</small></span><i aria-hidden="true">›</i></button>
+<button type="button" class="nexus-report-link deptMenu hidden" data-go="quality"><span class="nexus-report-icon">✓</span><span><b>Relatório de Qualidade</b><small>Inspeções e reclamações</small></span><i aria-hidden="true">›</i></button>
+</div></section>
 <div class="home-section-heading"><div><span>ACESSO RÁPIDO</span><h2>O que deseja fazer?</h2></div><p>Selecione uma área para continuar.</p></div>
 <div class="menu-grid">
 <button class="menu-tile" data-go="register"><span class="menu-icon">📝</span><b>Novo lançamento</b><small>Registrar produção</small></button>
@@ -1081,6 +1146,35 @@ body.owner-mode .owner-dashboard{width:100%;margin-left:auto;margin-right:auto}
  #people .people-section-title{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:420px){.owner-function-grid{grid-template-columns:1fr!important}.owner-welcome{padding:20px!important}.owner-stats{grid-template-columns:1fr!important}}
+
+/* NEXUS dashboard refinement — larger square icons and report hub */
+body.company-mode #home{overflow:visible}
+body.company-mode .menu-grid{gap:16px}
+body.company-mode .menu-tile{min-height:126px;padding:19px 18px!important;border:1px solid #dce6f0!important;border-radius:17px!important;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%)!important;box-shadow:0 7px 20px rgba(15,45,75,.07)!important;display:flex;align-items:center;gap:13px;text-align:left;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+body.company-mode .menu-tile:hover{transform:translateY(-3px);border-color:#9fc5e5!important;box-shadow:0 13px 26px rgba(15,65,110,.13)!important}
+body.company-mode .menu-icon{width:58px;height:58px;min-width:58px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#e8f3ff,#dcecff);font-size:29px;line-height:1;box-shadow:inset 0 1px 0 #fff,0 3px 9px #164b7812}
+body.company-mode .menu-tile b{font-size:14px;color:#173b60}
+body.company-mode .menu-tile small{font-size:11px;color:#708399;line-height:1.45}
+.nexus-report-center{margin:24px 0 28px;padding:23px;border:1px solid #dce7f1;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f5f9fd 100%);box-shadow:0 9px 26px rgba(14,48,79,.07)}
+.nexus-report-center-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:17px}
+.nexus-section-kicker{font-size:10px;font-weight:850;letter-spacing:.15em;color:#2680bd}
+.nexus-report-center-head h2{font-size:22px;line-height:1.2;margin:5px 0;color:#102f50;letter-spacing:-.025em}
+.nexus-report-center-head p{font-size:12px;color:#718398;margin:0}
+.nexus-report-center-mark{width:54px;height:54px;flex:0 0 54px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#0b5b9d,#12345d);color:#fff;font-size:28px;box-shadow:0 7px 16px #0b3a642b}
+.nexus-report-center-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nexus-report-link{min-width:0;min-height:86px;display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #e0e9f1;border-radius:14px;background:#fff;color:#173b60;text-align:left;cursor:pointer;box-shadow:0 3px 12px #163d5c0a;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.nexus-report-link:hover{transform:translateY(-2px);border-color:#9fc4e2;box-shadow:0 9px 19px #153d5c15}
+.nexus-report-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:13px;background:#eaf3fc;color:#075b9e;font-size:24px;font-weight:800}
+.nexus-report-link>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.nexus-report-link b{font-size:12px;line-height:1.35;color:#163b60}
+.nexus-report-link small{font-size:10px;line-height:1.4;color:#718398}
+.nexus-report-link i{font-style:normal;font-size:24px;color:#3381b8}
+/* Owner shortcuts use the same larger, square visual language without changing company branding. */
+body.owner-mode .owner-function{min-height:108px!important;padding:18px!important;border-radius:17px!important}
+body.owner-mode .owner-function-icon{width:54px;height:54px;flex:0 0 54px;border-radius:15px;font-size:27px;background:linear-gradient(145deg,#e4f1ff,#cfe4fa);color:#0a4c83}
+body.owner-mode .owner-function-icon svg{width:28px;height:28px}
+@media(max-width:900px){.nexus-report-center-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nexus-report-center{padding:16px;margin:18px 0}.nexus-report-center-grid{grid-template-columns:1fr}.nexus-report-center-head h2{font-size:19px}body.company-mode .menu-tile{min-height:105px;padding:14px!important}body.company-mode .menu-icon{width:52px;height:52px;min-width:52px;font-size:26px}}
 </style>
 \n<style>
 /* Área da empresa: navegação por cartões, sem menu superior/lateral. */
