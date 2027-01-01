@@ -403,12 +403,12 @@ body.owner-mode #owner { background:transparent !important; color:var(--nexus-ow
 body.owner-mode #owner h2, body.owner-mode #owner h3, body.owner-mode #owner h4, body.owner-mode #owner label, body.owner-mode #owner p, body.owner-mode #owner span:not(.badge):not(.status-badge) { color:var(--nexus-owner-page-text,#263442); }
 body.owner-mode #owner .owner-welcome { background:linear-gradient(120deg,#07172e 0%,#0a2a50 58%,#104477 100%) !important; border:1px solid #244b73 !important; box-shadow:0 18px 38px rgba(0,0,0,.3) !important; color:#fff !important; }
 body.owner-mode #owner .owner-welcome h3, body.owner-mode #owner .owner-welcome p, body.owner-mode #owner .owner-welcome span { color:#fff !important; }
-body.owner-mode #owner .card, body.owner-mode #owner .owner-card, body.owner-mode #owner .stat-card, body.owner-mode #owner .owner-function, body.owner-mode #owner .menu-tile, body.owner-mode #owner .owner-menu-item, body.owner-mode #owner .owner-section, body.owner-mode #owner .owner-content, body.owner-mode #owner .owner-subpage, body.owner-mode #owner .owner-panel, body.owner-mode #owner .owner-company-bar, body.owner-mode #owner .connection-card { background:#0b2340 !important; color:#e8f0fb !important; border:1px solid #1d4166 !important; box-shadow:0 8px 24px rgba(0,0,0,.2) !important; }
+body.owner-mode #owner .card, body.owner-mode #owner .owner-card, body.owner-mode #owner .stat-card, body.owner-mode #owner .owner-function, body.owner-mode #owner .menu-tile, body.owner-mode #owner .owner-menu-item, body.owner-mode #owner .owner-section, body.owner-mode #owner .owner-content, body.owner-mode #owner .owner-subpage, body.owner-mode #owner .owner-panel, body.owner-mode #owner .owner-company-bar, body.owner-mode #owner .connection-card { background:transparent !important; color:#e8f0fb !important; border:1px solid #1d4166 !important; box-shadow:0 8px 24px rgba(0,0,0,.2) !important; }
 body.owner-mode #owner .owner-stat { background:var(--nexus-owner-stat-bg,#ffc440) !important; color:var(--nexus-owner-stat-text,#e8f0fb) !important; border:1px solid var(--nexus-owner-stat-border,#1d4166) !important; box-shadow:var(--nexus-owner-stat-shadow,0 8px 24px rgba(0,0,0,.2)) !important; }
 body.owner-mode #owner .owner-stat span, body.owner-mode #owner .owner-stat strong { color:var(--nexus-owner-stat-text,#e8f0fb) !important; }
 body.owner-mode #owner input, body.owner-mode #owner select, body.owner-mode #owner textarea { background:#071a31 !important; color:#f1f6ff !important; border:1px solid #315578 !important; }
 body.owner-mode #owner input::placeholder, body.owner-mode #owner textarea::placeholder { color:#9db2ca !important; }
-body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:#0b2340 !important; color:#e8f0fb !important; border-color:#244767 !important; }
+body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:transparent !important; color:#e8f0fb !important; border-color:#244767 !important; }
 body.owner-mode #owner .muted, body.owner-mode #owner small, body.owner-mode #owner .owner-kicker { color:#a9bfd8 !important; }
 body.owner-mode #owner button:not(.primary):not(.btn-primary):not([type="submit"]) { background:var(--nexus-owner-button-bg,#07131f) !important; color:var(--nexus-owner-button-text,#f3f8ff) !important; border-color:var(--nexus-owner-button-border,#315779) !important; }
 body.owner-mode #owner button.primary, body.owner-mode #owner button.btn-primary, body.owner-mode #owner .primary { background:linear-gradient(120deg,#0878c9,#07549a) !important; color:#fff !important; border-color:#1688d4 !important; }
@@ -572,8 +572,11 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <div style="border:1px solid #cbd3db;border-radius:14px;padding:16px;margin:18px 0;background:#f4f6f8">
 <h4 style="margin:0 0 8px">3. Botões comuns do Owner</h4>
 <p class="muted">Escolha as cores de fundo, texto e borda dos botões comuns. Botões principais de ação e telas das empresas permanecem independentes.</p>
-<div class="row"><div><label for="ownerButtonBgPicker">Fundo dos botões</label><input id="ownerButtonBgPicker" type="color" value="#07131f" style="width:72px;height:46px;padding:4px"><strong id="ownerButtonBgValue">#07131F</strong></div><div><label for="ownerButtonTextPicker">Texto dos botões</label><input id="ownerButtonTextPicker" type="color" value="#f3f8ff" style="width:72px;height:46px;padding:4px"><strong id="ownerButtonTextValue">#F3F8FF</strong></div><div><label for="ownerButtonBorderPicker">Borda dos botões</label><input id="ownerButtonBorderPicker" type="color" value="#315779" style="width:72px;height:46px;padding:4px"><strong id="ownerButtonBorderValue">#315779</strong></div></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="primary" id="ownerButtonSave">Salvar botões</button><button type="button" class="secondary" id="ownerButtonReset">Restaurar padrão</button></div><p id="ownerButtonMsg" class="msg hidden" role="status" aria-live="polite"></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px">
+<div style="border:1px solid #cbd3db;border-radius:12px;padding:12px;background:#fff;color:#263442"><strong>1. Fundo</strong><p class="muted" style="margin:4px 0 8px">Altera somente o fundo dos botões comuns.</p><input id="ownerButtonBgPicker" type="color" value="#07131f" aria-label="Cor de fundo dos botões" style="width:72px;height:46px;padding:4px"><strong id="ownerButtonBgValue">#07131F</strong><div id="ownerButtonBgPreview" style="margin:10px 0;padding:10px;border-radius:8px;text-align:center;background:#07131f;color:#f3f8ff;border:1px solid #315779">Prévia do botão</div><button type="button" class="primary" id="ownerButtonBgSave">Salvar fundo</button> <button type="button" class="secondary" id="ownerButtonBgReset">Restaurar</button><p id="ownerButtonBgMsg" class="msg hidden" role="status" aria-live="polite"></p></div>
+<div style="border:1px solid #cbd3db;border-radius:12px;padding:12px;background:#fff;color:#263442"><strong>2. Texto e ícones</strong><p class="muted" style="margin:4px 0 8px">Altera somente a cor dos textos e ícones.</p><input id="ownerButtonTextPicker" type="color" value="#f3f8ff" aria-label="Cor do texto e ícones dos botões" style="width:72px;height:46px;padding:4px"><strong id="ownerButtonTextValue">#F3F8FF</strong><div id="ownerButtonTextPreview" style="margin:10px 0;padding:10px;border-radius:8px;text-align:center;background:#07131f;color:#f3f8ff;border:1px solid #315779">Prévia do botão</div><button type="button" class="primary" id="ownerButtonTextSave">Salvar texto</button> <button type="button" class="secondary" id="ownerButtonTextReset">Restaurar</button><p id="ownerButtonTextMsg" class="msg hidden" role="status" aria-live="polite"></p></div>
+<div style="border:1px solid #cbd3db;border-radius:12px;padding:12px;background:#fff;color:#263442"><strong>3. Bordas</strong><p class="muted" style="margin:4px 0 8px">Altera somente a cor do contorno.</p><input id="ownerButtonBorderPicker" type="color" value="#315779" aria-label="Cor das bordas dos botões" style="width:72px;height:46px;padding:4px"><strong id="ownerButtonBorderValue">#315779</strong><div id="ownerButtonBorderPreview" style="margin:10px 0;padding:10px;border-radius:8px;text-align:center;background:#07131f;color:#f3f8ff;border:1px solid #315779">Prévia do botão</div><button type="button" class="primary" id="ownerButtonBorderSave">Salvar borda</button> <button type="button" class="secondary" id="ownerButtonBorderReset">Restaurar</button><p id="ownerButtonBorderMsg" class="msg hidden" role="status" aria-live="polite"></p></div>
+</div>
 </div>
 <div style="border:1px solid #cbd3db;border-radius:14px;padding:16px;margin:18px 0;background:#f4f6f8">
 <h4 style="margin:0 0 8px">4. Cartões e indicadores (.owner-stat)</h4>
@@ -1242,8 +1245,28 @@ boot();
   const applyOwnerButtonTheme=(key,value)=>{if(!validOwnerColor(value))return;document.body.style.setProperty('--nexus-owner-button-'+key,value);const el=ownerButtonPickers[key];if(el)el.value=value;const label=document.getElementById('ownerButton'+key[0].toUpperCase()+key.slice(1)+'Value');if(label)label.textContent=value.toUpperCase();};
   const savedOwnerButtonTheme={};
   Object.keys(ownerButtonDefaults).forEach(k=>{let v=ownerButtonDefaults[k];try{const stored=localStorage.getItem(ownerButtonKeys[k]);if(validOwnerColor(stored))v=stored;}catch(_e){}savedOwnerButtonTheme[k]=v;applyOwnerButtonTheme(k,v);ownerButtonPickers[k]?.addEventListener('input',()=>applyOwnerButtonTheme(k,ownerButtonPickers[k].value));});
-  document.getElementById('ownerButtonSave')?.addEventListener('click',()=>{try{Object.keys(ownerButtonDefaults).forEach(k=>{const v=ownerButtonPickers[k]?.value||ownerButtonDefaults[k];if(!validOwnerColor(v))throw new Error('Cor inválida');localStorage.setItem(ownerButtonKeys[k],v);savedOwnerButtonTheme[k]=v;applyOwnerButtonTheme(k,v);});const m=document.getElementById('ownerButtonMsg');if(m){m.textContent='Cores dos botões salvas neste navegador.';m.className='msg success';}}catch(_e){const m=document.getElementById('ownerButtonMsg');if(m){m.textContent='Não foi possível salvar as cores dos botões.';m.className='msg error';}}});
-  document.getElementById('ownerButtonReset')?.addEventListener('click',()=>{Object.keys(ownerButtonDefaults).forEach(k=>{applyOwnerButtonTheme(k,ownerButtonDefaults[k]);try{localStorage.removeItem(ownerButtonKeys[k]);}catch(_e){}});const m=document.getElementById('ownerButtonMsg');if(m){m.textContent='Cores padrão dos botões restauradas.';m.className='msg success';}});
+  const refreshOwnerButtonPreviews=()=>{
+    const bg=ownerButtonPickers.bg?.value||ownerButtonDefaults.bg;
+    const fg=ownerButtonPickers.text?.value||ownerButtonDefaults.text;
+    const border=ownerButtonPickers.border?.value||ownerButtonDefaults.border;
+    const previews={bg:document.getElementById('ownerButtonBgPreview'),text:document.getElementById('ownerButtonTextPreview'),border:document.getElementById('ownerButtonBorderPreview')};
+    Object.values(previews).forEach(el=>{if(el){el.style.background=bg;el.style.color=fg;el.style.borderColor=border;}});
+  };
+  Object.values(ownerButtonPickers).forEach(el=>el?.addEventListener('input',refreshOwnerButtonPreviews));
+  refreshOwnerButtonPreviews();
+  Object.keys(ownerButtonDefaults).forEach(k=>{
+    const cap=k[0].toUpperCase()+k.slice(1);
+    document.getElementById('ownerButton'+cap+'Save')?.addEventListener('click',()=>{
+      const value=ownerButtonPickers[k]?.value||ownerButtonDefaults[k];
+      const msg=document.getElementById('ownerButton'+cap+'Msg');
+      try{if(!validOwnerColor(value))throw new Error('Cor inválida');localStorage.setItem(ownerButtonKeys[k],value);savedOwnerButtonTheme[k]=value;applyOwnerButtonTheme(k,value);if(msg){msg.textContent='Configuração salva neste navegador.';msg.className='msg success';}}
+      catch(_e){if(msg){msg.textContent='Não foi possível salvar esta configuração.';msg.className='msg error';}}
+    });
+    document.getElementById('ownerButton'+cap+'Reset')?.addEventListener('click',()=>{
+      applyOwnerButtonTheme(k,ownerButtonDefaults[k]);try{localStorage.removeItem(ownerButtonKeys[k]);}catch(_e){}
+      refreshOwnerButtonPreviews();const msg=document.getElementById('ownerButton'+cap+'Msg');if(msg){msg.textContent='Padrão restaurado somente para este item.';msg.className='msg success';}
+    });
+  });
   // Personalização dos cartões de indicadores .owner-stat.
   const statDefaults={bg:'#ffc440',text:'#e8f0fb',border:'#1d4166',shadow:20};
   const statKeys={bg:'nexus_owner_stat_bg_v1',text:'nexus_owner_stat_text_v1',border:'nexus_owner_stat_border_v1',shadow:'nexus_owner_stat_shadow_v1'};
@@ -1549,7 +1572,7 @@ html body.owner-mode #ownerCompanyBar,
 html body.owner-mode #ownerCompanyBar strong,
 html body.owner-mode #ownerCompanyBar .muted,
 html body.owner-mode #ownerCompanyBar label {
-  background-color:#0b2340 !important; color:#f2f7ff !important;
+  background-color:transparent !important; color:#f2f7ff !important;
   -webkit-text-fill-color:#f2f7ff !important; border-color:#315578 !important;
 }
 html body.owner-mode #ownerCompanyBar select,
@@ -1580,7 +1603,7 @@ html body.owner-mode #owner .owner-function,
 html body.owner-mode #owner .owner-function-card {
   min-height:104px !important; gap:15px !important; padding:17px !important;
   border-radius:17px !important;
-  background:linear-gradient(145deg,#102d4d 0%,#0b2340 100%) !important;
+  background:transparent !important;
   border:1px solid #285276 !important;
   box-shadow:0 8px 22px rgba(0,0,0,.22) !important;
 }
