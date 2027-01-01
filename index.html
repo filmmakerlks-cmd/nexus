@@ -1007,7 +1007,29 @@ html body.nexus-sidebar-on #nexusSidebarToggle{display:inline-flex!important;}
 <style id="nexus-quick-apply-css">
 #home .menu-grid .menu-tile[data-nexus-off="1"],#nexusModuleTiles .nexus-module-tile[data-nexus-off="1"]{display:none!important}
 </style>
-<style id="nexus-menu-css">#nexusMenu{display:none}#nexusMenu.aberto{display:flex!important}#nexusMenuOverlay.aberto{display:block!important}#nexusSidebarToggle{display:inline-flex!important}body.login-state #nexusMenu,body.login-state #nexusMenuOverlay{display:none!important}</style></head>
+<style id="nexus-menu-css">#nexusMenu{display:none}#nexusMenu.aberto{display:flex!important}#nexusMenuOverlay.aberto{display:block!important}#nexusSidebarToggle{display:inline-flex!important}body.login-state #nexusMenu,body.login-state #nexusMenuOverlay{display:none!important}</style><style id="nexus-login-hero-css">
+html body.login-state{background:radial-gradient(circle at 80% 0%,rgba(8,169,232,.45),transparent 55%),linear-gradient(160deg,#071b38 0%,#0a2b57 55%,#0b3b68 100%)!important;background-attachment:fixed!important;min-height:100vh;color:#eaf2fb}
+html body.login-state header.brand-header{display:none!important}
+html body.login-state .wrap{max-width:520px;margin:0 auto;padding:7vh 16px 40px}
+html body.login-state .card.login{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:26px!important;box-shadow:0 28px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)!important;padding:34px 32px 30px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html body.login-state .login-brand{margin-bottom:26px}
+html body.login-state .login-brand .nexus-mark{width:84px;height:84px;border-radius:24px;background:linear-gradient(145deg,#0c5fb5,#061a3c)!important;box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;color:#fff}
+html body.login-state .login-brand .nexus-mark svg{width:58px;height:58px}
+html body.login-state .login-brand b{font-size:30px;letter-spacing:.16em;color:#fff}
+html body.login-state .login-brand span{color:#a9c4de}
+html body.login-state .login h2{color:#fff!important;font-size:20px;margin:0 0 6px}
+html body.login-state .login>p.muted{color:#b9d0e6!important;font-size:13px}
+html body.login-state .login label{color:#cfe0ef}
+html body.login-state .login input{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;border-radius:11px;padding:13px 14px}
+html body.login-state .login input::placeholder{color:#9fbcd6}
+html body.login-state .login input:focus{outline:0;border-color:#4aa3ef!important;box-shadow:0 0 0 3px rgba(74,163,239,.28)!important;background:rgba(255,255,255,.14)!important}
+html body.login-state .login button[type=submit]{margin-top:20px;border-radius:11px;background:linear-gradient(110deg,#08a9e8,#1f6fd0)!important;padding:15px!important;font-size:15px;box-shadow:0 12px 26px rgba(8,169,232,.35)!important}
+html body.login-state .login button[type=submit]:hover{filter:brightness(1.06)}
+html body.login-state .login .nexus-text-btn,html body.login-state .login button.secondary{color:#9cc6ea!important;background:transparent!important}
+html body.login-state .login .msg{border-radius:10px}
+@media(max-width:520px){html body.login-state .wrap{padding:4vh 14px 28px}html body.login-state .card.login{padding:26px 20px!important;border-radius:20px!important}}
+</style>
+</head>
 <body>
 <div id="nexusSplash" role="status" aria-live="polite" aria-label="Carregando o NEXUS">
   <div class="ns-logo"><svg aria-hidden="true" viewbox="0 0 64 64"><path d="M10 43c-5-1-7-5-7-10 0-6 5-11 11-11 2-9 10-15 20-15 9 0 17 6 19 15 6 1 9 5 9 11 0 6-5 11-11 11H10Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4"></path><path d="M20 42V23l24 20V24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></div>
@@ -2658,28 +2680,7 @@ body.company-mode #nexusModules .nexus-req{display:block;margin-top:3px;font-siz
 body.company-mode .owner-home-back,body.company-mode #ownerHomeBack{display:none!important}
 body.owner-mode .company-home-back,body.owner-mode #companyHomeBack{display:none!important}
 </style>
-<style id="nexus-login-hero-css">
-body.login-state{background:linear-gradient(160deg,#071b38 0%,#0a2b57 55%,#0b3b68 100%)!important;min-height:100vh;color:#eaf2fb}
-body.login-state header.brand-header{display:none!important}
-body.login-state .wrap{max-width:520px;margin:0 auto;padding:7vh 16px 40px}
-body.login-state .card.login{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:26px!important;box-shadow:0 28px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)!important;padding:34px 32px 30px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-body.login-state .login-brand{margin-bottom:26px}
-body.login-state .login-brand .nexus-mark{width:84px;height:84px;border-radius:24px;background:linear-gradient(145deg,#0c5fb5,#061a3c)!important;box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;color:#fff}
-body.login-state .login-brand .nexus-mark svg{width:58px;height:58px}
-body.login-state .login-brand b{font-size:30px;letter-spacing:.16em;color:#fff}
-body.login-state .login-brand span{color:#a9c4de}
-body.login-state .login h2{color:#fff!important;font-size:20px;margin:0 0 6px}
-body.login-state .login>p.muted{color:#b9d0e6!important;font-size:13px}
-body.login-state .login label{color:#cfe0ef}
-body.login-state .login input{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:11px;padding:13px 14px}
-body.login-state .login input::placeholder{color:#9fbcd6}
-body.login-state .login input:focus{outline:0;border-color:#4aa3ef;box-shadow:0 0 0 3px rgba(74,163,239,.28);background:rgba(255,255,255,.14)}
-body.login-state .login button[type=submit]{margin-top:20px;border-radius:11px;background:linear-gradient(110deg,#08a9e8,#1f6fd0)!important;padding:15px!important;font-size:15px;box-shadow:0 12px 26px rgba(8,169,232,.35)}
-body.login-state .login button[type=submit]:hover{filter:brightness(1.06)}
-body.login-state .login .nexus-text-btn,body.login-state .login button.secondary{color:#9cc6ea!important;background:transparent!important}
-body.login-state .login .msg{border-radius:10px}
-@media(max-width:520px){body.login-state .wrap{padding:4vh 14px 28px}body.login-state .card.login{padding:26px 20px!important;border-radius:20px!important}}
-</style>
+
 
 </head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script>
 
