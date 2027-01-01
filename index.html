@@ -2324,10 +2324,11 @@ function renderOccurrences(entries,week){window.__nexusLastOcc=[entries,week];
   var _tb=document.getElementById('nexusTreatBtn');if(_tb){_tb.classList.toggle('hidden',!open.length);var _bd=document.getElementById('nexusTreatCount');if(_bd)_bd.textContent=open.length}
   var _cnt=document.getElementById('nexusOccurrenceCount');if(_cnt){_cnt.textContent=open.length;_cnt.hidden=!open.length}
   var _exp=box.dataset.expanded==='1';var _eb=document.getElementById('nexusOccurrencesExpand');if(_eb){_eb.textContent=_exp?'Minimizar':'Expandir';_eb.setAttribute('aria-expanded',_exp?'true':'false')}
-  if(box.dataset.opened!=='1'){box.classList.toggle('hidden',!open.length);el('nexusOccurrenceList').innerHTML='<p class="muted">'+open.length+' ocorrência(s) dos últimos 7 dias. Toque em “Tratar ocorrências” para ver a lista.</p>';return}
   box.classList.toggle('hidden',!open.length);
-  var _rows=_exp?open:open.slice(0,6);
-  el('nexusOccurrenceList').innerHTML=_rows.map(r=>`<div class="nexus-occurrence"><div><b>${esc(r.piece_code)}</b><small>${br(r.production_date)} · ${esc(r.activity)} · ${num(r.quantity)} peças · ${esc(r.shift||'')}</small><small>${esc(r.complaint_description||r.nonconformities||'')}</small></div><div class="nexus-occurrence-actions">${window.nexusEntryLinks(r)}</div></div>`).join('')+(_exp?'':(open.length>6?`<p class="muted">Mostrando 6 de ${num(open.length)} ocorrências dos últimos 7 dias. Toque em "Expandir" para ver todas.</p>`:''));
+  if(box.dataset.opened!=='1'&&box.dataset.expanded!=='1'){box.dataset.opened='1'}
+  box.classList.toggle('hidden',!open.length);
+  var _rows=_exp?open:open.slice(0,1);
+  el('nexusOccurrenceList').innerHTML=_rows.map(r=>`<div class="nexus-occurrence"><div><b>${esc(r.piece_code)}</b><small>${br(r.production_date)} · ${esc(r.activity)} · ${num(r.quantity)} peças · ${esc(r.shift||'')}</small><small>${esc(r.complaint_description||r.nonconformities||'')}</small></div><div class="nexus-occurrence-actions">${window.nexusEntryLinks(r)}</div></div>`).join('')+(_exp?'':(open.length>1?`<p class="muted">Mostrando 1 de ${num(open.length)} ocorrências dos últimos 7 dias. Toque em "Expandir" para ver todas.</p>`:''));
 }
 function renderIndicators(entries,data,month){
   const cards=[];const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
