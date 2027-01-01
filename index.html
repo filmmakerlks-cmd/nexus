@@ -2604,7 +2604,37 @@ body.company-mode #nexusModules .nexus-req{display:block;margin-top:3px;font-siz
 body.company-mode .owner-home-back,body.company-mode #ownerHomeBack{display:none!important}
 body.owner-mode .company-home-back,body.owner-mode #companyHomeBack{display:none!important}
 </style>
-</head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);popup.document.close();}
+<style id="nexus-login-hero-css">
+body.login-state{background:linear-gradient(160deg,#071b38 0%,#0a2b57 55%,#0b3b68 100%)!important;min-height:100vh;color:#eaf2fb}
+body.login-state header.brand-header{display:none!important}
+body.login-state .wrap{max-width:520px;margin:0 auto;padding:7vh 16px 40px}
+body.login-state .card.login{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:26px!important;box-shadow:0 28px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)!important;padding:34px 32px 30px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.login-state .login-brand{margin-bottom:26px}
+body.login-state .login-brand .nexus-mark{width:84px;height:84px;border-radius:24px;background:linear-gradient(145deg,#0c5fb5,#061a3c)!important;box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;color:#fff}
+body.login-state .login-brand .nexus-mark svg{width:58px;height:58px}
+body.login-state .login-brand b{font-size:30px;letter-spacing:.16em;color:#fff}
+body.login-state .login-brand span{color:#a9c4de}
+body.login-state .login h2{color:#fff!important;font-size:20px;margin:0 0 6px}
+body.login-state .login>p.muted{color:#b9d0e6!important;font-size:13px}
+body.login-state .login label{color:#cfe0ef}
+body.login-state .login input{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:11px;padding:13px 14px}
+body.login-state .login input::placeholder{color:#9fbcd6}
+body.login-state .login input:focus{outline:0;border-color:#4aa3ef;box-shadow:0 0 0 3px rgba(74,163,239,.28);background:rgba(255,255,255,.14)}
+body.login-state .login button[type=submit]{margin-top:20px;border-radius:11px;background:linear-gradient(110deg,#08a9e8,#1f6fd0)!important;padding:15px!important;font-size:15px;box-shadow:0 12px 26px rgba(8,169,232,.35)}
+body.login-state .login button[type=submit]:hover{filter:brightness(1.06)}
+body.login-state .login .nexus-text-btn,body.login-state .login button.secondary{color:#9cc6ea!important;background:transparent!important}
+body.login-state .login .msg{border-radius:10px}
+@media(max-width:520px){body.login-state .wrap{padding:4vh 14px 28px}body.login-state .card.login{padding:26px 20px!important;border-radius:20px!important}}
+</style>
+</head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script><style id="nexus-sidebar-final-override">
+body.nexus-sidebar-on #tabs{display:flex!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:212px!important;z-index:9998!important;flex-direction:column!important;gap:4px!important;padding:64px 10px 16px!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;background:#f6f9fc!important;border-right:1px solid #dbe5ef!important;border-radius:0!important;box-shadow:4px 0 18px rgba(9,41,76,.10)!important}
+body.nexus-sidebar-off #tabs{display:none!important}
+body.nexus-sidebar-on #tabs button{width:100%!important;text-align:left!important;padding:10px 12px!important;border-radius:9px!important;border:0!important;background:transparent!important;color:#3a526b!important;font-size:12px!important;white-space:normal!important;flex:0 0 auto!important}
+body.nexus-sidebar-on #tabs button.active{background:#0b3b68!important;color:#fff!important;box-shadow:none!important}
+body.nexus-sidebar-on #tabs button.hidden{display:none!important}
+body.nexus-sidebar-on #nexusSidebarToggle{display:inline-flex!important}
+</style>
+</body></html>`);popup.document.close();}
 function exportCsv(filename,data,fields){const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[fields.map(f=>esc(LABELS[f]||f)).join(';'),...data.map(r=>fields.map(f=>esc(r[f])).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
 })();
 </script>
