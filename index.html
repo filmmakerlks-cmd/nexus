@@ -909,6 +909,9 @@ body.owner-mode #nexusIntegrations,body.owner-mode #nexusModules,body.owner-mode
 .nexus-treat-badge{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#b3301f;color:#fff;font-size:12px;font-weight:800;line-height:1;box-shadow:0 2px 6px rgba(179,48,31,.35)}
 .nexus-treat-badge.hidden{display:none!important}
 </style>
+<style id="nexus-atalhos-por-perfil">
+body.company-mode #home .menu-tile[data-go]:not(.permitido){display:none!important}
+</style>
 </head>
 <body>
 <div id="nexusSplash" role="status" aria-live="polite" aria-label="Carregando o NEXUS">
@@ -1154,10 +1157,6 @@ body.owner-mode #nexusIntegrations,body.owner-mode #nexusModules,body.owner-mode
 <div class="menu-grid">
 <button class="menu-tile" data-go="register"><span class="menu-icon">📝</span><b>Novo lançamento</b><small>Registrar produção</small></button>
 <button class="menu-tile" data-go="history"><span class="menu-icon">📋</span><b>Meus lançamentos</b><small>Consultar registros</small></button>
-<button class="menu-tile adminMenu dailyAccess hidden" data-go="daily"><span class="menu-icon">📅</span><b>Relatório diário</b><small>Resumo por dia e turno</small></button>
-<button class="menu-tile monthlyAccess hidden" data-go="monthly"><span class="menu-icon">📊</span><b>Análise mensal</b><small>Indicadores e gráficos</small></button>
-<button class="menu-tile adminMenu hidden" data-go="performance"><span class="menu-icon">👷</span><b>Desempenho</b><small>Produtividade por matrícula</small></button>
-<button class="menu-tile adminMenu hidden" data-go="people"><span class="menu-icon">👥</span><b>Gestão de usuários</b><small>Cadastrar e administrar acessos</small></button>
 <div id="nexusModuleTiles" class="nexus-module-tiles"></div>
 </div>
 </div>
