@@ -1684,3 +1684,25 @@ function exportCsv(filename,data,fields){const esc=v=>'"'+String(v??'').replace(
 <style id="nexus-owner-function-bold-customization">
 body.owner-mode #owner .owner-function b { font-size:var(--nexus-owner-function-text-size,13px) !important; color:var(--nexus-owner-function-text-color,#ffffff) !important; }
 </style>
+
+<style id="nexus-owner-transparent-panels-final">
+/* OWNER: painéis e cartões transparentes, sem borda ou sombra. */
+body.owner-mode #owner .card,
+body.owner-mode #owner .owner-card,
+body.owner-mode #owner .stat-card,
+body.owner-mode #owner .owner-function,
+body.owner-mode #owner .menu-tile,
+body.owner-mode #owner .owner-menu-item,
+body.owner-mode #owner .owner-section,
+body.owner-mode #owner .owner-content,
+body.owner-mode #owner .owner-subpage,
+body.owner-mode #owner .owner-panel,
+body.owner-mode #owner .owner-company-bar,
+body.owner-mode #owner .connection-card {
+  background: transparent !important;
+  color: #e8f0fb !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.owner-mode #owner .owner-subpage { margin-top: 4px !important; }
+</style>
