@@ -469,6 +469,20 @@ html body.owner-mode #owner .badge,
 html body.owner-mode #owner .status-badge { color:#fff !important; }
 </style>
 </style>
+
+<style id="nexus-owner-contrast-applied-20270101">
+/* Ajustes solicitados — aplicados no HEAD da página principal do Owner. */
+html body.owner-mode #owner .owner-function,
+html body.owner-mode #owner .owner-function > span,
+html body.owner-mode #owner .owner-function b,
+html body.owner-mode #owner .owner-function small,
+html body.owner-mode #owner .owner-function .owner-arrow {color:#fff !important;-webkit-text-fill-color:#fff !important;opacity:1 !important;}
+html body.owner-mode #owner .owner-function small {color:#fff !important;-webkit-text-fill-color:#fff !important;}
+html body.owner-mode #logout.logout-btn, html body.owner-mode .brand-header #userBox #logout {color:#0757a6 !important;-webkit-text-fill-color:#0757a6 !important;}
+html body.owner-mode #ownerCompanyBar strong {color:#0757a6 !important;-webkit-text-fill-color:#0757a6 !important;}
+html body.owner-mode #owner .owner-function[data-owner-scroll="connectionPanel"],
+html body.owner-mode #owner .owner-function[data-owner-scroll="connectionPanel"] * {color:#fff !important;-webkit-text-fill-color:#fff !important;}
+</style>
 </head>
 <body>
 <header class="brand-header"><div class="brand-lockup"><div aria-label="NEXUS" class="nexus-mark" id="nexusMark"><svg aria-hidden="true" role="img" viewbox="0 0 64 64"><path d="M10 43c-5-1-7-5-7-10 0-6 5-11 11-11 2-9 10-15 20-15 9 0 17 6 19 15 6 1 9 5 9 11 0 6-5 11-11 11H10Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4"></path><path d="M20 42V23l24 20V24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></div><img alt="Identidade da empresa" class="brand-logo hidden" id="brandLogo" src=""/></div><div class="brand-title"><b id="brandCompanyName">NEXUS · GESTÃO INDUSTRIAL</b><span id="brandSystemSubtitle">Plataforma de gestão industrial</span></div><div class="right hidden" id="userBox"><span class="user-name" id="userName"></span><button class="logout-btn" id="logout">Sair</button></div></header>
@@ -834,12 +848,15 @@ async function loadQualityReport(){if(!profile||!(isOwner()||isCompanyAdmin()||p
 
 // Gestão de usuários: a criação é feita exclusivamente pela Edge Function no Supabase.
 function roleLabel(role){return ({owner:'Proprietário da plataforma',company_admin:'Administrador da empresa',admin:'Administrador da empresa',producao:'Produção',employee:'Produção',ferramentaria:'Ferramentaria',qualidade:'Qualidade',engenharia:'Engenharia'})[role]||role||'—'}
+function nexusIsUuid(value){return typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.trim());}
 async function loadPeople(){
   const host=$('peopleTable');
   if(!(isOwner()||isCompanyAdmin())){host.innerHTML='<p class="msg error">Acesso restrito aos administradores.</p>';return;}
+  const companyId=isOwner()?activeCompanyId:profile?.company_id;
+  if(!nexusIsUuid(companyId)){host.innerHTML='<p class="msg error">Selecione uma empresa válida antes de carregar os usuários. Nenhuma consulta foi enviada ao banco.</p>';return;}
   host.innerHTML='<p class="muted">Carregando usuários...</p>';
   try{
-    let pq=sb.from('profiles').select('id,full_name,role,active,company_id').order('full_name',{ascending:true});pq=pq.eq('company_id',isOwner()?activeCompanyId:profile.company_id);const {data,error}=await pq;
+    const {data,error}=await sb.from('profiles').select('id,full_name,role,active,company_id').eq('company_id',companyId).order('full_name',{ascending:true});
     if(error)throw error;
     if(!data||!data.length){host.innerHTML='<p class="muted">Nenhum usuário encontrado.</p>';return;}
     host.innerHTML='<div class="people-list">'+data.map(u=>{const displayName=u.full_name||'Usuário';const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();return `<article class="person-card"><div class="person-main"><div class="person-avatar" aria-hidden="true">${escapeHtml(initials||'U')}</div><div style="min-width:0"><div class="person-name">${escapeHtml(displayName)}</div><div class="person-role">${escapeHtml(roleLabel(u.role))}</div></div></div><div class="person-meta"><span class="muted">Acesso</span><span class="person-status ${u.active?'':'inactive'}">● ${u.active?'Ativo':'Inativo'}</span></div><div class="person-actions"><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar acesso</button><button type="button" class="deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></div></article>`}).join('')+'</div>';
@@ -1071,10 +1088,10 @@ const NEXUS_MODULES=[
 function nexusFillCompanySelect(id){const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Selecione uma empresa</option>'+companiesCache.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');if(old&&companiesCache.some(c=>c.id===old))el.value=old;else if(activeCompanyId)el.value=activeCompanyId;}
 function nexusOpenOwnerPage(which){if(!isOwner())return;const map={modules:'ownerModulesPage',integrations:'ownerIntegrationsPage'};document.querySelectorAll('#owner .owner-subpage').forEach(x=>x.classList.add('hidden'));$('ownerDashboard')?.classList.add('hidden');$(map[which])?.classList.remove('hidden');$('ownerHomeBack')?.classList.remove('hidden');$('ownerCurrentSection').textContent=which==='modules'?'Módulos':'Integrações';nexusFillCompanySelect('moduleCompanySelect');nexusFillCompanySelect('integrationCompanySelect');if(which==='modules')nexusLoadModules();if(which==='integrations')nexusLoadPowerbi();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-owner-page]').forEach(b=>b.addEventListener('click',()=>nexusOpenOwnerPage(b.dataset.ownerPage)));
-async function nexusLoadModules(){const companyId=$('moduleCompanySelect')?.value;const host=$('moduleEntitlements');if(!host)return;if(!companyId){host.innerHTML='<p class="muted">Selecione uma empresa para carregar os módulos.</p>';return;}host.innerHTML='<p class="muted">Carregando módulos...</p>';try{const {data,error}=await sb.from('company_modules').select('module_id,enabled').eq('company_id',companyId);if(error)throw error;const enabled=new Set((data||[]).filter(x=>x.enabled).map(x=>x.module_id));host.innerHTML=NEXUS_MODULES.map(m=>`<label class="nexus-module-option"><input type="checkbox" data-module-id="${m.id}" ${enabled.has(m.id)?'checked':''}><span><strong>${m.name}</strong><small>${m.desc}</small></span></label>`).join('');$('modulesStatus').textContent='';}catch(e){host.innerHTML=`<p class="msg error">Não foi possível carregar os módulos: ${escapeHtml(e.message)}. Execute primeiro a migração SQL do NEXUS Central.</p>`;}}
+async function nexusLoadModules(){const companyId=$('moduleCompanySelect')?.value;const host=$('moduleEntitlements');if(!host)return;if(!nexusIsUuid(companyId)){host.innerHTML='<p class="muted">Selecione uma empresa para carregar os módulos.</p>';return;}host.innerHTML='<p class="muted">Carregando módulos...</p>';try{const {data,error}=await sb.from('company_modules').select('module_id,enabled').eq('company_id',companyId);if(error)throw error;const enabled=new Set((data||[]).filter(x=>x.enabled).map(x=>x.module_id));host.innerHTML=NEXUS_MODULES.map(m=>`<label class="nexus-module-option"><input type="checkbox" data-module-id="${m.id}" ${enabled.has(m.id)?'checked':''}><span><strong>${m.name}</strong><small>${m.desc}</small></span></label>`).join('');$('modulesStatus').textContent='';}catch(e){host.innerHTML=`<p class="msg error">Não foi possível carregar os módulos: ${escapeHtml(e.message)}. Execute primeiro a migração SQL do NEXUS Central.</p>`;}}
 $('moduleCompanySelect')?.addEventListener('change',nexusLoadModules);
 $('saveModulesBtn')?.addEventListener('click',async()=>{if(!isOwner())return;const companyId=$('moduleCompanySelect').value;if(!companyId){$('modulesStatus').textContent='Selecione uma empresa.';return;}const btn=$('saveModulesBtn');btn.disabled=true;$('modulesStatus').textContent='Salvando...';try{const rows=[...document.querySelectorAll('[data-module-id]')].map(el=>({company_id:companyId,module_id:el.dataset.moduleId,enabled:el.checked,enabled_by:currentUser?.id,enabled_at:el.checked?new Date().toISOString():null}));const {error}=await sb.from('company_modules').upsert(rows,{onConflict:'company_id,module_id'});if(error)throw error;$('modulesStatus').textContent='Módulos atualizados no banco central.';}catch(e){$('modulesStatus').textContent='Erro ao salvar: '+e.message;}finally{btn.disabled=false;}});
-async function nexusLoadPowerbi(){const companyId=$('integrationCompanySelect')?.value;if(!companyId){$('powerbiStatus').textContent='Selecione uma empresa';return;}try{const {data,error}=await sb.from('nexus_integrations').select('*').eq('company_id',companyId).eq('provider','powerbi').maybeSingle();if(error)throw error;const cfg=data?.config||{};$('powerbiWorkspace').value=cfg.workspace_id||'';$('powerbiDataset').value=cfg.dataset_id||'';$('powerbiMode').value=cfg.mode||'scheduled';$('powerbiFrequency').value=cfg.frequency||'daily';$('powerbiStatus').textContent=data?.status==='connected'?'Conectado':data?.status==='error'?'Com erro':data?'Rascunho salvo':'Não configurado';$('integrationsStatus').textContent=data?.last_error||'';}catch(e){$('integrationsStatus').textContent='Não foi possível consultar integrações: '+e.message;}}
+async function nexusLoadPowerbi(){const companyId=$('integrationCompanySelect')?.value;if(!nexusIsUuid(companyId)){$('powerbiStatus').textContent='Selecione uma empresa válida';return;}try{const {data,error}=await sb.from('nexus_integrations').select('*').eq('company_id',companyId).eq('provider','powerbi').maybeSingle();if(error)throw error;const cfg=data?.config||{};$('powerbiWorkspace').value=cfg.workspace_id||'';$('powerbiDataset').value=cfg.dataset_id||'';$('powerbiMode').value=cfg.mode||'scheduled';$('powerbiFrequency').value=cfg.frequency||'daily';$('powerbiStatus').textContent=data?.status==='connected'?'Conectado':data?.status==='error'?'Com erro':data?'Rascunho salvo':'Não configurado';$('integrationsStatus').textContent=data?.last_error||'';}catch(e){$('integrationsStatus').textContent='Não foi possível consultar integrações: '+e.message;}}
 $('integrationCompanySelect')?.addEventListener('change',nexusLoadPowerbi);
 $('savePowerbiBtn')?.addEventListener('click',async()=>{if(!isOwner())return;const companyId=$('integrationCompanySelect').value;if(!companyId){$('integrationsStatus').textContent='Selecione uma empresa.';return;}const btn=$('savePowerbiBtn');btn.disabled=true;try{const config={workspace_id:$('powerbiWorkspace').value.trim(),dataset_id:$('powerbiDataset').value.trim(),mode:$('powerbiMode').value,frequency:$('powerbiFrequency').value,scope:'company_only'};const payload={company_id:companyId,provider:'powerbi',direction:'outbound',module_id:'reports',display_name:'Power BI',status:'draft',config,created_by:currentUser?.id};const {error}=await sb.from('nexus_integrations').upsert(payload,{onConflict:'company_id,provider,display_name'});if(error)throw error;$('powerbiStatus').textContent='Configuração salva · aguardando credenciais e ativação no servidor';$('integrationsStatus').textContent='Parâmetros salvos. A conexão real ainda exige cadastro seguro do aplicativo Microsoft e implementação do conector server-side.';}catch(e){$('integrationsStatus').textContent='Erro ao salvar: '+e.message;}finally{btn.disabled=false;}});
 
@@ -1284,19 +1301,46 @@ html body.owner-mode #ownerCompanyBar button {
   background:#173f68 !important; color:#ffffff !important;
   -webkit-text-fill-color:#ffffff !important; border:1px solid #47739c !important;
 }
+</style>
 
-
-/* Ajuste final de contraste solicitado: Owner */
-body.owner-mode .owner-function,
-body.owner-mode .owner-function:visited,
-body.owner-mode .owner-function b,
-body.owner-mode .owner-function small,
-body.owner-mode .owner-function .owner-arrow {
-  color: #ffffff !important;
+<style id="nexus-owner-square-icons-v2">
+/* OWNER — ícones em blocos quadrados, maiores e com acabamento corporativo */
+html body.owner-mode #owner .owner-function-icon,
+html body.owner-mode #owner .owner-function-card .owner-function-icon {
+  width:58px !important; height:58px !important; min-width:58px !important; flex:0 0 58px !important;
+  display:grid !important; place-items:center !important;
+  border-radius:15px !important;
+  background:linear-gradient(145deg,#164b78 0%,#0b2b4d 100%) !important;
+  border:1px solid #39709e !important;
+  color:#ffffff !important; -webkit-text-fill-color:#ffffff !important;
+  font-size:28px !important; line-height:1 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 13px rgba(0,0,0,.22) !important;
 }
-body.owner-mode .owner-function small { opacity: 1 !important; }
-body.owner-mode #logout.logout-btn { color: #0757a6 !important; }
-body.owner-mode #ownerCompanyBar strong { color: #0757a6 !important; }
+html body.owner-mode #owner .owner-function,
+html body.owner-mode #owner .owner-function-card {
+  min-height:104px !important; gap:15px !important; padding:17px !important;
+  border-radius:17px !important;
+  background:linear-gradient(145deg,#102d4d 0%,#0b2340 100%) !important;
+  border:1px solid #285276 !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22) !important;
+}
+html body.owner-mode #owner .owner-function:hover,
+html body.owner-mode #owner .owner-function-card:hover {
+  transform:translateY(-3px) !important; border-color:#5aa5d8 !important;
+  box-shadow:0 13px 27px rgba(0,0,0,.3) !important;
+}
+html body.owner-mode #owner .owner-function b,
+html body.owner-mode #owner .owner-function-card span:nth-child(2),
+html body.owner-mode #owner .owner-function-card strong { color:#f2f7ff !important; }
+html body.owner-mode #owner .owner-function small,
+html body.owner-mode #owner .owner-function-card small { color:#b7cce0 !important; }
+html body.owner-mode #owner .owner-arrow { color:#76c5f4 !important; font-size:23px !important; }
+@media(max-width:560px){
+ html body.owner-mode #owner .owner-function-icon,
+ html body.owner-mode #owner .owner-function-card .owner-function-icon { width:54px !important;height:54px !important;min-width:54px !important;flex-basis:54px !important;font-size:26px !important; }
+ html body.owner-mode #owner .owner-function,
+ html body.owner-mode #owner .owner-function-card { min-height:88px !important;padding:13px !important; }
+}
 </style>
 </head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);popup.document.close();}
 function exportCsv(filename,data,fields){const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[fields.map(f=>esc(LABELS[f]||f)).join(';'),...data.map(r=>fields.map(f=>esc(r[f])).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
