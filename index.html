@@ -1366,6 +1366,21 @@ html body.owner-mode #owner .owner-arrow { color:#76c5f4 !important; font-size:2
  html body.owner-mode #owner .owner-function-card { min-height:88px !important;padding:13px !important; }
 }
 </style>
+
+<style id="nexus-owner-chrome-gray-restore">
+/* OWNER: retorno ao cinza cromio; cabeçalho azul escuro preservado. */
+html body.owner-mode, body.owner-mode { background:linear-gradient(145deg,#d9dde2 0%,#eef0f2 42%,#d4d8dd 100%) !important; color:#24313d !important; }
+body.owner-mode .wrap, body.owner-mode #owner { background:transparent !important; color:#24313d !important; }
+body.owner-mode #owner h2, body.owner-mode #owner h3, body.owner-mode #owner h4, body.owner-mode #owner label, body.owner-mode #owner p, body.owner-mode #owner span:not(.badge):not(.status-badge) { color:#263442 !important; }
+body.owner-mode #owner .owner-welcome { background:linear-gradient(120deg,#071b38 0%,#0b3b68 100%) !important; color:#fff !important; }
+body.owner-mode #owner .owner-welcome h3, body.owner-mode #owner .owner-welcome p, body.owner-mode #owner .owner-welcome span { color:#fff !important; }
+body.owner-mode #owner .card, body.owner-mode #owner .owner-card, body.owner-mode #owner .owner-stat, body.owner-mode #owner .stat-card, body.owner-mode #owner .owner-function, body.owner-mode #owner .menu-tile, body.owner-mode #owner .owner-menu-item, body.owner-mode #owner .owner-section, body.owner-mode #owner .owner-content, body.owner-mode #owner .owner-subpage, body.owner-mode #owner .owner-panel, body.owner-mode #owner .owner-company-bar, body.owner-mode #owner .connection-card { background:linear-gradient(145deg,#f7f8f9 0%,#e5e8eb 100%) !important; color:#263442 !important; border:1px solid #c4cbd2 !important; box-shadow:0 5px 18px rgba(35,48,60,.10) !important; }
+body.owner-mode #owner input, body.owner-mode #owner select, body.owner-mode #owner textarea { background:#fff !important; color:#263442 !important; border:1px solid #b9c2cb !important; }
+body.owner-mode #owner input::placeholder, body.owner-mode #owner textarea::placeholder { color:#71808e !important; }
+body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:#f5f6f7 !important; color:#263442 !important; border-color:#cbd1d7 !important; }
+body.owner-mode #owner .muted, body.owner-mode #owner small, body.owner-mode #owner .owner-kicker { color:#596875 !important; }
+body.owner-mode #owner a { color:#07558c !important; }
+</style>
 </head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);popup.document.close();}
 function exportCsv(filename,data,fields){const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[fields.map(f=>esc(LABELS[f]||f)).join(';'),...data.map(r=>fields.map(f=>esc(r[f])).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
 })();
