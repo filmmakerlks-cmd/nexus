@@ -78,7 +78,7 @@ body.owner-mode #owner>h2,body.owner-mode #owner>p{display:none}
 body{background:linear-gradient(180deg,#eaf1f7 0,#f5f7fa 320px);color:#102b49;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .brand-header{position:relative;overflow:hidden;min-height:164px;padding:22px max(18px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(112deg,var(--navy),var(--blue));box-shadow:0 8px 24px #062b5526}
 .brand-header:after{content:"";position:absolute;right:-30px;top:-80px;width:230px;height:310px;transform:rotate(38deg);background:linear-gradient(90deg,#0786c4 0 28%,#00a6d6 28% 48%,transparent 48%);opacity:.8;pointer-events:none}
-.brand-lockup,.brand-title,.brand-header .right{position:relative;z-index:1}.brand-lockup{display:flex;align-items:center;min-width:205px}.brand-logo{display:block;width:min(190px,25vw);height:auto;max-height:54px;object-fit:contain;object-position:left center}.brand-title{display:flex;flex-direction:column;gap:6px;margin-left:14px;margin-right:auto;color:white}.brand-title b{font-size:20px;letter-spacing:.3px}.brand-title span{font-size:14px;color:#d8e8f5}.user-name{font-size:13px;color:#fff}.logout-btn{background:#fff;color:var(--navy);padding:9px 14px}
+.brand-lockup,.brand-title,.brand-header .right{position:relative;z-index:1}.brand-lockup{display:flex;align-items:center;min-width:205px}.brand-logo{display:block;width:min(190px,25vw);height:auto;max-height:54px;object-fit:contain;object-position:left center}.brand-title{display:flex;flex-direction:column;gap:6px;margin-left:14px;margin-right:auto;color:white}.brand-title b{font-size:20px;letter-spacing:.3px}.brand-title span{font-size:14px;color:#d8e8f5}.user-name{font-size:13px;color:#fff}.logout-btn{background:#a40000;color:var(--navy);padding:9px 14px}
 .wrap{max-width:1100px;margin:26px auto;padding:0 16px}.card{border:1px solid #dce5ee;border-radius:18px;padding:20px;margin-bottom:17px;box-shadow:0 7px 22px #0b31520c;background:#fff}.login{max-width:430px;margin:7vh auto}.login h2,.panel h2{color:var(--navy);font-size:21px;letter-spacing:-.3px}.login:before{content:"NEXUS  /  GESTÃO INDUSTRIAL";display:block;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.3px;margin-bottom:15px}
 .welcome-card{position:relative;overflow:hidden;background:linear-gradient(110deg,#fff 0%,#f4f9fd 100%);border-left:5px solid var(--cyan);padding:20px 22px}.welcome-card:after{content:"";position:absolute;right:-24px;top:-45px;width:130px;height:190px;transform:rotate(38deg);background:#e2f2fa;z-index:0}.welcome-card>*{position:relative;z-index:1}.welcome-kicker{font-size:10px;letter-spacing:1.5px;color:var(--blue);font-weight:800;margin-bottom:7px}.welcome-card strong{display:block;font-size:22px;color:var(--navy);margin-bottom:5px}.muted{color:var(--muted)}
 .tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:5px 2px 13px;margin-bottom:10px;scrollbar-width:thin}.tabs button{white-space:nowrap;border:1px solid #d6e2ec;background:#fff;color:#31516d;border-radius:11px;padding:11px 15px;box-shadow:0 2px 6px #0b31520a}.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 5px 13px #062b5528}
@@ -412,7 +412,7 @@ body.owner-mode #owner .owner-stat span, body.owner-mode #owner .owner-stat stro
 body.owner-mode #owner input, body.owner-mode #owner select, body.owner-mode #owner textarea { background:#071a31 !important; color:#f1f6ff !important; border:1px solid #315578 !important; }
 body.owner-mode #owner input::placeholder, body.owner-mode #owner textarea::placeholder { color:#9db2ca !important; }
 body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:transparent !important; color:#e8f0fb !important; border-color:#244767 !important; }
-body.owner-mode #owner .muted, body.owner-mode #owner small, body.owner-mode #owner .owner-kicker { color:#a9bfd8 !important; }
+
 body.owner-mode #owner button:not(.primary):not(.btn-primary):not([type="submit"]) { background:var(--nexus-owner-button-bg,#07131f) !important; color:var(--nexus-owner-button-text,#f3f8ff) !important; border-color:var(--nexus-owner-button-border,#315779) !important; }
 body.owner-mode #owner button.primary, body.owner-mode #owner button.btn-primary, body.owner-mode #owner .primary { background:linear-gradient(120deg,#0878c9,#07549a) !important; color:#fff !important; border-color:#1688d4 !important; }
 body.owner-mode #owner a { color:#70c5ff !important; }
@@ -1579,9 +1579,7 @@ function printNexusReport(title,fields,data){const popup=window.open('','_blank'
 html body.owner-mode .brand-header #userBox .logout-btn,
 html body.owner-mode .brand-header .logout-btn,
 html body.owner-mode #logout {
-  background:#f2f7fc !important; color:#092544 !important;
-  -webkit-text-fill-color:#092544 !important; border:1px solid #b9cde0 !important;
-  font-weight:800 !important; text-shadow:none !important;
+  background:#a40000 !important;
 }
 html body.owner-mode #owner .owner-menu-group-label,
 html body.owner-mode #owner .owner-menu-group-label strong {
@@ -1669,7 +1667,7 @@ body.owner-mode #owner .card, body.owner-mode #owner .owner-card, body.owner-mod
 body.owner-mode #owner input, body.owner-mode #owner select, body.owner-mode #owner textarea { background:#fff !important; color:#263442 !important; border:1px solid #b9c2cb !important; }
 body.owner-mode #owner input::placeholder, body.owner-mode #owner textarea::placeholder { color:#71808e !important; }
 body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:#f5f6f7 !important; color:#263442 !important; border-color:#cbd1d7 !important; }
-body.owner-mode #owner .muted, body.owner-mode #owner small, body.owner-mode #owner .owner-kicker { color:#596875 !important; }
+
 body.owner-mode #owner a { color:#07558c !important; }
 </style>
 <style id="nexus-owner-custom-page-background">
@@ -1705,4 +1703,14 @@ body.owner-mode #owner .connection-card {
   box-shadow: none !important;
 }
 body.owner-mode #owner .owner-subpage { margin-top: 4px !important; }
+</style>
+
+<style id="nexus-owner-requested-text-and-logout-colors">
+/* Ajustes solicitados: botão Sair vermelho e textos auxiliares brancos no Owner. */
+html body.owner-mode .brand-header #userBox .logout-btn,
+html body.owner-mode .brand-header .logout-btn,
+html body.owner-mode #logout { background:#a40000 !important; }
+body.owner-mode #owner .muted,
+body.owner-mode #owner small,
+body.owner-mode #owner .owner-kicker { color:#ffffff !important; }
 </style>
