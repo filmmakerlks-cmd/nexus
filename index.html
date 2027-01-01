@@ -908,6 +908,27 @@ body.owner-mode #nexusIntegrations,body.owner-mode #nexusModules,body.owner-mode
 .nexus-occ-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#a40000;color:#fff;font-size:12px;font-weight:800;line-height:1;vertical-align:middle;margin-left:6px}
 .nexus-occ-count[hidden]{display:none}
 </style>
+
+<style id="nexus-sidebar-quick-css">
+#nexusSidebarToggle{position:fixed;top:90px;left:12px;z-index:9999;display:none;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid #d6e2ec;background:#0b3b68;color:#fff;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(8,32,58,.22)}
+body.company-mode #nexusSidebarToggle,body.owner-mode #nexusSidebarToggle{display:inline-flex}
+body.nexus-sidebar-off #tabs{display:none!important}
+body.nexus-sidebar-on #tabs{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:212px!important;z-index:9998;display:flex!important;flex-direction:column!important;gap:4px;padding:64px 10px 16px!important;margin:0!important;overflow-y:auto;overflow-x:hidden;background:#f6f9fc!important;border-right:1px solid #dbe5ef!important;border-radius:0!important;box-shadow:4px 0 18px rgba(9,41,76,.10)}
+body.nexus-sidebar-on #tabs button{width:100%;text-align:left;padding:10px 12px;border-radius:9px;border:0;background:transparent;color:#3a526b;font-size:12px;white-space:normal;flex:0 0 auto}
+body.nexus-sidebar-on #tabs button.active{background:#0b3b68;color:#fff;box-shadow:none}
+body.nexus-sidebar-on #tabs button.hidden{display:none!important}
+body.nexus-sidebar-up #nexusSidebarToggle{top:12px}
+#nexusQuickConfigBtn{margin:0 0 12px}
+#nexusQuickPanel{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(8,25,45,.42);padding:16px}
+#nexusQuickPanel.hidden{display:none}
+.nexus-quick-box{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 50px rgba(6,28,52,.30)}
+.nexus-quick-box h3{margin:0 0 4px;font-size:17px;color:#123a5e}
+.nexus-quick-box p{margin:0 0 14px;font-size:12px;color:#5c7186}
+.nexus-quick-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #dbe6f0;border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer}
+.nexus-quick-item small{display:block;color:#7a8da0;font-size:11px}
+.nexus-quick-item b{font-size:13px;color:#173b60}
+.nexus-quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+</style>
 </head>
 <body>
 <div id="nexusSplash" role="status" aria-live="polite" aria-label="Carregando o NEXUS">
@@ -923,7 +944,8 @@ body.owner-mode #nexusIntegrations,body.owner-mode #nexusModules,body.owner-mode
 <section class="hidden" id="appView">
 <div id="ownerPreviewBanner" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;margin:0 0 12px;border:1px solid #f0d18b;border-radius:12px;background:#fff8e8;color:#76520b"><span><strong>Visualização de administrador</strong> · somente consulta</span><button type="button" class="secondary" id="ownerPreviewExitBtn">Sair da visualização</button></div>
 <nav aria-label="Menu principal" class="tabs" id="tabs"><button class="active" data-tab="home">🏠 Início</button><button data-tab="register">📝 Lançar</button><button data-tab="history">📋 Lançamentos</button><button class="adminTab dailyAccess hidden" data-tab="daily">📅 Diário</button><button class="monthlyAccess hidden" data-tab="monthly">📊 Mensal</button><button class="adminTab hidden" data-tab="performance">👷 Desempenho</button><button class="adminTab hidden" data-tab="people">👥 Usuários</button><button class="ownerOnly hidden" data-tab="owner">⚙️ Gestão NEXUS</button></nav>
-<div class="company-home-back hidden" id="companyHomeBack"><button id="companyBackHomeBtn" type="button">← Voltar à página inicial</button><span id="companyCurrentSection">Área selecionada</span></div>
+
+<button type="button" id="nexusSidebarToggle" aria-controls="tabs" aria-expanded="false"><span id="nexusSidebarIcon">☰</span><span>Menu</span></button><div class="company-home-back hidden" id="companyHomeBack"><button id="companyBackHomeBtn" type="button">← Voltar à página inicial</button><span id="companyCurrentSection">Área selecionada</span></div>
 <div class="dept-report-card hidden" id="ownerCompanyBar" style="margin:0 0 14px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:190px"><strong>Empresa selecionada</strong><div class="muted" style="font-size:12px">Selecione uma empresa para administrar usuários, módulos e integrações.</div></div><select id="ownerReportCompanySelect" style="max-width:360px;min-width:220px"><option value="">Selecione uma empresa</option></select><button type="button" class="secondary" id="ownerAdminPreviewBtn">Visualizar como administrador</button></div>
 <div class="owner-home-back hidden" id="ownerHomeBack"><button id="ownerBackHomeBtn" type="button"><span aria-hidden="true">←</span> Voltar à página inicial</button><span id="ownerCurrentSection">Área selecionada</span></div>
 <section class="card panel hidden" id="owner">
@@ -1149,6 +1171,7 @@ body.owner-mode #nexusIntegrations,body.owner-mode #nexusModules,body.owner-mode
 <button type="button" class="nexus-report-link deptMenu hidden" data-go="quality"><span class="nexus-report-icon" aria-hidden="true"><svg class="ri" viewBox="0 0 28 28" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="20" height="20" rx="2"/><path d="M8.5 13.5l3 3 6-7"/></svg></span><span><b>Relatório de Qualidade</b><small>Inspeções e reclamações</small></span><i aria-hidden="true">›</i></button>
 </div></section>
 <div class="home-section-heading"><div><span>ACESSO RÁPIDO</span><h2>O que deseja fazer?</h2></div><p>Selecione uma área para continuar.</p></div>
+<button type="button" id="nexusQuickConfigBtn" class="secondary">⚙️ Personalizar atalhos</button>
 <div class="menu-grid">
 <button class="menu-tile" data-go="register"><span class="menu-icon">📝</span><b>Novo lançamento</b><small>Registrar produção</small></button>
 <button class="menu-tile" data-go="history"><span class="menu-icon">📋</span><b>Meus lançamentos</b><small>Consultar registros</small></button>
@@ -1886,7 +1909,91 @@ $('savePowerbiBtn')?.addEventListener('click',async()=>{
   finally{btn.disabled=false}
 });
 
-</script></body></html><style>
+</script>
+<div id="nexusQuickPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Personalizar atalhos">
+<div class="nexus-quick-box">
+<h3>Personalizar atalhos</h3>
+<p>Escolha quais cartões aparecem em "Acesso rápido". A área da empresa e os relatórios não são afetados.</p>
+<div id="nexusQuickList"></div>
+<div class="nexus-quick-actions">
+<button type="button" id="nexusQuickSave">💾 Salvar</button>
+<button type="button" id="nexusQuickReset" class="secondary">Restaurar padrão</button>
+<button type="button" id="nexusQuickClose" class="secondary">Fechar</button>
+</div>
+</div>
+</div>
+<script id="nexus-sidebar-quick-script">
+(function(){
+  var KEY='nexus-quick-tiles-v1';
+  function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){return{}}}
+  function tiles(){return Array.prototype.slice.call(document.querySelectorAll('#home .menu-grid .menu-tile'));}
+  function label(t){var b=t.querySelector('b');return b?b.textContent.trim():t.dataset.go;}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(_){}}
+  function apply(){
+    var cfg=store().visible||null;
+    tiles().forEach(function(t){
+      var go=t.dataset.nexusModule?('mod:'+t.dataset.nexusModule):(t.dataset.go||'');
+      var show=cfg?cfg.indexOf(go)>=0:true;
+      t.style.display=show?'':'none';
+    });
+
+    try{if(typeof window.nexusApplyQuickTilesExtras==='function')window.nexusApplyQuickTilesExtras();}catch(_){}
+ }
+  window.nexusApplyQuickTiles=apply;
+  function moduleTiles(){return Array.prototype.slice.call(document.querySelectorAll('#nexusModuleTiles .nexus-module-tile'));}
+  function applyExtras(){
+    var cfg=store().visible||null;
+    moduleTiles().forEach(function(t){
+      var go='mod:'+t.dataset.nexusModule;
+      t.style.display=(cfg?cfg.indexOf(go)>=0:true)?'':'none';
+    });
+  }
+  window.nexusApplyQuickTilesExtras=applyExtras;
+  var btn=document.getElementById('nexusSidebarToggle');
+  if(btn){
+    function state(on){document.body.classList.toggle('nexus-sidebar-on',on);document.body.classList.toggle('nexus-sidebar-off',!on);btn.setAttribute('aria-expanded',on?'true':'false');document.getElementById('nexusSidebarIcon').textContent=on?'✕':'☰';try{localStorage.setItem('nexus-sidebar',on?'on':'off')}catch(_){}}
+    var saved='on';
+    try{saved=localStorage.getItem('nexus-sidebar')||'on'}catch(_){}
+    state(saved!=='off');
+    btn.addEventListener('click',function(){state(!document.body.classList.contains('nexus-sidebar-on'));});
+  }
+  var pb=document.getElementById('nexusQuickConfigBtn');
+  var panel=document.getElementById('nexusQuickPanel');
+  if(pb&&panel){
+    pb.addEventListener('click',function(){
+      var host=document.getElementById('nexusQuickList');
+      var cfg=store().visible||null;
+      host.innerHTML='';
+      tiles().concat(moduleTiles()).forEach(function(t){
+        var go=t.dataset.nexusModule?('mod:'+t.dataset.nexusModule):(t.dataset.go||'');
+        var row=document.createElement('label');
+        row.className='nexus-quick-item';
+        var cb=document.createElement('input');cb.type='checkbox';cb.value=go;
+        cb.checked=cfg?cfg.indexOf(go)>=0:true;
+        var txt=document.createElement('span');
+        var b=document.createElement('b');b.textContent=label(t);
+        var sm=document.createElement('small');sm.textContent=(t.dataset.nexusModule?'Módulo':'Atalho');
+        txt.appendChild(b);txt.appendChild(sm);
+        row.appendChild(cb);row.appendChild(txt);host.appendChild(row);
+      });
+      panel.classList.remove('hidden');
+    });
+    document.getElementById('nexusQuickClose').addEventListener('click',function(){panel.classList.add('hidden')});
+    document.getElementById('nexusQuickReset').addEventListener('click',function(){save({});apply();panel.classList.add('hidden')});
+    document.getElementById('nexusQuickSave').addEventListener('click',function(){
+      var vis=Array.prototype.map.call(document.querySelectorAll('#nexusQuickList input:checked'),function(c){return c.value});
+      save({visible:vis});apply();panel.classList.add('hidden');
+    });
+  }
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('#nexusQuickPanel')&&!e.target.closest('.nexus-quick-box')){document.getElementById('nexusQuickPanel').classList.add('hidden')}
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+  setTimeout(apply,600);
+})();
+</script>
+
+</body></html><style>
 /* Compactação reforçada dos detalhes das incidências em telas de celular */
 @media (max-width:700px){
   .incidence-details{font-size:10px!important;line-height:1.1!important}
@@ -2030,7 +2137,7 @@ function summaryCard(icon,value,label){return `<div class="nexus-kpi"><div class
 function fieldsFor(){return MODULES[activeModule].resources[activeResource][2].split(',')}
 function renderSummary(data){const host=$('nexusModuleSummary');if(!host)return;const all=Array.isArray(data)?data:[];let active=all.filter(x=>!['concluido','concluída','cancelado','inativo','fechado'].includes(String(x.status||'').toLowerCase())).length;host.innerHTML=[summaryCard('📚',fmt(all.length),'Registros nesta área'),summaryCard('🟢',fmt(active),'Em andamento / ativos'),summaryCard('🕒',dateText(new Date().toISOString()),'Atualizado em')].join('')}
 function renderResourceNav(){const host=$('nexusModuleNav');if(!host)return;const m=MODULES[activeModule];host.innerHTML=Object.entries(m.resources).map(([key,val])=>`<button type="button" data-resource="${key}" class="${key===activeResource?'active':''}"><span class="nav-icon">${MODULE_ICONS[key]||'📁'}</span>${safe(val[0])}</button>`).join('');host.querySelectorAll('[data-resource]').forEach(b=>b.onclick=()=>{activeResource=b.dataset.resource;editingId=null;$('nexusModuleFormHost').innerHTML='';logisticsView=activeResource==='logistics_movements'?'movements':'stock';renderResourceNav();$('nexusResourceSelect').value=activeResource;loadRows()})}
-window.nexusLoadCompanyModules=async function(){const host=$('nexusModuleTiles');if(!host||!profile||isOwner())return;try{const r=await nexusTenantData('module_entitlements');const role=profile?.role||'';const roleModules={company_admin:Object.keys(MODULES),admin:Object.keys(MODULES),engenharia:['engineering'],ferramentaria:['tooling'],qualidade:['quality'],producao:['production'],employee:['production'],logistica:['logistics'],logistics:['logistics'],manutencao:['maintenance'],maintenance:['maintenance'],treinamento:['training'],training:['training']};const allowed=ownerPreviewMode||isCompanyAdmin()?Object.keys(MODULES):(roleModules[role]||[]);const entitlementIds=r.modules||[];enabled=entitlementIds.filter(x=>MODULES[x]&&allowed.includes(x));const roleCanLaunch=['company_admin','admin','producao','employee'].includes(role)||ownerPreviewMode;const canLaunch=entitlementIds.includes('production')&&roleCanLaunch;const canSeeReports=entitlementIds.includes('reports')&&(isCompanyAdmin()||role==='engenharia'||ownerPreviewMode);const canSeePerformance=entitlementIds.includes('reports')&&(isCompanyAdmin()||ownerPreviewMode);document.querySelectorAll('[data-tab="register"],[data-tab="history"],[data-go="register"],[data-go="history"]').forEach(x=>x.classList.toggle('hidden',!canLaunch));document.querySelectorAll('.dailyAccess,.monthlyAccess,[data-tab="daily"],[data-tab="monthly"]').forEach(x=>x.classList.toggle('hidden',!canSeeReports));document.querySelectorAll('[data-tab="performance"],[data-go="performance"],[data-go="desempenho"]').forEach(x=>x.classList.toggle('hidden',!canSeePerformance));const canSeeTooling=(entitlementIds.includes('tooling')||entitlementIds.includes('reports'))&&(isCompanyAdmin()||role==='ferramentaria'||ownerPreviewMode);const canSeeQuality=entitlementIds.includes('quality')&&(isCompanyAdmin()||role==='qualidade'||ownerPreviewMode);document.querySelectorAll('.toolingTab,[data-go="tooling"]').forEach(x=>x.classList.toggle('hidden',!canSeeTooling));document.querySelectorAll('.deptMenu[data-go="tooling"]').forEach(x=>x.classList.toggle('hidden',!canSeeTooling));document.querySelectorAll('.qualityTab,[data-go="quality"]').forEach(x=>x.classList.toggle('hidden',!canSeeQuality));document.querySelectorAll('.deptMenu[data-go="quality"]').forEach(x=>x.classList.toggle('hidden',!canSeeQuality));const insights=document.querySelector('#home .home-insights-heading');const dash=document.querySelector('#home .dash-grid');if(insights)insights.classList.toggle('hidden',!canSeeReports&&!canLaunch);if(dash)dash.classList.toggle('hidden',!canSeeReports&&!canLaunch);const podeIntegracoes=(entitlementIds||[]).includes('integrations');document.querySelectorAll('.integrationsAccess,[data-go="nexusIntegrations"],[data-tab="nexusIntegrations"],[data-owner-page="integrations"],[data-tab="integrations"]').forEach(x=>{if(!isOwner())x.classList.toggle('hidden',!podeIntegracoes)});enabled=[...new Set(enabled)].filter(x=>x!=='integrations');host.innerHTML=enabled.map(id=>`<button type="button" class="nexus-module-tile" data-nexus-module="${id}"><span class="ico">${MODULES[id].icon}</span><strong>${MODULES[id].name}</strong><small>${MODULES[id].desc}</small></button>`).join('');host.querySelectorAll('[data-nexus-module]').forEach(b=>b.addEventListener('click',()=>window.nexusOpenModule(b.dataset.nexusModule)));if(!enabled.length)host.innerHTML='<p class="muted">Nenhum módulo adicional foi liberado para esta empresa. Solicite ao Owner a habilitação dos módulos.</p>';if(!$('home').classList.contains('hidden'))window.nexusRefreshInsights?.().catch(e=>console.warn(e));}catch(e){host.innerHTML=`<p class="msg error">Não foi possível carregar os módulos: ${safe(e.message)}</p>`}};
+window.nexusLoadCompanyModules=async function(){const host=$('nexusModuleTiles');if(!host||!profile||isOwner())return;try{const r=await nexusTenantData('module_entitlements');const role=profile?.role||'';const roleModules={company_admin:Object.keys(MODULES),admin:Object.keys(MODULES),engenharia:['engineering'],ferramentaria:['tooling'],qualidade:['quality'],producao:['production'],employee:['production'],logistica:['logistics'],logistics:['logistics'],manutencao:['maintenance'],maintenance:['maintenance'],treinamento:['training'],training:['training']};const allowed=ownerPreviewMode||isCompanyAdmin()?Object.keys(MODULES):(roleModules[role]||[]);const entitlementIds=r.modules||[];enabled=entitlementIds.filter(x=>MODULES[x]&&allowed.includes(x));const roleCanLaunch=['company_admin','admin','producao','employee'].includes(role)||ownerPreviewMode;const canLaunch=entitlementIds.includes('production')&&roleCanLaunch;const canSeeReports=entitlementIds.includes('reports')&&(isCompanyAdmin()||role==='engenharia'||ownerPreviewMode);const canSeePerformance=entitlementIds.includes('reports')&&(isCompanyAdmin()||ownerPreviewMode);document.querySelectorAll('[data-tab="register"],[data-tab="history"],[data-go="register"],[data-go="history"]').forEach(x=>x.classList.toggle('hidden',!canLaunch));document.querySelectorAll('.dailyAccess,.monthlyAccess,[data-tab="daily"],[data-tab="monthly"]').forEach(x=>x.classList.toggle('hidden',!canSeeReports));document.querySelectorAll('[data-tab="performance"],[data-go="performance"],[data-go="desempenho"]').forEach(x=>x.classList.toggle('hidden',!canSeePerformance));const canSeeTooling=(entitlementIds.includes('tooling')||entitlementIds.includes('reports'))&&(isCompanyAdmin()||role==='ferramentaria'||ownerPreviewMode);const canSeeQuality=entitlementIds.includes('quality')&&(isCompanyAdmin()||role==='qualidade'||ownerPreviewMode);document.querySelectorAll('.toolingTab,[data-go="tooling"]').forEach(x=>x.classList.toggle('hidden',!canSeeTooling));document.querySelectorAll('.deptMenu[data-go="tooling"]').forEach(x=>x.classList.toggle('hidden',!canSeeTooling));document.querySelectorAll('.qualityTab,[data-go="quality"]').forEach(x=>x.classList.toggle('hidden',!canSeeQuality));document.querySelectorAll('.deptMenu[data-go="quality"]').forEach(x=>x.classList.toggle('hidden',!canSeeQuality));const insights=document.querySelector('#home .home-insights-heading');const dash=document.querySelector('#home .dash-grid');if(insights)insights.classList.toggle('hidden',!canSeeReports&&!canLaunch);if(dash)dash.classList.toggle('hidden',!canSeeReports&&!canLaunch);const podeIntegracoes=(entitlementIds||[]).includes('integrations');document.querySelectorAll('.integrationsAccess,[data-go="nexusIntegrations"],[data-tab="nexusIntegrations"],[data-owner-page="integrations"],[data-tab="integrations"]').forEach(x=>{if(!isOwner())x.classList.toggle('hidden',!podeIntegracoes)});enabled=[...new Set(enabled)].filter(x=>x!=='integrations');host.innerHTML=enabled.map(id=>`<button type="button" class="nexus-module-tile" data-nexus-module="${id}"><span class="ico">${MODULES[id].icon}</span><strong>${MODULES[id].name}</strong><small>${MODULES[id].desc}</small></button>`).join('');host.querySelectorAll('[data-nexus-module]').forEach(b=>b.addEventListener('click',()=>window.nexusOpenModule(b.dataset.nexusModule)));try{if(typeof window.nexusApplyQuickTilesExtras==='function')window.nexusApplyQuickTilesExtras()}catch(_){}if(!enabled.length)host.innerHTML='<p class="muted">Nenhum módulo adicional foi liberado para esta empresa. Solicite ao Owner a habilitação dos módulos.</p>';if(!$('home').classList.contains('hidden'))window.nexusRefreshInsights?.().catch(e=>console.warn(e));}catch(e){host.innerHTML=`<p class="msg error">Não foi possível carregar os módulos: ${safe(e.message)}</p>`}};
 window.nexusEnabledModules=()=>enabled;
 window.nexusOpenRecord=function(id,resource,prefill){if(!enabled.includes(id)){alert('Este módulo não está habilitado para seu acesso.');return}activeModule=id;activeResource=resource;editingId=null;setMessage('');$('nexusModuleFormHost').innerHTML='';showTab('nexusModules');window.scrollTo({top:0,behavior:'auto'});if(prefill)renderForm(prefill);window.scrollTo({top:0,behavior:'smooth'})};
 window.nexusIntegrationsLiberado=function(){try{return (enabled||[]).includes('integrations')}catch(_){return false}};
