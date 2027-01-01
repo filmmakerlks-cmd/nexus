@@ -949,6 +949,45 @@ body.nexus-sidebar-up #nexusSidebarToggle{top:12px}
 .nexus-scan-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @media(max-width:640px){#nexusScanVideoWrap{aspect-ratio:3/4}}
 </style>
+<style id="nexus-report-page-css">
+.nexus-report-page{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.nexus-report-page>h2{margin:0 0 6px;font-size:24px;color:#123a5e;letter-spacing:-.2px}
+.nexus-report-page>p.muted{margin:0 0 16px;font-size:13px;color:#5c7186;max-width:78ch}
+.nexus-report-page>.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;background:#fff;border:1px solid #dbe6f0;border-radius:14px;padding:14px 16px}
+.nexus-report-page>.row label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#6b8199;margin-bottom:5px}
+.nexus-report-page>.row input,.nexus-report-page>.row select{width:100%;border:1px solid #cfdcea;border-radius:10px;padding:8px 10px;font-size:13px;color:#123a5e;background:#fff}
+.nexus-report-page .statgrid{gap:12px}
+.nexus-report-page .stat{position:relative;background:#fff;border:1px solid #dbe6f0;border-radius:14px;padding:15px 16px 15px 19px;box-shadow:0 6px 18px rgba(15,65,110,.05)}
+.nexus-report-page .stat:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#1f6fd0,#0b3b68)}
+.nexus-report-page .stat strong{font-size:26px;color:#0b3b68;line-height:1.15}
+.nexus-report-page .stat{font-size:12px;color:#66788c}
+.nexus-report-page .dept-report-grid{gap:14px}
+.nexus-report-page .dept-report-card{background:#fff;border:1px solid #dbe6f0;border-radius:16px;padding:18px 20px;box-shadow:0 8px 24px rgba(15,65,110,.06)}
+.nexus-report-page .dept-report-card h3{font-size:14px;color:#123a5e;margin:0 0 4px}
+.nexus-report-page .dept-report-card p.muted{font-size:11.5px;color:#7a8da0;margin:0 0 12px}
+.nexus-report-page .dept-bar-row{grid-template-columns:minmax(110px,1fr) minmax(90px,2.4fr) 52px;font-size:12.5px;padding:4px 0}
+.nexus-report-page .dept-bar-track{height:14px;border-radius:8px;background:#e9f0f7}
+.nexus-report-page .dept-bar-fill{border-radius:8px;background:linear-gradient(90deg,#0b57b0,#3b93e0)}
+.nexus-report-page .dept-pie{width:158px;height:158px}
+.nexus-report-page .rankpanel{background:#fff;border:1px solid #dbe6f0;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(15,65,110,.06);margin-top:0}
+.nexus-report-page .rankpanel h3{margin:0 0 10px;font-size:14px;color:#123a5e}
+.nexus-report-page .rankitem{grid-template-columns:minmax(110px,1fr) 2.2fr 58px;margin:9px 0}
+.nexus-report-page .rankbar{height:14px;border-radius:8px;background:#e9f0f7}
+.nexus-report-page .rankbar i{border-radius:8px;background:linear-gradient(90deg,#0b57b0,#3b93e0)}
+.nexus-report-page .subtabs{margin:16px 0 12px;gap:6px;background:#eef4fa;border:1px solid #dbe6f0;border-radius:12px;padding:6px}
+.nexus-report-page .subtabs button{border:0;border-radius:9px;background:transparent;color:#456078;font-size:12.5px;font-weight:700;padding:8px 12px}
+.nexus-report-page .subtabs button.active{background:#0b3b68;color:#fff;box-shadow:0 2px 8px rgba(11,59,104,.25)}
+.nexus-report-page .tablewrap{background:#fff;border:1px solid #dbe6f0;border-radius:14px;overflow:auto}
+.nexus-report-page table{font-size:12.5px;border-collapse:separate;border-spacing:0}
+.nexus-report-page th{background:#f1f6fb;color:#456078;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:10px 12px;border-bottom:1px solid #dbe6f0}
+.nexus-report-page td{padding:10px 12px;border-bottom:1px solid #eef4fa;color:#123a5e}
+.nexus-report-page tr:last-child td{border-bottom:0}
+.nexus-report-page tr:hover td{background:#f7fafd}
+.nexus-report-page .dash-box{border:1px solid #dbe6f0!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(15,65,110,.06)!important;padding:18px 20px!important}
+.nexus-report-page .dash-box h3{font-size:14px;color:#123a5e;margin:0 0 12px}
+.nexus-report-page #reviewerPerformance:before,.nexus-report-page #shiftSummary:before{display:none}
+@media(max-width:700px){.nexus-report-page{--pad:12px}.nexus-report-page .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div id="nexusSplash" role="status" aria-live="polite" aria-label="Carregando o NEXUS">
@@ -1216,10 +1255,10 @@ body.nexus-sidebar-up #nexusSidebarToggle{top:12px}
 <label for="editEntryComplaintDescription">Descrição da reclamação</label><textarea id="editEntryComplaintDescription" maxlength="2000" rows="2"></textarea>
 <label for="editEntryNonconformities">Não conformidades</label><textarea id="editEntryNonconformities" maxlength="3000" rows="2"></textarea>
 <div class="row" style="margin-top:12px"><button id="saveEntryChanges" type="submit">💾 Salvar alterações</button><button class="secondary" id="cancelEntryEdit" type="button">Cancelar</button></div><div class="msg hidden" id="editEntryMsg"></div></form></div></section>
-<section class="card panel hidden" id="daily"><h2>Relatório diário</h2><div class="row"><div><label>Data</label><input id="dailyDate" type="date"/></div><div><label>Turno</label><select id="dailyShift"><option value="">Todos</option><option>Turno 1</option><option>Turno 2</option><option>Turno 3</option></select></div><div><label>Atividade</label><select id="dailyActivity"><option value="">Todas</option><option>Seleção</option><option>Revisão</option><option>Retrabalho</option></select></div></div><div id="dailySummary" style="margin-top:14px"></div><div class="row" style="margin-top:14px"><button id="shareSelection">📤 Compartilhar Seleção</button><button id="shareReview">📤 Compartilhar Revisão</button><button id="shareRework">📤 Compartilhar Retrabalho</button><button class="secondary" id="shareAll">📤 Compartilhar consolidado</button><button class="secondary" id="dailyTxtBtn" type="button">📄 Exportar diário em texto (.txt)</button></div></section>
-<section class="card panel hidden" id="monthly"><h2>Análise mensal</h2><div class="row"><div><label>Mês</label><select id="month"></select></div><div><label>Ano</label><input id="year" max="2100" min="2020" type="number"/></div></div><div id="monthlySummary" style="margin-top:14px"></div><div class="subtabs"><button class="active" id="selTab" type="button">Seleção</button><button id="revTab" type="button">Revisão</button><button id="rewTab" type="button">Retrabalho</button></div><div class="rankpanel" id="selPanel"><h3>Produtos com maior volume de seleção</h3><div id="selStats"></div><div id="selRanking"></div></div><div class="rankpanel hidden" id="revPanel"><h3>Produtos com maior volume de revisão</h3><div id="revStats"></div><div id="revRanking"></div></div><div class="rankpanel hidden" id="rewPanel"><h3>Produtos com maior volume de retrabalho</h3><div id="rewStats"></div><div id="rewRanking"></div></div><h3>Performance dos revisores no mês</h3><p class="muted">Quantidade de peças revisadas por matrícula informada no lançamento de Revisão.</p><div id="reviewerPerformance"></div><h3>Produção por turno</h3><div id="shiftSummary"></div><button id="pdfBtn" style="margin-top:16px">📕 Exportar relatório mensal em PDF</button></section>
+<section class="card panel hidden nexus-report-page" id="daily"><h2>Relatório diário</h2><div class="row"><div><label>Data</label><input id="dailyDate" type="date"/></div><div><label>Turno</label><select id="dailyShift"><option value="">Todos</option><option>Turno 1</option><option>Turno 2</option><option>Turno 3</option></select></div><div><label>Atividade</label><select id="dailyActivity"><option value="">Todas</option><option>Seleção</option><option>Revisão</option><option>Retrabalho</option></select></div></div><div id="dailySummary" style="margin-top:14px"></div><div class="row" style="margin-top:14px"><button id="shareSelection">📤 Compartilhar Seleção</button><button id="shareReview">📤 Compartilhar Revisão</button><button id="shareRework">📤 Compartilhar Retrabalho</button><button class="secondary" id="shareAll">📤 Compartilhar consolidado</button><button class="secondary" id="dailyTxtBtn" type="button">📄 Exportar diário em texto (.txt)</button></div></section>
+<section class="card panel hidden nexus-report-page" id="monthly"><h2>Análise mensal</h2><div class="row"><div><label>Mês</label><select id="month"></select></div><div><label>Ano</label><input id="year" max="2100" min="2020" type="number"/></div></div><div id="monthlySummary" style="margin-top:14px"></div><div class="subtabs"><button class="active" id="selTab" type="button">Seleção</button><button id="revTab" type="button">Revisão</button><button id="rewTab" type="button">Retrabalho</button></div><div class="rankpanel" id="selPanel"><h3>Produtos com maior volume de seleção</h3><div id="selStats"></div><div id="selRanking"></div></div><div class="rankpanel hidden" id="revPanel"><h3>Produtos com maior volume de revisão</h3><div id="revStats"></div><div id="revRanking"></div></div><div class="rankpanel hidden" id="rewPanel"><h3>Produtos com maior volume de retrabalho</h3><div id="rewStats"></div><div id="rewRanking"></div></div><h3>Performance dos revisores no mês</h3><p class="muted">Quantidade de peças revisadas por matrícula informada no lançamento de Revisão.</p><div id="reviewerPerformance"></div><h3>Produção por turno</h3><div id="shiftSummary"></div><button id="pdfBtn" style="margin-top:16px">📕 Exportar relatório mensal em PDF</button></section>
 <section class="card panel hidden" id="performance"><h2>Desempenho por turno e operador</h2><p class="muted">Gráficos de produtividade por turno, identificando cada operador pela matrícula.</p><div class="row"><div><label for="performancePeriod">Período do relatório</label><select id="performancePeriod"><option value="daily">Diário</option><option value="monthly">Mensal</option></select></div><div id="performanceDateWrap"><label for="performanceDate">Data</label><input id="performanceDate" type="date"/></div><div class="hidden" id="performanceMonthWrap"><label for="performanceMonth">Mês</label><select id="performanceMonth"></select></div><div class="hidden" id="performanceYearWrap"><label for="performanceYear">Ano</label><input id="performanceYear" max="2100" min="2020" type="number"/></div></div><div class="row" style="margin-top:10px"><div><label for="performanceRegistration">Pesquisar matrícula do operador</label><div class="operator-autocomplete"><input autocomplete="off" id="performanceRegistration" maxlength="40" placeholder="Digite ou selecione uma matrícula"/><div class="operator-suggestions hidden" id="performanceRegistrationSuggestions"></div></div></div><div style="align-self:end"><button id="performanceSearch" type="button">🔎 Consultar desempenho</button><button class="secondary" id="performanceClear" style="margin-left:6px" type="button">Limpar</button></div></div><div id="performanceResult" style="margin-top:16px"></div></section>
-<section class="card panel hidden" id="tooling">
+<section class="card panel hidden nexus-report-page" id="tooling">
 <h2>🛠️ Relatório da Ferramentaria</h2>
 <p class="muted">Ranking das peças com maior volume de retrabalho, com comparação mensal e anual.</p>
 <div class="row">
@@ -1229,7 +1268,7 @@ body.nexus-sidebar-up #nexusSidebarToggle{top:12px}
 </div>
 <div id="toolingReport" style="margin-top:16px"><p class="muted">Selecione o período para carregar o relatório.</p></div>
 </section>
-<section class="card panel hidden" id="quality">
+<section class="card panel hidden nexus-report-page" id="quality">
 <h2>🧪 Relatório da Qualidade</h2>
 <p class="muted">Peças selecionadas, problemas identificados e recorrência de reclamações.</p>
 <div class="row">
