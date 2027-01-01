@@ -492,7 +492,7 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <button class="owner-function" data-owner-scroll="companyForm" type="button"><span class="owner-function-icon">🏢</span><span><b>Cadastrar empresa</b><small>Adicionar uma nova empresa à plataforma</small></span><span class="owner-arrow">→</span></button>
 <button class="owner-function" data-owner-scroll="companiesTable" type="button"><span class="owner-function-icon">📋</span><span><b>Empresas e licenças</b><small>Consultar cadastro, status e validade</small></span><span class="owner-arrow">→</span></button>
 <button class="owner-function" data-owner-scroll="connectionPanel" type="button"><span class="owner-function-icon">🔗</span><span><b>Conexões de banco</b><small>Conectar e testar o banco de cada empresa</small></span><span class="owner-arrow">→</span></button>
-<button class="owner-function" data-owner-scroll="ownerHeaderColorPage" type="button"><span class="owner-function-icon">🎨</span><span><b>Cor do cabeçalho</b><small>Personalizar o fundo do cabeçalho da página inicial do Owner</small></span><span class="owner-arrow">→</span></button>
+<button class="owner-function" data-owner-scroll="ownerHeaderColorPage" type="button"><span class="owner-function-icon">🎨</span><span><b>Personalização visual</b><small>Personalizar o fundo geral da página e o cabeçalho do Owner</small></span><span class="owner-arrow">→</span></button>
 <div class="owner-menu-group-label owner-menu-group-break">RELATÓRIOS E OPERAÇÃO</div>
 <button class="owner-function" data-owner-tab="people" type="button"><span class="owner-function-icon">👥</span><span><b>Usuários</b><small>Administrar acessos da empresa selecionada</small></span><span class="owner-arrow">→</span></button>
 
@@ -508,8 +508,33 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 </div></div>
 <div class="owner-subpage hidden" id="ownerHeaderColorPage">
 <div class="dept-report-card" style="margin:12px 0 18px">
-<h3>🎨 Personalizar cabeçalho da página inicial</h3>
-<p class="muted">Escolha a cor de fundo do cabeçalho “Gestão da plataforma”. A alteração fica salva neste navegador e não modifica a identidade visual das empresas.</p>
+<h3>🎨 Personalização visual do Owner</h3>
+<p class="muted">Personalize separadamente o fundo geral de toda a área do Owner e o cabeçalho “Gestão da plataforma”. As alterações não modificam a identidade visual das empresas.</p>
+<div style="border:1px solid #cbd3db;border-radius:14px;padding:16px;margin:18px 0;background:#f4f6f8">
+<h4 style="margin:0 0 8px">1. Fundo geral da página</h4>
+<p class="muted" style="margin:0 0 12px">Esta cor será aplicada ao fundo de toda a tela do Owner, atrás dos cartões, indicadores e menus.</p>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0">
+<label for="ownerPageBgPicker" style="font-weight:700">Escolher cor do fundo geral</label>
+<input id="ownerPageBgPicker" type="color" value="#d9dde2" aria-label="Escolher cor do fundo geral do Owner" style="width:72px;height:46px;padding:4px;cursor:pointer">
+<strong id="ownerPageBgValue" style="font-variant-numeric:tabular-nums">#D9DDE2</strong>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
+<button type="button" class="secondary" data-owner-page-preset="#d9dde2">Cinza cromio</button>
+<button type="button" class="secondary" data-owner-page-preset="#f1f3f5">Cinza claro</button>
+<button type="button" class="secondary" data-owner-page-preset="#ffffff">Branco</button>
+<button type="button" class="secondary" data-owner-page-preset="#1f2937">Grafite</button>
+<button type="button" class="secondary" data-owner-page-preset="#0b1f33">Azul escuro</button>
+<button type="button" class="secondary" data-owner-page-preset="#e8edf2">Azul acinzentado</button>
+</div>
+<div id="ownerPageBgPreview" style="min-height:78px;border:1px solid #aeb8c2;border-radius:12px;padding:14px;background:#d9dde2;color:#263442;display:flex;align-items:center;justify-content:center;font-weight:700">Pré-visualização do fundo geral do Owner</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<button type="button" class="primary" id="ownerPageBgSave">Salvar fundo geral</button>
+<button type="button" class="secondary" id="ownerPageBgReset">Restaurar cinza cromio</button>
+</div>
+<p id="ownerPageBgMsg" class="msg hidden" role="status" aria-live="polite"></p>
+</div>
+<div style="border:1px solid #cbd3db;border-radius:14px;padding:16px;margin:18px 0;background:#f4f6f8">
+<h4 style="margin:0 0 8px">2. Fundo do cabeçalho</h4>
 <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0">
 <label for="ownerHeaderColorPicker" style="font-weight:700">Escolher cor</label>
 <input id="ownerHeaderColorPicker" type="color" value="#0b3b68" aria-label="Escolher cor do cabeçalho" style="width:72px;height:46px;padding:4px;cursor:pointer">
@@ -529,6 +554,7 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <button type="button" class="secondary" id="ownerHeaderColorReset">Restaurar azul NEXUS</button>
 </div>
 <p id="ownerHeaderColorMsg" class="msg hidden" role="status" aria-live="polite"></p>
+</div>
 </div></div>
 <div class="owner-subpage hidden" id="ownerCompanyFormPage">
 <div class="dept-report-card" style="margin:12px 0 18px">
@@ -1128,6 +1154,39 @@ boot();
     try{localStorage.removeItem(ownerHeaderKey);savedOwnerHeaderColor=ownerHeaderDefault;}catch(_e){}
     if(ownerHeaderMsg){ownerHeaderMsg.textContent='Cor azul NEXUS restaurada.';ownerHeaderMsg.className='msg success';}
   });
+  // Personalização do fundo geral de toda a área Owner (independente do cabeçalho).
+  const ownerPageBgPicker=document.getElementById('ownerPageBgPicker');
+  const ownerPageBgPreview=document.getElementById('ownerPageBgPreview');
+  const ownerPageBgValue=document.getElementById('ownerPageBgValue');
+  const ownerPageBgMsg=document.getElementById('ownerPageBgMsg');
+  const ownerPageBgDefault='#d9dde2';
+  const ownerPageBgKey='nexus_owner_page_background_v1';
+  const applyOwnerPageBackground=value=>{
+    if(!validOwnerColor(value))return;
+    document.body.style.setProperty('--nexus-owner-page-bg',value);
+    const wrap=document.querySelector('body.owner-mode .wrap');
+    if(wrap)wrap.style.setProperty('background','transparent','important');
+    if(ownerPageBgPicker)ownerPageBgPicker.value=value;
+    if(ownerPageBgPreview){ownerPageBgPreview.style.background=value;ownerPageBgPreview.style.color=['#1f2937','#0b1f33'].includes(value.toLowerCase())?'#ffffff':'#263442';}
+    if(ownerPageBgValue)ownerPageBgValue.textContent=value.toUpperCase();
+  };
+  let savedOwnerPageBg=ownerPageBgDefault;
+  try{const stored=localStorage.getItem(ownerPageBgKey);if(validOwnerColor(stored))savedOwnerPageBg=stored;}catch(_e){}
+  applyOwnerPageBackground(savedOwnerPageBg);
+  ownerPageBgPicker?.addEventListener('input',()=>applyOwnerPageBackground(ownerPageBgPicker.value));
+  document.querySelectorAll('[data-owner-page-preset]').forEach(button=>button.addEventListener('click',()=>applyOwnerPageBackground(button.dataset.ownerPagePreset)));
+  document.getElementById('ownerPageBgSave')?.addEventListener('click',()=>{
+    const value=ownerPageBgPicker?.value||ownerPageBgDefault;
+    if(!validOwnerColor(value))return;
+    try{localStorage.setItem(ownerPageBgKey,value);savedOwnerPageBg=value;if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo geral salvo neste navegador.';ownerPageBgMsg.className='msg success';}}
+    catch(_e){if(ownerPageBgMsg){ownerPageBgMsg.textContent='Não foi possível salvar neste navegador.';ownerPageBgMsg.className='msg error';}}
+    applyOwnerPageBackground(value);
+  });
+  document.getElementById('ownerPageBgReset')?.addEventListener('click',()=>{
+    applyOwnerPageBackground(ownerPageBgDefault);
+    try{localStorage.removeItem(ownerPageBgKey);savedOwnerPageBg=ownerPageBgDefault;}catch(_e){}
+    if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo cinza cromio restaurado.';ownerPageBgMsg.className='msg success';}
+  });
 
   const connectionCache=new Map();
   const connSelect=document.getElementById('connectionCompanySelect');
@@ -1488,6 +1547,10 @@ body.owner-mode #owner input::placeholder, body.owner-mode #owner textarea::plac
 body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:#f5f6f7 !important; color:#263442 !important; border-color:#cbd1d7 !important; }
 body.owner-mode #owner .muted, body.owner-mode #owner small, body.owner-mode #owner .owner-kicker { color:#596875 !important; }
 body.owner-mode #owner a { color:#07558c !important; }
+</style>
+<style id="nexus-owner-custom-page-background">
+/* A cor personalizada só é aplicada quando a sessão Owner está ativa. */
+html body.owner-mode { background:var(--nexus-owner-page-bg,#d9dde2) !important; }
 </style>
 </head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);popup.document.close();}
 function exportCsv(filename,data,fields){const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[fields.map(f=>esc(LABELS[f]||f)).join(';'),...data.map(r=>fields.map(f=>esc(r[f])).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
