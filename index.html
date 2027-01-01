@@ -653,6 +653,7 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <section class="card panel hidden" id="people">
 <h2>👥 Gestão de usuários</h2>
 <p class="people-intro">Cadastre pessoas, organize os níveis de acesso e mantenha a equipe da empresa atualizada.</p>
+<div id="nexusUserLimitStatus" class="msg hidden" role="status" aria-live="polite" style="margin:10px 0 16px"></div>
 <div class="dept-report-card" style="margin:12px 0 18px">
 <h3>Cadastrar novo usuário</h3>
 <p class="muted">Somente administradores ativos podem criar contas. O usuário poderá entrar após o cadastro.</p>
@@ -912,6 +913,7 @@ async function loadPeople(){
   try{
     const {data,error}=await sb.from('profiles').select('id,full_name,email,role,active,company_id').eq('company_id',companyId).order('full_name',{ascending:true});
     if(error)throw error;
+    await nexusCheckCompanyUserLimit(false);
     if(!data||!data.length){host.innerHTML='<p class="muted">Nenhum usuário encontrado.</p>';return;}
     host.innerHTML='<div class="people-list">'+data.map(u=>{const displayName=u.full_name||'Usuário';const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();return `<article class="person-card"><div class="person-main"><div class="person-avatar" aria-hidden="true">${escapeHtml(initials||'U')}</div><div style="min-width:0"><div class="person-name">${escapeHtml(displayName)}</div><div class="person-role">${escapeHtml(roleLabel(u.role))}</div><div class="person-email">✉️ ${escapeHtml(u.email||'E-mail não informado')}</div><div class="person-password-note">🔒 Senha protegida · redefina em Editar acesso</div></div></div><div class="person-meta"><span class="muted">Acesso</span><span class="person-status ${u.active?'':'inactive'}">● ${u.active?'Ativo':'Inativo'}</span></div><div class="person-actions"><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar acesso</button><button type="button" class="deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></div></article>`}).join('')+'</div>';
     host.querySelectorAll('.editUserBtn').forEach(button=>button.addEventListener('click',()=>{
@@ -971,12 +973,51 @@ async function readFunctionError(error,data){
   if(error&&error.context){try{const body=typeof error.context.json==='function'?await error.context.json():null;if(body?.error)return body.error;if(body?.message)return body.message;}catch(_){try{const body=await error.context.text();if(body)return body.slice(0,500);}catch(__){}}}
   return error?.message||'Falha ao chamar a função admin-create-user.';
 }
+async function nexusCheckCompanyUserLimit(showMessage=true){
+  const status=$('nexusUserLimitStatus');
+  const button=$('createUserBtn');
+  const companyId=isOwner()?activeCompanyId:profile?.company_id;
+  if(!nexusIsUuid(companyId)){
+    if(status){status.textContent='Selecione uma empresa válida para consultar o limite de usuários.';status.className='msg error';}
+    if(button)button.disabled=true;
+    return {ok:false,reason:'Empresa não selecionada.'};
+  }
+  try{
+    const [{data:company,error:companyError},{count,error:countError}]=await Promise.all([
+      sb.from('companies').select('id,max_users').eq('id',companyId).maybeSingle(),
+      sb.from('profiles').select('id',{count:'exact',head:true}).eq('company_id',companyId).eq('active',true).neq('role','owner')
+    ]);
+    if(companyError)throw companyError;
+    if(countError)throw countError;
+    if(!company)throw new Error('Empresa não encontrada ou sem permissão para consultar o limite.');
+    const limit=Math.max(1,Number(company.max_users)||10);
+    const used=Number(count)||0;
+    const remaining=Math.max(0,limit-used);
+    const full=used>=limit;
+    if(status){
+      status.textContent=`Usuários ativos: ${used} de ${limit}. ${full?'Limite atingido; desative ou remova um usuário antes de cadastrar outro.':`Restam ${remaining} vaga(s).`}`;
+      status.className='msg '+(full?'error':'success');
+      status.classList.remove('hidden');
+    }
+    if(button)button.disabled=full;
+    return {ok:!full,used,limit,remaining,companyId};
+  }catch(error){
+    if(status){status.textContent='Não foi possível validar o limite de usuários: '+(error.message||'erro desconhecido')+'. O cadastro foi bloqueado por segurança.';status.className='msg error';status.classList.remove('hidden');}
+    if(button)button.disabled=true;
+    if(showMessage)console.error('NEXUS user limit check:',error);
+    return {ok:false,reason:error.message||'Falha ao consultar limite.'};
+  }
+}
+
 $('createUserForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!(isOwner()||isCompanyAdmin())){msg('createUserMsg','Acesso restrito aos administradores.',true);return;}
   const button=$('createUserBtn');
-  const payload={action:'create',full_name:$('newFullName').value.trim(),email:$('newEmail').value.trim().toLowerCase(),password:$('newPassword').value,role:$('newRole').value,company_id:activeCompanyId};
-  if(!activeCompanyId){msg('createUserMsg','Selecione uma empresa no painel do proprietário antes de cadastrar usuários.',true);return;}if(!payload.full_name||!payload.email||payload.password.length<8){msg('createUserMsg','Confira nome, e-mail e senha (mínimo de 8 caracteres).',true);return;}
+  const companyId=isOwner()?activeCompanyId:profile?.company_id;
+  const payload={action:'create',full_name:$('newFullName').value.trim(),email:$('newEmail').value.trim().toLowerCase(),password:$('newPassword').value,role:$('newRole').value,company_id:companyId};
+  if(!nexusIsUuid(companyId)){msg('createUserMsg','Selecione uma empresa válida antes de cadastrar usuários.',true);return;}if(!payload.full_name||!payload.email||payload.password.length<8){msg('createUserMsg','Confira nome, e-mail e senha (mínimo de 8 caracteres).',true);return;}
+  const limitCheck=await nexusCheckCompanyUserLimit(true);
+  if(!limitCheck.ok){msg('createUserMsg',limitCheck.reason||'Limite de usuários atingido ou não foi possível validar o limite.',true);return;}
   button.disabled=true;msg('createUserMsg','Validando sessão e criando usuário...');
   try{
     const {data:sessionData,error:sessionError}=await sb.auth.getSession();
@@ -988,6 +1029,7 @@ $('createUserForm').addEventListener('submit',async e=>{
     $('createUserForm').reset();
     msg('createUserMsg',`Usuário ${payload.full_name} cadastrado com sucesso. Ele já pode entrar com o e-mail e a senha definidos.`);
     await loadPeople();
+    await nexusCheckCompanyUserLimit(false);
   }catch(err){msg('createUserMsg','Não foi possível cadastrar: '+(err.message||'erro desconhecido'),true);}
   finally{button.disabled=false;}
 });
