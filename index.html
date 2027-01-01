@@ -409,7 +409,7 @@ body.owner-mode #owner input::placeholder, body.owner-mode #owner textarea::plac
 body.owner-mode #owner table, body.owner-mode #owner thead, body.owner-mode #owner tbody, body.owner-mode #owner tr, body.owner-mode #owner td, body.owner-mode #owner th { background-color:#0b2340 !important; color:#e8f0fb !important; border-color:#244767 !important; }
 body.owner-mode #owner .muted, body.owner-mode #owner small, body.owner-mode #owner .owner-kicker { color:#a9bfd8 !important; }
 body.owner-mode #owner button:not(.primary):not(.btn-primary) { background:#12375d !important; color:#f3f8ff !important; border-color:#315779 !important; }
-body.owner-mode #owner button.primary, body.owner-mode #owner button.btn-primary, body.owner-mode #owner .primary { background:linear-gradient(120deg,#0878c9,#07549a) !important; color:#fff !important; border-color:#1688d4 !important; }
+body.owner-mode #owner button.primary, body.owner-mode #owner button.btn-primary, body.owner-mode #owner .primary { background:var(--nexus-owner-accent,#0b4f86) !important; background:linear-gradient(120deg,#0878c9,#07549a) !important; color:#fff !important; border-color:#1688d4 !important; }
 body.owner-mode #owner a { color:#70c5ff !important; }
 /* A interface da empresa permanece sob o tema cadastrado em suas configurações. */
 
@@ -505,6 +505,51 @@ html body.owner-mode #owner .owner-function-icon { border-radius:0 !important; }
 button.nexus-text-btn{display:block;width:100%;margin-top:10px;background:none;box-shadow:none;border:0;color:#0b4f86;text-decoration:underline}
 .nexus-insights.hidden,.nexus-text-btn.hidden{display:none!important}
 </style>
+<style id="nexus-owner-personalizacao">
+/* Tela de personalização do Owner */
+#ownerHeaderColorPage .opr-wrap{background:#f7f9fc;border:1px solid #dbe4ee;border-radius:18px;padding:clamp(16px,2.4vw,28px);box-shadow:0 10px 28px rgba(15,45,75,.08);color:#1b2f45}
+#ownerHeaderColorPage .opr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+#ownerHeaderColorPage .opr-kicker{font-size:10px;font-weight:850;letter-spacing:.15em;color:#2680bd}
+#ownerHeaderColorPage .opr-head h3{margin:6px 0 4px;font-size:clamp(20px,2.6vw,26px);color:#102f50}
+#ownerHeaderColorPage .opr-head p{margin:0;color:#64758b;font-size:13px;max-width:620px;line-height:1.5}
+#ownerHeaderColorPage .opr-actions{display:flex;gap:10px;flex-wrap:wrap}
+#ownerHeaderColorPage .opr-actions button{min-height:44px;border-radius:11px}
+#ownerHeaderColorPage .opr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+#ownerHeaderColorPage .opr-card{background:#fff;border:1px solid #dbe4ee;border-radius:16px;padding:18px;box-shadow:0 5px 16px rgba(15,45,75,.05)}
+#ownerHeaderColorPage .opr-card h4{margin:0 0 6px;font-size:16px;color:#12385b}
+#ownerHeaderColorPage .opr-card .muted{margin:0 0 14px;font-size:12px;color:#64758b;line-height:1.45}
+#ownerHeaderColorPage .opr-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+#ownerHeaderColorPage .opr-row label{font-weight:700;color:#27435d;font-size:13px;flex:0 0 100%}
+#ownerHeaderColorPage .opr-row input[type=color]{width:64px;height:44px;padding:4px;border:1px solid #c5d2df;border-radius:10px;background:#fff;cursor:pointer}
+#ownerHeaderColorPage .opr-row strong{font-variant-numeric:tabular-nums;font-size:13px;color:#1b2f45;background:#f1f5f9;border:1px solid #dbe4ee;border-radius:8px;padding:6px 9px}
+#ownerHeaderColorPage .opr-presets{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+#ownerHeaderColorPage .opr-presets button{width:34px;height:34px;padding:0;border:1px solid #c5d2df;border-radius:9px;box-shadow:none;min-height:0;cursor:pointer}
+#ownerHeaderColorPage .opr-presets button:hover{transform:translateY(-1px);border-color:#2680bd}
+#ownerHeaderColorPage .opr-preview-head{padding:18px;border-radius:12px;color:#fff;background:linear-gradient(120deg,#071b38,#0b3b68);font-weight:700;font-size:14px;margin:12px 0}
+#ownerHeaderColorPage .opr-preview-box{border-radius:12px;padding:16px;background:#d9dde2;color:#263442;display:flex;flex-direction:column;gap:10px;min-height:130px;justify-content:center}
+#ownerHeaderColorPage .opr-preview-head2{font-weight:800;font-size:15px}
+#ownerHeaderColorPage .opr-preview-line{font-size:13px;opacity:.9}
+#ownerHeaderColorPage .opr-preview-btn{align-self:flex-start;background:#0b4f86;color:#fff;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700}
+#ownerHeaderColorPage .opr-card.opr-preview{background:linear-gradient(145deg,#fff,#f5f9fd)}
+@media(max-width:600px){
+  #ownerHeaderColorPage .opr-head{flex-direction:column}
+  #ownerHeaderColorPage .opr-actions{width:100%}
+  #ownerHeaderColorPage .opr-actions button{flex:1 1 150px}
+}
+
+/* Caixas de texto BRANCAS no painel do Owner */
+body.owner-mode #owner input:not([type=color]):not([type=checkbox]):not([type=radio]),
+body.owner-mode #owner select,
+body.owner-mode #owner textarea{background:#ffffff !important;color:#16324f !important;-webkit-text-fill-color:#16324f !important;border:1px solid #9fb4c9 !important}
+body.owner-mode #owner input::placeholder,
+body.owner-mode #owner textarea::placeholder{color:#7d8fa1 !important;-webkit-text-fill-color:#7d8fa1 !important}
+body.owner-mode #owner .opr-preview-btn{background:var(--nexus-owner-accent,#0b4f86) !important}
+body.owner-mode #owner input:focus,
+body.owner-mode #owner select:focus,
+body.owner-mode #owner textarea:focus{outline:2px solid #3b82f6;outline-offset:1px}
+body.owner-mode #owner input[type=checkbox],
+body.owner-mode #owner input[type=radio]{accent-color:#0b4f86}
+</style>
 </head>
 <body>
 <header class="brand-header"><div class="brand-lockup"><div aria-label="NEXUS" class="nexus-mark" id="nexusMark"><svg aria-hidden="true" role="img" viewbox="0 0 64 64"><path d="M10 43c-5-1-7-5-7-10 0-6 5-11 11-11 2-9 10-15 20-15 9 0 17 6 19 15 6 1 9 5 9 11 0 6-5 11-11 11H10Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4"></path><path d="M20 42V23l24 20V24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg></div><img alt="Identidade da empresa" class="brand-logo hidden" id="brandLogo" src=""/></div><div class="brand-title"><b id="brandCompanyName">NEXUS · GESTÃO INDUSTRIAL</b><span id="brandSystemSubtitle">Plataforma de gestão industrial</span></div><div class="right hidden" id="userBox"><span class="user-name" id="userName"></span><button class="logout-btn" id="logout">Sair</button></div></header>
@@ -543,67 +588,85 @@ button.nexus-text-btn{display:block;width:100%;margin-top:10px;background:none;b
 <button class="owner-function-card" data-owner-page="integrations" type="button"><span class="owner-function-icon">🔌</span><span><strong>Integrações</strong><small>Power BI, SAP e conexões futuras</small></span><b>→</b></button>
 </div></div>
 <div class="owner-subpage hidden" id="ownerHeaderColorPage">
-<div class="dept-report-card" style="margin:12px 0 18px">
-<h3>🎨 Personalização visual do Owner</h3>
-<p class="muted">Personalize separadamente o fundo geral de toda a área do Owner e o cabeçalho “Gestão da plataforma”. As alterações não modificam a identidade visual das empresas.</p>
-<div style="border:1px solid #cbd3db;border-radius:14px;padding:16px;margin:18px 0;background:#f4f6f8">
-<h4 style="margin:0 0 8px">1. Fundo geral da página</h4>
-<p class="muted" style="margin:0 0 12px">Esta cor será aplicada ao fundo de toda a tela do Owner, atrás dos cartões, indicadores e menus.</p>
-<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0">
-<label for="ownerPageBgPicker" style="font-weight:700">Escolher cor do fundo geral</label>
-<input id="ownerPageBgPicker" type="color" value="#d9dde2" aria-label="Escolher cor do fundo geral do Owner" style="width:72px;height:46px;padding:4px;cursor:pointer">
-<strong id="ownerPageBgValue" style="font-variant-numeric:tabular-nums">#D9DDE2</strong>
+<div class="opr-wrap">
+  <div class="opr-head">
+    <div>
+      <span class="opr-kicker">NEXUS · PERSONALIZAÇÃO DO OWNER</span>
+      <h3>🎨 Personalização visual</h3>
+      <p>Personalize a área do Owner. As empresas continuam com a própria identidade visual.</p>
+    </div>
+    <div class="opr-actions">
+      <button type="button" class="secondary" id="ownerPageBgReset">↺ Restaurar padrão</button>
+      <button type="button" class="primary" id="ownerPageBgSave">💾 Salvar personalização</button>
+    </div>
+  </div>
+
+  <div class="opr-grid">
+    <section class="opr-card">
+      <h4>1. Fundo da página</h4>
+      <p class="muted">Aparece atrás dos cartões, indicadores e menus.</p>
+      <div class="opr-row">
+        <label for="ownerPageBgPicker">Cor do fundo</label>
+        <input id="ownerPageBgPicker" type="color" value="#d9dde2" aria-label="Cor do fundo geral do Owner">
+        <strong id="ownerPageBgValue">#D9DDE2</strong>
+      </div>
+      <div class="opr-presets">
+        <button type="button" data-owner-page-preset="#d9dde2" style="background:#d9dde2" title="Cinza cromio"></button>
+        <button type="button" data-owner-page-preset="#f1f3f5" style="background:#f1f3f5" title="Cinza claro"></button>
+        <button type="button" data-owner-page-preset="#ffffff" style="background:#ffffff" title="Branco"></button>
+        <button type="button" data-owner-page-preset="#1f2937" style="background:#1f2937" title="Grafite"></button>
+        <button type="button" data-owner-page-preset="#0b1f33" style="background:#0b1f33" title="Azul escuro"></button>
+        <button type="button" data-owner-page-preset="#e8edf2" style="background:#e8edf2" title="Azul acinzentado"></button>
+      </div>
+      <div class="opr-row">
+        <label for="ownerPageTextPicker">Cor dos textos</label>
+        <input id="ownerPageTextPicker" type="color" value="#263442" aria-label="Cor dos textos gerais do Owner">
+        <strong id="ownerPageTextValue">#263442</strong>
+      </div>
+      <div class="opr-presets">
+        <button type="button" data-owner-text-preset="#263442" style="background:#263442" title="Grafite"></button>
+        <button type="button" data-owner-text-preset="#e8f0fb" style="background:#e8f0fb" title="Azul claro"></button>
+        <button type="button" data-owner-text-preset="#ffffff" style="background:#ffffff" title="Branco"></button>
+        <button type="button" data-owner-text-preset="#111827" style="background:#111827" title="Preto"></button>
+      </div>
+    </section>
+
+    <section class="opr-card">
+      <h4>2. Cabeçalho</h4>
+      <p class="muted">Cor do cartão de boas-vindas “Gestão da plataforma”.</p>
+      <div class="opr-row">
+        <label for="ownerHeaderColorPicker">Cor do cabeçalho</label>
+        <input id="ownerHeaderColorPicker" type="color" value="#0b3b68" aria-label="Cor do cabeçalho do Owner">
+        <strong id="ownerHeaderColorValue">#0B3B68</strong>
+      </div>
+      <div class="opr-presets">
+        <button type="button" data-owner-header-preset="#0b3b68" style="background:#0b3b68" title="Azul NEXUS"></button>
+        <button type="button" data-owner-header-preset="#263746" style="background:#263746" title="Cinza grafite"></button>
+        <button type="button" data-owner-header-preset="#59636e" style="background:#59636e" title="Cinza cromio"></button>
+        <button type="button" data-owner-header-preset="#145a52" style="background:#145a52" title="Verde"></button>
+        <button type="button" data-owner-header-preset="#5b315f" style="background:#5b315f" title="Roxo"></button>
+        <button type="button" data-owner-header-preset="#7a382b" style="background:#7a382b" title="Terracota"></button>
+      </div>
+      <div id="ownerHeaderColorPreview" class="opr-preview-head">Pré-visualização do cabeçalho</div>
+      <div class="opr-row"><label for="ownerAccentPicker">Cor de destaque (botões)</label>
+        <input id="ownerAccentPicker" type="color" value="#0b4f86" aria-label="Cor de destaque dos botões do Owner"><strong id="ownerAccentValue">#0B4F86</strong></div>
+      <button type="button" class="secondary" id="ownerHeaderColorReset">↺ Restaurar azul NEXUS</button>
+    </section>
+
+    <section class="opr-card opr-preview">
+      <h4>Pré-visualização</h4>
+      <p class="muted">Veja como ficam o fundo, os textos e os cartões.</p>
+      <div id="ownerPageBgPreview" class="opr-preview-box">
+        <div class="opr-preview-head2">Gestão da plataforma</div>
+        <div class="opr-preview-line">Texto de exemplo do painel</div>
+        <div class="opr-preview-btn">Botão de exemplo</div>
+      </div>
+    </section>
+  </div>
+  <p id="ownerPageBgMsg" class="msg hidden" role="status" aria-live="polite"></p>
+  <p id="ownerHeaderColorMsg" class="msg hidden" role="status" aria-live="polite"></p>
 </div>
-<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0">
-<label for="ownerPageTextPicker" style="font-weight:700">Escolher cor dos textos gerais</label>
-<input id="ownerPageTextPicker" type="color" value="#263442" aria-label="Escolher cor dos textos gerais do Owner" style="width:72px;height:46px;padding:4px;cursor:pointer">
-<strong id="ownerPageTextValue" style="font-variant-numeric:tabular-nums">#263442</strong>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
-<button type="button" class="secondary" data-owner-page-preset="#d9dde2">Cinza cromio</button>
-<button type="button" class="secondary" data-owner-page-preset="#f1f3f5">Cinza claro</button>
-<button type="button" class="secondary" data-owner-page-preset="#ffffff">Branco</button>
-<button type="button" class="secondary" data-owner-page-preset="#1f2937">Grafite</button>
-<button type="button" class="secondary" data-owner-page-preset="#0b1f33">Azul escuro</button>
-<button type="button" class="secondary" data-owner-page-preset="#e8edf2">Azul acinzentado</button>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
-<span style="align-self:center;font-weight:700">Textos:</span>
-<button type="button" class="secondary" data-owner-text-preset="#263442">Grafite</button>
-<button type="button" class="secondary" data-owner-text-preset="#e8f0fb">Azul-claro</button>
-<button type="button" class="secondary" data-owner-text-preset="#ffffff">Branco</button>
-<button type="button" class="secondary" data-owner-text-preset="#111827">Preto</button>
-</div>
-<div id="ownerPageBgPreview" style="min-height:78px;border:1px solid #aeb8c2;border-radius:12px;padding:14px;background:#d9dde2;color:#263442;display:flex;align-items:center;justify-content:center;font-weight:700">Pré-visualização do fundo geral do Owner</div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-<button type="button" class="primary" id="ownerPageBgSave">Salvar fundo geral</button>
-<button type="button" class="secondary" id="ownerPageBgReset">Restaurar cinza cromio</button>
-</div>
-<p id="ownerPageBgMsg" class="msg hidden" role="status" aria-live="polite"></p>
-</div>
-<div style="border:1px solid #cbd3db;border-radius:14px;padding:16px;margin:18px 0;background:#f4f6f8">
-<h4 style="margin:0 0 8px">2. Fundo do cabeçalho</h4>
-<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0">
-<label for="ownerHeaderColorPicker" style="font-weight:700">Escolher cor</label>
-<input id="ownerHeaderColorPicker" type="color" value="#0b3b68" aria-label="Escolher cor do cabeçalho" style="width:72px;height:46px;padding:4px;cursor:pointer">
-<strong id="ownerHeaderColorValue" style="font-variant-numeric:tabular-nums">#0B3B68</strong>
-</div>
-<div style="display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px">
-<button type="button" class="secondary" data-owner-header-preset="#0b3b68">Azul NEXUS</button>
-<button type="button" class="secondary" data-owner-header-preset="#263746">Cinza grafite</button>
-<button type="button" class="secondary" data-owner-header-preset="#59636e">Cinza cromio</button>
-<button type="button" class="secondary" data-owner-header-preset="#145a52">Verde</button>
-<button type="button" class="secondary" data-owner-header-preset="#5b315f">Roxo</button>
-<button type="button" class="secondary" data-owner-header-preset="#7a382b">Terracota</button>
-</div>
-<div id="ownerHeaderColorPreview" style="padding:22px;border-radius:14px;color:#fff;background:linear-gradient(120deg,#071b38,#0b3b68);font-weight:700;box-shadow:0 8px 20px #142b4620">Pré-visualização do cabeçalho NEXUS</div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-<button type="button" class="primary" id="ownerHeaderColorSave">Salvar cor</button>
-<button type="button" class="secondary" id="ownerHeaderColorReset">Restaurar azul NEXUS</button>
-</div>
-<p id="ownerHeaderColorMsg" class="msg hidden" role="status" aria-live="polite"></p>
-</div>
-</div></div>
 <div class="owner-subpage hidden" id="ownerCompanyFormPage">
 <div class="dept-report-card" style="margin:12px 0 18px">
 <h3>➕ Cadastrar empresa</h3>
@@ -814,7 +877,7 @@ function renderCompaniesTable(){
  host.querySelectorAll('[data-company-edit]').forEach(b=>b.onclick=()=>{
   const c=companiesCache.find(x=>x.id===b.dataset.companyEdit);if(!c)return;
   $('companyEditId').value=c.id;$('companyName').value=c.name||'';$('companySystemName').value=c.system_name||'';$('companyLogo').value=c.logo_url||'';$('companyIcon').value=c.icon_url||'';$('companyPrimary').value=c.primary_color||'#142b46';$('companySecondary').value=c.secondary_color||'#1e5a87';$('companyLicense').value=c.license_expires_at||'';$('companyMaxUsers').value=String(c.max_users||10);$('companyActive').checked=!!c.is_active;$('saveCompanyBtn').textContent='Salvar alterações';
-  const owner=document.getElementById('owner');owner?.querySelectorAll('.owner-subpage').forEach(page=>page.classList.add('hidden'));document.getElementById('ownerDashboard')?.classList.add('hidden');document.getElementById('ownerCompanyFormPage')?.classList.remove('hidden');document.getElementById('ownerHomeBack')?.classList.remove('hidden');const label=document.getElementById('ownerCurrentSection');if(label)label.textContent='Editar empresa';window.scrollTo({top:0,behavior:'smooth'});
+  const owner=document.getElementById('owner');owner?.querySelectorAll('.owner-subpage').forEach(page=>page.classList.add('hidden'));document.getElementById('ownerDashboard')?.classList.add('hidden');document.getElementById('ownerCompanyFormPage')?.classList.remove('hidden');const label=document.getElementById('ownerCurrentSection');if(label)label.textContent='Editar empresa';window.scrollTo({top:0,behavior:'smooth'});
  });
  host.querySelectorAll('[data-company-renew]').forEach(b=>b.onclick=async()=>{
   const c=companiesCache.find(x=>x.id===b.dataset.companyRenew);if(!c)return;
@@ -1197,6 +1260,7 @@ boot();
     const header=document.querySelector('#ownerDashboard .owner-welcome');
     if(header)header.style.setProperty('background',ownerHeaderGradient(value),'important');
     if(ownerHeaderPreview)ownerHeaderPreview.style.background=ownerHeaderGradient(value);
+    const hh=ownerPageBgPreview?.querySelector('.opr-preview-head2');if(hh){hh.style.background=ownerHeaderGradient(value);hh.style.color='#fff';hh.style.padding='10px 12px';hh.style.borderRadius='9px'}
     if(ownerHeaderPicker)ownerHeaderPicker.value=value;
     if(ownerHeaderValue)ownerHeaderValue.textContent=value.toUpperCase();
   }
@@ -1205,13 +1269,6 @@ boot();
   applyOwnerHeaderColor(savedOwnerHeaderColor);
   ownerHeaderPicker?.addEventListener('input',()=>applyOwnerHeaderColor(ownerHeaderPicker.value));
   document.querySelectorAll('[data-owner-header-preset]').forEach(button=>button.addEventListener('click',()=>applyOwnerHeaderColor(button.dataset.ownerHeaderPreset)));
-  document.getElementById('ownerHeaderColorSave')?.addEventListener('click',()=>{
-    const value=ownerHeaderPicker?.value||ownerHeaderDefault;
-    if(!validOwnerColor(value))return;
-    try{localStorage.setItem(ownerHeaderKey,value);savedOwnerHeaderColor=value;if(ownerHeaderMsg){ownerHeaderMsg.textContent='Cor do cabeçalho salva neste navegador.';ownerHeaderMsg.className='msg success';}}
-    catch(_e){if(ownerHeaderMsg){ownerHeaderMsg.textContent='Não foi possível salvar neste navegador. Verifique as permissões de armazenamento.';ownerHeaderMsg.className='msg error';}}
-    applyOwnerHeaderColor(value);
-  });
   document.getElementById('ownerHeaderColorReset')?.addEventListener('click',()=>{
     applyOwnerHeaderColor(ownerHeaderDefault);
     try{localStorage.removeItem(ownerHeaderKey);savedOwnerHeaderColor=ownerHeaderDefault;}catch(_e){}
@@ -1232,7 +1289,7 @@ boot();
     if(!validOwnerColor(value))return;
     document.body.style.setProperty('--nexus-owner-page-bg',value);
     if(ownerPageBgPicker)ownerPageBgPicker.value=value;
-    if(ownerPageBgPreview){ownerPageBgPreview.style.background=value;ownerPageBgPreview.style.color=(savedOwnerPageText||ownerPageTextDefault);}
+    if(ownerPageBgPreview){ownerPageBgPreview.style.background=value;ownerPageBgPreview.style.color=(ownerPageTextPicker?.value||savedOwnerPageText||ownerPageTextDefault);}
     if(ownerPageBgValue)ownerPageBgValue.textContent=value.toUpperCase();
   };
   let savedOwnerPageBg=ownerPageBgDefault;
@@ -1245,7 +1302,17 @@ boot();
     if(ownerPageTextPicker)ownerPageTextPicker.value=value;
     if(ownerPageTextValue)ownerPageTextValue.textContent=value.toUpperCase();
     if(ownerPageBgPreview)ownerPageBgPreview.style.color=value;
+    const ph=ownerPageBgPreview?.querySelector('.opr-preview-head2');if(ph)ph.style.color=value;
   };
+  const ownerAccentPicker=document.getElementById('ownerAccentPicker');
+  const ownerAccentValue=document.getElementById('ownerAccentValue');
+  const ownerAccentKey='nexus_owner_accent_v1';
+  const ownerAccentDefault='#0b4f86';
+  const applyOwnerAccent=value=>{if(!validOwnerColor(value))return;document.body.style.setProperty('--nexus-owner-accent',value);if(ownerAccentPicker)ownerAccentPicker.value=value;if(ownerAccentValue)ownerAccentValue.textContent=value.toUpperCase();};
+  let savedOwnerAccent=ownerAccentDefault;savedOwnerHeaderColor=ownerHeaderDefault;
+  try{const stored=localStorage.getItem(ownerAccentKey);if(validOwnerColor(stored))savedOwnerAccent=stored;}catch(_e){}
+  ownerAccentPicker?.addEventListener('input',()=>applyOwnerAccent(ownerAccentPicker.value));
+  applyOwnerAccent(savedOwnerAccent);
   applyOwnerPageBackground(savedOwnerPageBg);
   applyOwnerPageText(savedOwnerPageText);
   ownerPageBgPicker?.addEventListener('input',()=>applyOwnerPageBackground(ownerPageBgPicker.value));
@@ -1259,14 +1326,15 @@ boot();
     try{
       localStorage.setItem(ownerPageBgKey,bg);
       localStorage.setItem(ownerPageTextKey,fg);
+      localStorage.setItem(ownerAccentKey,ownerAccentPicker?.value||ownerAccentDefault);savedOwnerAccent=ownerAccentPicker?.value||ownerAccentDefault;const hc=ownerHeaderPicker?.value||ownerHeaderDefault;if(validOwnerColor(hc)){localStorage.setItem(ownerHeaderKey,hc);savedOwnerHeaderColor=hc;applyOwnerHeaderColor(hc);}
       savedOwnerPageBg=bg;savedOwnerPageText=fg;
       if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo geral e cor dos textos salvos neste navegador.';ownerPageBgMsg.className='msg success';}
     }catch(_e){if(ownerPageBgMsg){ownerPageBgMsg.textContent='Não foi possível salvar neste navegador.';ownerPageBgMsg.className='msg error';}}
     applyOwnerPageBackground(bg);applyOwnerPageText(fg);
   });
   document.getElementById('ownerPageBgReset')?.addEventListener('click',()=>{
-    applyOwnerPageBackground(ownerPageBgDefault);applyOwnerPageText(ownerPageTextDefault);
-    try{localStorage.removeItem(ownerPageBgKey);localStorage.removeItem(ownerPageTextKey);savedOwnerPageBg=ownerPageBgDefault;savedOwnerPageText=ownerPageTextDefault;}catch(_e){}
+    applyOwnerPageBackground(ownerPageBgDefault);applyOwnerPageText(ownerPageTextDefault);applyOwnerAccent(ownerAccentDefault);applyOwnerHeaderColor(ownerHeaderDefault);
+    applyOwnerAccent(ownerAccentDefault);try{localStorage.removeItem(ownerPageBgKey);localStorage.removeItem(ownerPageTextKey);localStorage.removeItem(ownerAccentKey);localStorage.removeItem(ownerHeaderKey);savedOwnerPageBg=ownerPageBgDefault;savedOwnerPageText=ownerPageTextDefault;savedOwnerAccent=ownerAccentDefault;}catch(_e){}
     if(ownerPageBgMsg){ownerPageBgMsg.textContent='Fundo cinza cromio e textos grafite restaurados.';ownerPageBgMsg.className='msg success';}
   });
 
@@ -1611,6 +1679,11 @@ body.company-mode #nexusModules .muted{color:#64758b}
 /* Quebra de linha em textos longos dentro dos formulários dos módulos. */
 body.company-mode #nexusModules .nexus-record-fields label{line-height:1.35}
 body.company-mode #nexusModules .nexus-req{display:block;margin-top:3px;font-size:11px;color:#5f7182}
+</style>
+<style id="nexus-back-bar-fix">
+/* Barra de voltar única por área: Owner usa a do Owner; empresa usa a da empresa. */
+body.company-mode .owner-home-back,body.company-mode #ownerHomeBack{display:none!important}
+body.owner-mode .company-home-back,body.owner-mode #companyHomeBack{display:none!important}
 </style>
 </head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);popup.document.close();}
 function exportCsv(filename,data,fields){const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[fields.map(f=>esc(LABELS[f]||f)).join(';'),...data.map(r=>fields.map(f=>esc(r[f])).join(';'))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
