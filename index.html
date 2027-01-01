@@ -492,6 +492,7 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <button class="owner-function" data-owner-scroll="companyForm" type="button"><span class="owner-function-icon">🏢</span><span><b>Cadastrar empresa</b><small>Adicionar uma nova empresa à plataforma</small></span><span class="owner-arrow">→</span></button>
 <button class="owner-function" data-owner-scroll="companiesTable" type="button"><span class="owner-function-icon">📋</span><span><b>Empresas e licenças</b><small>Consultar cadastro, status e validade</small></span><span class="owner-arrow">→</span></button>
 <button class="owner-function" data-owner-scroll="connectionPanel" type="button"><span class="owner-function-icon">🔗</span><span><b>Conexões de banco</b><small>Conectar e testar o banco de cada empresa</small></span><span class="owner-arrow">→</span></button>
+<button class="owner-function" data-owner-scroll="ownerHeaderColorPage" type="button"><span class="owner-function-icon">🎨</span><span><b>Cor do cabeçalho</b><small>Personalizar o fundo do cabeçalho da página inicial do Owner</small></span><span class="owner-arrow">→</span></button>
 <div class="owner-menu-group-label owner-menu-group-break">RELATÓRIOS E OPERAÇÃO</div>
 <button class="owner-function" data-owner-tab="people" type="button"><span class="owner-function-icon">👥</span><span><b>Usuários</b><small>Administrar acessos da empresa selecionada</small></span><span class="owner-arrow">→</span></button>
 
@@ -504,6 +505,30 @@ html body.owner-mode #owner .status-badge { color:#fff !important; }
 <div class="owner-function-grid nexus-extra-functions">
 <button class="owner-function-card" data-owner-page="modules" type="button"><span class="owner-function-icon">🧩</span><span><strong>Módulos</strong><small>Escolher os módulos de cada empresa</small></span><b>→</b></button>
 <button class="owner-function-card" data-owner-page="integrations" type="button"><span class="owner-function-icon">🔌</span><span><strong>Integrações</strong><small>Power BI, SAP e conexões futuras</small></span><b>→</b></button>
+</div></div>
+<div class="owner-subpage hidden" id="ownerHeaderColorPage">
+<div class="dept-report-card" style="margin:12px 0 18px">
+<h3>🎨 Personalizar cabeçalho da página inicial</h3>
+<p class="muted">Escolha a cor de fundo do cabeçalho “Gestão da plataforma”. A alteração fica salva neste navegador e não modifica a identidade visual das empresas.</p>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0">
+<label for="ownerHeaderColorPicker" style="font-weight:700">Escolher cor</label>
+<input id="ownerHeaderColorPicker" type="color" value="#0b3b68" aria-label="Escolher cor do cabeçalho" style="width:72px;height:46px;padding:4px;cursor:pointer">
+<strong id="ownerHeaderColorValue" style="font-variant-numeric:tabular-nums">#0B3B68</strong>
+</div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px">
+<button type="button" class="secondary" data-owner-header-preset="#0b3b68">Azul NEXUS</button>
+<button type="button" class="secondary" data-owner-header-preset="#263746">Cinza grafite</button>
+<button type="button" class="secondary" data-owner-header-preset="#59636e">Cinza cromio</button>
+<button type="button" class="secondary" data-owner-header-preset="#145a52">Verde</button>
+<button type="button" class="secondary" data-owner-header-preset="#5b315f">Roxo</button>
+<button type="button" class="secondary" data-owner-header-preset="#7a382b">Terracota</button>
+</div>
+<div id="ownerHeaderColorPreview" style="padding:22px;border-radius:14px;color:#fff;background:linear-gradient(120deg,#071b38,#0b3b68);font-weight:700;box-shadow:0 8px 20px #142b4620">Pré-visualização do cabeçalho NEXUS</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+<button type="button" class="primary" id="ownerHeaderColorSave">Salvar cor</button>
+<button type="button" class="secondary" id="ownerHeaderColorReset">Restaurar azul NEXUS</button>
+</div>
+<p id="ownerHeaderColorMsg" class="msg hidden" role="status" aria-live="polite"></p>
 </div></div>
 <div class="owner-subpage hidden" id="ownerCompanyFormPage">
 <div class="dept-report-card" style="margin:12px 0 18px">
@@ -1015,7 +1040,7 @@ boot();
   if(loginForm) loginForm.addEventListener('submit',()=>{setTimeout(()=>{if(!document.getElementById('appView').classList.contains('hidden'))document.body.classList.remove('login-state')},700)});
   const owner=document.getElementById('owner');
   if(owner){
-    const ownerPages={companyForm:['ownerCompanyFormPage','Cadastrar empresa'],companiesTable:['ownerCompaniesPage','Empresas e licenças'],connectionPanel:['ownerConnectionPage','Conexões de banco']};
+    const ownerPages={companyForm:['ownerCompanyFormPage','Cadastrar empresa'],companiesTable:['ownerCompaniesPage','Empresas e licenças'],connectionPanel:['ownerConnectionPage','Conexões de banco'],ownerHeaderColorPage:['ownerHeaderColorPage','Cor do cabeçalho']};
     owner.querySelectorAll('[data-owner-scroll]').forEach(btn=>btn.addEventListener('click',()=>{
       const item=ownerPages[btn.dataset.ownerScroll];if(!item)return;
       const dash=document.getElementById('ownerDashboard');if(dash)dash.classList.add('hidden');
@@ -1027,6 +1052,41 @@ boot();
     }));
     owner.querySelectorAll('[data-owner-tab]').forEach(btn=>btn.addEventListener('click',()=>{if(!activeCompanyId){alert('Selecione uma empresa no campo acima para abrir os relatórios.');document.getElementById('ownerCompanyBar')?.scrollIntoView({behavior:'smooth',block:'center'});return}showTab(btn.dataset.ownerTab)}));
   }
+  // Personalização persistente do cabeçalho da página inicial do Owner.
+  const ownerHeaderPicker=document.getElementById('ownerHeaderColorPicker');
+  const ownerHeaderPreview=document.getElementById('ownerHeaderColorPreview');
+  const ownerHeaderValue=document.getElementById('ownerHeaderColorValue');
+  const ownerHeaderMsg=document.getElementById('ownerHeaderColorMsg');
+  const ownerHeaderDefault='#0b3b68';
+  const ownerHeaderKey='nexus_owner_home_header_color_v1';
+  const validOwnerColor=value=>/^#[0-9a-fA-F]{6}$/.test(String(value||''));
+  const ownerHeaderGradient=value=>`linear-gradient(120deg,${value},${value} 58%,#071b38)`;
+  function applyOwnerHeaderColor(value){
+    if(!validOwnerColor(value))return;
+    const header=document.querySelector('#ownerDashboard .owner-welcome');
+    if(header)header.style.setProperty('background',ownerHeaderGradient(value),'important');
+    if(ownerHeaderPreview)ownerHeaderPreview.style.background=ownerHeaderGradient(value);
+    if(ownerHeaderPicker)ownerHeaderPicker.value=value;
+    if(ownerHeaderValue)ownerHeaderValue.textContent=value.toUpperCase();
+  }
+  let savedOwnerHeaderColor=ownerHeaderDefault;
+  try{const stored=localStorage.getItem(ownerHeaderKey);if(validOwnerColor(stored))savedOwnerHeaderColor=stored;}catch(_e){}
+  applyOwnerHeaderColor(savedOwnerHeaderColor);
+  ownerHeaderPicker?.addEventListener('input',()=>applyOwnerHeaderColor(ownerHeaderPicker.value));
+  document.querySelectorAll('[data-owner-header-preset]').forEach(button=>button.addEventListener('click',()=>applyOwnerHeaderColor(button.dataset.ownerHeaderPreset)));
+  document.getElementById('ownerHeaderColorSave')?.addEventListener('click',()=>{
+    const value=ownerHeaderPicker?.value||ownerHeaderDefault;
+    if(!validOwnerColor(value))return;
+    try{localStorage.setItem(ownerHeaderKey,value);savedOwnerHeaderColor=value;if(ownerHeaderMsg){ownerHeaderMsg.textContent='Cor do cabeçalho salva neste navegador.';ownerHeaderMsg.className='msg success';}}
+    catch(_e){if(ownerHeaderMsg){ownerHeaderMsg.textContent='Não foi possível salvar neste navegador. Verifique as permissões de armazenamento.';ownerHeaderMsg.className='msg error';}}
+    applyOwnerHeaderColor(value);
+  });
+  document.getElementById('ownerHeaderColorReset')?.addEventListener('click',()=>{
+    applyOwnerHeaderColor(ownerHeaderDefault);
+    try{localStorage.removeItem(ownerHeaderKey);savedOwnerHeaderColor=ownerHeaderDefault;}catch(_e){}
+    if(ownerHeaderMsg){ownerHeaderMsg.textContent='Cor azul NEXUS restaurada.';ownerHeaderMsg.className='msg success';}
+  });
+
   const connectionCache=new Map();
   const connSelect=document.getElementById('connectionCompanySelect');
   const connForm=document.getElementById('companyConnectionForm');
