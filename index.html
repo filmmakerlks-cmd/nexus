@@ -2009,8 +2009,35 @@ const NEXUS_MODULES=[
  {id:'integrations',name:'Integrações',desc:'Conectores externos e intercâmbio de dados.'}
 ];
 function nexusFillCompanySelect(id){const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Selecione uma empresa</option>'+companiesCache.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');if(old&&companiesCache.some(c=>c.id===old))el.value=old;else if(activeCompanyId)el.value=activeCompanyId;}
-function nexusOpenOwnerPage(which){if(!isOwner())return;const map={modules:'ownerModulesPage',integrations:'ownerIntegrationsPage'};document.querySelectorAll('#owner .owner-subpage').forEach(x=>x.classList.add('hidden'));$('ownerDashboard')?.classList.add('hidden');$(map[which])?.classList.remove('hidden');if(isOwner())$('ownerHomeBack')?.classList.remove('hidden');$('ownerCurrentSection').textContent=which==='modules'?'Módulos':'Integrações';nexusFillCompanySelect('moduleCompanySelect');nexusFillCompanySelect('integrationCompanySelect');if(which==='modules')nexusLoadModules();if(which==='integrations')nexusLoadPowerbi();window.scrollTo({top:0,behavior:'smooth'});}
+function nexusOpenOwnerPage(which){
+  if(!isOwner()){
+    alert('A área de integrações da plataforma está disponível somente no usuário Owner. Saia da visualização como administrador para acessá-la.');
+    return;
+  }
+  const map={modules:'ownerModulesPage',integrations:'ownerIntegrationsPage'};
+  const target=$(map[which]);
+  if(!target){console.error('Página Owner não encontrada:',map[which]);return;}
+  document.querySelectorAll('#owner .owner-subpage').forEach(x=>x.classList.add('hidden'));
+  $('ownerDashboard')?.classList.add('hidden');
+  target.classList.remove('hidden');
+  target.removeAttribute('hidden');
+  $('ownerHomeBack')?.classList.remove('hidden');
+  const sectionLabel=$('ownerCurrentSection');
+  if(sectionLabel)sectionLabel.textContent=which==='modules'?'Módulos':'Integrações';
+  nexusFillCompanySelect('moduleCompanySelect');
+  nexusFillCompanySelect('integrationCompanySelect');
+  if(which==='modules')nexusLoadModules();
+  if(which==='integrations')nexusLoadPowerbi();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('[data-owner-page]').forEach(b=>b.addEventListener('click',()=>nexusOpenOwnerPage(b.dataset.ownerPage)));
+// Delegação adicional: garante o clique mesmo se o atalho for recriado ou receber alterações de DOM.
+document.addEventListener('click',function(event){
+  const button=event.target&&event.target.closest?event.target.closest('#ownerDashboard [data-owner-page="integrations"]'):null;
+  if(!button)return;
+  event.preventDefault();
+  if(typeof nexusOpenOwnerPage==='function')nexusOpenOwnerPage('integrations');
+});
 async function nexusLoadModules(){const companyId=$('moduleCompanySelect')?.value;const host=$('moduleEntitlements');if(!host)return;if(!nexusIsUuid(companyId)){host.innerHTML='<p class="muted">Selecione uma empresa para carregar os módulos.</p>';return;}host.innerHTML='<p class="muted">Carregando módulos...</p>';try{const {data,error}=await sb.from('company_modules').select('module_id,enabled').eq('company_id',companyId);if(error)throw error;const enabled=new Set((data||[]).filter(x=>x.enabled).map(x=>x.module_id));host.innerHTML=NEXUS_MODULES.map(m=>`<label class="nexus-module-option"><input type="checkbox" data-module-id="${m.id}" ${enabled.has(m.id)?'checked':''}><span><strong>${m.name}</strong><small>${m.desc}</small></span></label>`).join('');$('modulesStatus').textContent='';}catch(e){host.innerHTML=`<p class="msg error">Não foi possível carregar os módulos: ${escapeHtml(e.message)}. Execute primeiro a migração SQL do NEXUS Central.</p>`;}}
 $('moduleCompanySelect')?.addEventListener('change',nexusLoadModules);
 $('saveModulesBtn')?.addEventListener('click',async()=>{if(!isOwner())return;const companyId=$('moduleCompanySelect').value;if(!companyId){$('modulesStatus').textContent='Selecione uma empresa.';return;}const btn=$('saveModulesBtn');btn.disabled=true;$('modulesStatus').textContent='Salvando...';try{const rows=[...document.querySelectorAll('[data-module-id]')].map(el=>({company_id:companyId,module_id:el.dataset.moduleId,enabled:el.checked,enabled_by:currentUser?.id,enabled_at:el.checked?new Date().toISOString():null}));const {error}=await sb.from('company_modules').upsert(rows,{onConflict:'company_id,module_id'});if(error)throw error;$('modulesStatus').textContent='Módulos atualizados no banco central.';}catch(e){$('modulesStatus').textContent='Erro ao salvar: '+e.message;}finally{btn.disabled=false;}});
@@ -2709,6 +2736,18 @@ body.owner-mode .company-home-back,body.owner-mode #companyHomeBack{display:none
 </style>
 
 
+
+<style id="nexus-people-header-spacing-fix">
+/* Aproxima a tela de Gestão de usuários do cabeçalho sem alterar as demais telas. */
+body.owner-mode main.wrap:has(#people:not(.hidden)) {
+  margin-top: 8px !important;
+}
+@media (max-width: 760px) {
+  body.owner-mode main.wrap:has(#people:not(.hidden)) {
+    margin-top: 6px !important;
+  }
+}
+</style>
 </head><body><h1>${safe(company)} — ${safe(title)}</h1><div class="meta">Emitido em ${new Date().toLocaleString('pt-BR')} · ${data.length} registro(s)</div><table><thead><tr>${fields.map(f=>`<th>${safe(LABELS[f]||f)}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${fields.map(f=>`<td>${cell(r[f])}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script>
 
 
@@ -2774,6 +2813,15 @@ body.owner-mode.owner-compact #owner .dept-report-card,body.owner-mode.owner-com
 body.owner-mode.owner-borders #owner .dept-report-card,body.owner-mode.owner-borders #owner .owner-panel,body.owner-mode.owner-borders #owner .card{border:1px solid #c4cbd2!important}
 #ownerHeaderColorPage .opr-more{grid-column:1/-1}
 </style>
+<style id="nexus-owner-integrations-button-fix">
+/* Mantém o atalho de Integrações visível no painel principal do Owner. */
+body.owner-mode #ownerDashboard [data-owner-page="integrations"] {
+  display: flex !important; visibility: visible !important; opacity: 1 !important;
+  pointer-events: auto !important;
+}
+body.owner-mode #ownerDashboard [data-owner-page="integrations"].hidden { display: flex !important; }
+</style>
+
 <script id="nexus-lote-actions">
 (function(){
 var $=function(id){return document.getElementById(id)};
