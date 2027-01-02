@@ -1324,11 +1324,11 @@ html body.login-state .login .msg{border-radius:10px}
 </section>
 <section class="card panel hidden" id="people">
 <h2>👥 Gestão de usuários</h2>
-<p class="people-intro">Cadastre pessoas, organize os níveis de acesso e mantenha a equipe da empresa atualizada.</p>
+<p class="people-intro">O Owner pode cadastrar usuários para a empresa selecionada, definir seus níveis de acesso e gerenciar a equipe.</p>
 <div id="nexusUserLimitStatus" class="msg hidden" role="status" aria-live="polite" style="margin:10px 0 16px"></div>
 <div class="dept-report-card" style="margin:12px 0 18px">
 <h3>Cadastrar novo usuário</h3>
-<p class="muted">Somente administradores ativos podem criar contas. O usuário poderá entrar após o cadastro.</p>
+<p class="muted">O Owner e o administrador da empresa podem criar contas. Se estiver como Owner, selecione primeiro a empresa no painel da plataforma.</p>
 <form id="createUserForm">
 <div class="row"><div><label for="newFullName">Nome completo</label><input autocomplete="name" id="newFullName" maxlength="120" placeholder="Nome do funcionário" required=""/></div>
 <div><label for="newEmail">E-mail de acesso</label><input autocomplete="off" id="newEmail" placeholder="nome@empresa.com" required="" type="email"/></div></div>
@@ -1623,11 +1623,16 @@ async function loadPeople(){
   if(!nexusIsUuid(companyId)){host.innerHTML='<p class="msg error">Selecione uma empresa na barra superior do Owner para cadastrar e consultar os usuários. Nenhuma consulta foi enviada ao banco.</p>';return;}
   host.innerHTML='<p class="muted">Carregando usuários...</p>';
   try{
-    const {data,error}=await sb.from('profiles').select('id,full_name,email,role,active,company_id').eq('company_id',companyId).order('full_name',{ascending:true});
-    if(error)throw error;
+    const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+    if(sessionError)throw sessionError;
+    const token=sessionData?.session?.access_token;
+    if(!token)throw new Error('Sua sessão expirou. Entre novamente no NEXUS.');
+    const {data,error}=await sb.functions.invoke('nexus-admin-users',{body:{action:'list',company_id:companyId},headers:{Authorization:`Bearer ${token}`}});
+    if(error||data?.error)throw new Error(await readFunctionError(error,data));
+    const users=Array.isArray(data?.users)?data.users:[];
     await nexusCheckCompanyUserLimit(false);
-    if(!data||!data.length){host.innerHTML='<p class="muted">Nenhum usuário encontrado.</p>';return;}
-    host.innerHTML='<div class="people-list">'+data.map(u=>{const displayName=u.full_name||'Usuário';const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();return `<article class="person-card"><div class="person-main"><div class="person-avatar" aria-hidden="true">${escapeHtml(initials||'U')}</div><div style="min-width:0"><div class="person-name">${escapeHtml(displayName)}</div><div class="person-role">${escapeHtml(roleLabel(u.role))}</div><div class="person-email">✉️ ${escapeHtml(u.email||'E-mail não informado')}</div><div class="person-password-note">🔒 Senha protegida · redefina em Editar acesso</div></div></div><div class="person-meta"><span class="muted">Acesso</span><span class="person-status ${u.active?'':'inactive'}">● ${u.active?'Ativo':'Inativo'}</span></div><div class="person-actions"><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar acesso</button><button type="button" class="deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></div></article>`}).join('')+'</div>';
+    if(!users.length){host.innerHTML='<p class="muted">Nenhum usuário encontrado nesta empresa.</p>';return;}
+    host.innerHTML='<div class="people-list">'+users.map(u=>{const displayName=u.full_name||'Usuário';const initials=displayName.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();return `<article class="person-card"><div class="person-main"><div class="person-avatar" aria-hidden="true">${escapeHtml(initials||'U')}</div><div style="min-width:0"><div class="person-name">${escapeHtml(displayName)}</div><div class="person-role">${escapeHtml(roleLabel(u.role))}</div><div class="person-email">✉️ ${escapeHtml(u.email||'E-mail não informado')}</div><div class="person-password-note">🔒 Senha protegida · redefina em Editar acesso</div></div></div><div class="person-meta"><span class="muted">Acesso</span><span class="person-status ${u.active?'':'inactive'}">● ${u.active?'Ativo':'Inativo'}</span></div><div class="person-actions"><button type="button" class="editUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" data-role="${escapeHtml(u.role||'producao')}" data-active="${u.active?'true':'false'}">✏️ Editar acesso</button><button type="button" class="deleteUserBtn" data-user-id="${escapeHtml(u.id)}" data-name="${escapeHtml(u.full_name||'')}" ${u.id===currentUser.id?'disabled title="Você não pode excluir sua própria conta."':''}>🗑️ Excluir</button></div></article>`}).join('')+'</div>';
     host.querySelectorAll('.editUserBtn').forEach(button=>button.addEventListener('click',()=>{
       $('editUserId').value=button.dataset.userId;
       $('editFullName').value=button.dataset.name;
@@ -1648,7 +1653,7 @@ async function loadPeople(){
         if(sessionError)throw sessionError;
         const token=sessionData?.session?.access_token;
         if(!token)throw new Error('Sua sessão expirou. Entre novamente como administrador.');
-        const {data,error}=await sb.functions.invoke('nexus-admin-users',{body:{action:'delete',user_id:id},headers:{Authorization:`Bearer ${token}`}});
+        const {data,error}=await sb.functions.invoke('nexus-admin-users',{body:{action:'delete',user_id:id,company_id:isOwner()?activeCompanyId:profile?.company_id},headers:{Authorization:`Bearer ${token}`}});
         if(error||data?.error)throw new Error(await readFunctionError(error,data));
         await loadPeople();
         alert('Usuário excluído com sucesso.');
@@ -1661,7 +1666,7 @@ $('editUserForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!(isOwner()||isCompanyAdmin())){msg('editUserMsg','Acesso restrito aos administradores.',true);return;}
   const button=$('saveUserBtn');
-  const payload={action:'update',user_id:$('editUserId').value,full_name:$('editFullName').value.trim(),role:$('editRole').value,active:$('editActive').checked,email:$('editEmail').value.trim().toLowerCase(),password:$('editPassword').value};
+  const payload={action:'update',user_id:$('editUserId').value,company_id:isOwner()?activeCompanyId:profile?.company_id,full_name:$('editFullName').value.trim(),role:$('editRole').value,active:$('editActive').checked,email:$('editEmail').value.trim().toLowerCase(),password:$('editPassword').value};
   if(!payload.full_name){msg('editUserMsg','Informe o nome completo.',true);return;}
   if(payload.password&&payload.password.length<8){msg('editUserMsg','A nova senha deve ter pelo menos 8 caracteres.',true);return;}
   if(payload.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){msg('editUserMsg','Informe um e-mail válido.',true);return;}
@@ -1695,15 +1700,14 @@ async function nexusCheckCompanyUserLimit(showMessage=true){
     return {ok:false,reason:'Empresa não selecionada.'};
   }
   try{
-    const [{data:company,error:companyError},{count,error:countError}]=await Promise.all([
-      sb.from('companies').select('id,max_users').eq('id',companyId).maybeSingle(),
-      sb.from('profiles').select('id',{count:'exact',head:true}).eq('company_id',companyId).eq('active',true).neq('role','owner')
-    ]);
-    if(companyError)throw companyError;
-    if(countError)throw countError;
-    if(!company)throw new Error('Empresa não encontrada ou sem permissão para consultar o limite.');
-    const limit=Math.max(1,Number(company.max_users)||10);
-    const used=Number(count)||0;
+    const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+    if(sessionError)throw sessionError;
+    const token=sessionData?.session?.access_token;
+    if(!token)throw new Error('Sua sessão expirou. Entre novamente no NEXUS.');
+    const {data,error}=await sb.functions.invoke('nexus-admin-users',{body:{action:'list',company_id:companyId},headers:{Authorization:`Bearer ${token}`}});
+    if(error||data?.error)throw new Error(await readFunctionError(error,data));
+    const limit=Math.max(1,Number(data?.max_users)||10);
+    const used=Number(data?.active_users)||0;
     const remaining=Math.max(0,limit-used);
     const full=used>=limit;
     if(status){
@@ -1804,7 +1808,7 @@ boot();
       const label=document.getElementById('ownerCurrentSection');if(label)label.textContent=item[1];
       window.scrollTo({top:0,behavior:'smooth'});
     }));
-    owner.querySelectorAll('[data-owner-tab]').forEach(btn=>btn.addEventListener('click',()=>{if(!activeCompanyId){alert('Selecione uma empresa no campo acima para abrir os relatórios.');document.getElementById('ownerCompanyBar')?.scrollIntoView({behavior:'smooth',block:'center'});return}showTab(btn.dataset.ownerTab)}));
+    owner.querySelectorAll('[data-owner-tab]').forEach(btn=>btn.addEventListener('click',async()=>{if(!activeCompanyId){alert('Selecione uma empresa no campo acima para administrar os usuários.');document.getElementById('ownerCompanyBar')?.scrollIntoView({behavior:'smooth',block:'center'});return}try{await showTab(btn.dataset.ownerTab)}catch(error){console.error('Falha ao abrir gestão de usuários:',error);alert('Não foi possível abrir a gestão de usuários: '+(error?.message||'erro desconhecido'))}}));
   }
   // Personalização persistente do cabeçalho da página inicial do Owner.
   const ownerHeaderPicker=document.getElementById('ownerHeaderColorPicker');
